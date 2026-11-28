@@ -2,38 +2,6 @@
   "version": 1,
   "games": [
     {
-      "id": "adventure-universe",
-      "title": "Adventure Universe",
-      "description": "Explore a real-time 3D galaxy, leap between floating planets and collect glowing stardust.",
-      "ageBands": [
-        "2-4",
-        "5-7",
-        "8-10",
-        "11-12"
-      ],
-      "path": "/games/adventure-universe/",
-      "category": "Adventure Universe",
-      "status": "published",
-      "featured": true,
-      "icon": "🌌"
-    },
-    {
-      "id": "rainbow-runway",
-      "title": "Rainbow Runway",
-      "description": "Dash across floating rainbow bridges, collect stardust, jump over friendly cloud bumps and explore a magical sky world.",
-      "ageBands": [
-        "2-4",
-        "5-7",
-        "8-10",
-        "11-12"
-      ],
-      "path": "/games/rainbow-runway/",
-      "category": "Adventure Universe",
-      "status": "published",
-      "featured": true,
-      "icon": "🌈"
-    },
-    {
       "id": "abc-letter-adventure",
       "title": "ABC Letter Adventure",
       "description": "A 500-question alphabet challenge covering letter recognition, sounds, sequencing and early word puzzles.",
@@ -48,20 +16,6 @@
       "status": "published",
       "featured": true,
       "icon": "🔤"
-    },
-    {
-      "id": "tobis-rainbow-run",
-      "title": "Tobi's Rainbow Run",
-      "description": "A colourful collect-the-stars adventure with gentle obstacles.",
-      "ageBands": [
-        "5-7",
-        "8-10"
-      ],
-      "path": "#",
-      "category": "Adventure Island",
-      "status": "coming-soon",
-      "featured": false,
-      "icon": "🌈"
     },
     {
       "id": "magical-memory-match",
@@ -80,20 +34,6 @@
       "icon": "🧩"
     },
     {
-      "id": "pet-planet",
-      "title": "Pet Planet",
-      "description": "Adopt a magical little friend. Feed, give fresh water, brush and play while learning kindness and responsibility.",
-      "ageBands": [
-        "5-7",
-        "8-10"
-      ],
-      "path": "/games/pet-planet/",
-      "category": "Pet Adventures",
-      "status": "published",
-      "featured": true,
-      "icon": "🐾"
-    },
-    {
       "id": "ocean-of-wonders",
       "title": "Ocean of Wonders",
       "description": "Swim freely through a real-time 3D underwater reef, steer with your mouse and collect golden coins.",
@@ -109,19 +49,18 @@
       "icon": "🐠"
     },
     {
-      "id": "dinosaur-discovery",
-      "title": "Dinosaur Discovery",
-      "description": "Become a young palaeontologist, excavate eight hidden fossil pieces, rebuild a dinosaur and answer prehistoric science questions.",
+      "id": "amelias-little-wonder-world",
+      "title": "Amelia’s Little Wonder World",
+      "description": "Explore friendly places, care for little characters, play pretend and discover learning adventures in one colourful world.",
       "ageBands": [
+        "2-4",
         "5-7",
-        "8-10",
-        "11-12"
+        "8-10"
       ],
-      "path": "/games/dinosaur-discovery/",
-      "category": "Adventure Universe",
-      "status": "published",
+      "category": "Pretend Play & Discovery",
+      "status": "coming-soon",
       "featured": true,
-      "icon": "🦕"
+      "icon": "🏡"
     }
   ]
 }
