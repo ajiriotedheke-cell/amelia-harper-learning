@@ -86,7 +86,7 @@ function makeTrash(x,y,z){const g=new THREE.Group(),bag=new THREE.Mesh(new THREE
 for(let i=0;i<10;i++)makeTrash((Math.random()-.5)*26,Math.random()*9-4,-Math.random()*90-8);
 function resize(){renderer.setSize(canvas.clientWidth,canvas.clientHeight,false);camera.aspect=canvas.clientWidth/canvas.clientHeight;camera.updateProjectionMatrix();}new ResizeObserver(resize).observe(canvas);
 function setTarget(e){const r=canvas.getBoundingClientRect();target.x=((e.clientX-r.left)/r.width-.5)*30;target.y=(.5-(e.clientY-r.top)/r.height)*13;}
-canvas.addEventListener('pointermove',e=>{if(e.buttons)setTarget(e);});canvas.addEventListener('pointerdown',e=>{setTarget(e);if(mode==='reef'||mode==='deep')tryTap(e);else if(mode==='rescue')tryRescue(e);else if(mode==='submarine')tryPearl(e);});
+canvas.addEventListener('pointermove',e=>{if(e.pointerType==='mouse'||e.buttons)setTarget(e);});canvas.addEventListener('pointerdown',e=>{setTarget(e);if(mode==='reef'||mode==='deep')tryTap(e);else if(mode==='rescue')tryRescue(e);else if(mode==='submarine')tryPearl(e);});
 window.addEventListener('keydown',e=>{keys[e.key.toLowerCase()]=true;if(e.key.startsWith('Arrow'))e.preventDefault();});window.addEventListener('keyup',e=>keys[e.key.toLowerCase()]=false);
 function project(obj){const v=obj.position.clone().project(camera),r=canvas.getBoundingClientRect();return{x:(v.x*.5+.5)*r.width,y:(-v.y*.5+.5)*r.height,z:v.z};}
 function closest(objects,e,max){let best=null,dist=max;for(const o of objects){if(!o.visible||o.userData.used)continue;const p=project(o),d=Math.hypot(p.x-(e.clientX-canvas.getBoundingClientRect().left),p.y-(e.clientY-canvas.getBoundingClientRect().top));if(p.z<1&&d<dist){best=o;dist=d;}}return best;}
