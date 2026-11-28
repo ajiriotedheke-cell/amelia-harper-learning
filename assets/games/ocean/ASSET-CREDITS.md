@@ -4,7 +4,7 @@ Ocean of Wonders uses selected 3D models from Quaternius's **Animated Cute Fish 
 
 ## Models incorporated
 - Clownfish, Blue Tang, Pufferfish, Anglerfish — Animated Cute Fish Pack
-- Dolphin, Whale, Manta Ray, Shark — Animated Fish Pack
+- Dolphin, Whale, Shark — Animated Fish Pack
 
 ## Source and licence
 - Creator: Quaternius — https://quaternius.com/
