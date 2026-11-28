@@ -36,7 +36,7 @@
     {
       "id": "ocean-of-wonders",
       "title": "Ocean of Wonders",
-      "description": "Explore a colourful 3D ocean, discover 10 sea creatures, complete rescue missions, collect pearls, play ocean quizzes and build a dream aquarium.",
+      "description": "Explore a colourful 3D ocean with animated fish, discover sea creatures, complete rescue missions, collect pearls, play ocean quizzes and build a dream aquarium.",
       "ageBands": [
         "2-4",
         "5-7",
@@ -47,7 +47,8 @@
       "status": "published",
       "featured": true,
       "icon": "🌊",
-      "coverageNote": "Designed for young ocean explorers, with simple touch and mouse controls, narrated discoveries and optional learning challenges."
+      "coverageNote": "Designed for young ocean explorers, with simple touch and mouse controls, narrated discoveries and optional learning challenges.",
+      "image": "/assets/images/ocean-of-wonders-icon.svg"
     },
     {
       "id": "amelias-little-wonder-world",
