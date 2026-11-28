@@ -29,7 +29,7 @@
   if(!shown.length){const empty=document.createElement('p');empty.className='empty';empty.textContent='No games match those filters yet. Try another age group or search.';cards.append(empty);return;}
   shown.forEach(g=>{
    const card=document.createElement('article');card.className='catalogue-card';
-   const icon=document.createElement('div');icon.className='icon';icon.setAttribute('aria-hidden','true');icon.textContent=g.icon||'✨';
+   const icon=document.createElement('div');icon.className='icon';icon.setAttribute('aria-hidden','true');if(g.image){const art=document.createElement('img');art.src='..'+g.image;art.alt='';art.loading='lazy';art.decoding='async';art.style.cssText='width:100%;height:100%;object-fit:cover;border-radius:inherit';icon.style.cssText='padding:0;overflow:hidden;background:#d8f8f5';icon.append(art);}else{icon.textContent=g.icon||'✨';}
    const meta=document.createElement('span');meta.className='meta';meta.textContent=g.category+' · Ages '+g.ageBands.join(', ');
    const title=document.createElement('h2');title.textContent=g.title;
    const desc=document.createElement('p');desc.textContent=g.description;
