@@ -30,10 +30,9 @@
 </div></section><section class="side-card"><h2 class="side-title">YOUR OCEAN MISSION</h2><p class="side-note" id="missionText">Discover 10 sea creatures and collect pearls as you explore. Tap a friendly creature to learn about it!</p><div class="progress" style="margin:10px 0 6px"><span id="missionProgress"></span></div><p class="side-note" id="missionCount">Your adventure is just beginning.</p></section></aside></main>
 <footer class="footer">A safe place to explore, learn and care for our blue planet.<br><a href="../../about.html">About</a><a href="../../privacy.html">Privacy</a><a href="../../parent-learning-centre/">For parents</a><a href="../">All games</a></footer></div>
 <div class="modal hidden" id="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle"><div class="modal-card"><div class="modal-head"><h2 id="modalTitle">Ocean discovery</h2><button class="close" id="closeModal" aria-label="Close">×</button></div><div id="modalBody"></div></div></div>
-<!-- Import-map compatibility shim: keeps the game controls and 3D modules working on a wider range of mobile browsers. -->
-<script async src="https://cdn.jsdelivr.net/npm/es-module-shims@1.10.0/dist/es-module-shims.js"></script>
-<script type="importmap-shim">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"}}</script>
-<script type="module-shim">
+<!-- Native import maps are supported by current Android Chrome; avoid the async shim race on mobile. -->
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"}}</script>
+<script type="module">
 import { GLTFLoader } from "three/addons/loaders/GLTFLoader.js";
 import { clone as cloneSkeleton } from "three/addons/utils/SkeletonUtils.js";
 import * as THREE from "three";
@@ -59,6 +58,8 @@ learning:{title:'Ocean Learning Games',banner:'Answer the ocean quiz. Every corr
 deep:{title:'Deep Ocean Discovery',banner:'Explore the glowing deep sea and find its hidden wonders.',mission:'Discover 3 glowing deep-sea creatures to complete your expedition.',count:'Deep discoveries'}
 };
 const gltfLoader=new GLTFLoader(),animatedMixers=[];const MODEL_BASE='../../assets/games/ocean/models/';function attach3DModel(holder,file,targetSize=2.1){gltfLoader.load(MODEL_BASE+file,gltf=>{const model=cloneSkeleton(gltf.scene);const bounds=new THREE.Box3().setFromObject(model),size=bounds.getSize(new THREE.Vector3()),center=bounds.getCenter(new THREE.Vector3()),largest=Math.max(size.x,size.y,size.z)||1;model.position.sub(center);model.scale.setScalar(targetSize/largest);model.rotation.y=Math.PI/2;holder.children.forEach(child=>{child.visible=false;});holder.add(model);if(gltf.animations&&gltf.animations.length){const mixer=new THREE.AnimationMixer(model);mixer.clipAction(gltf.animations[0]).play();animatedMixers.push(mixer);}holder.userData.modelLoaded=true;},undefined,error=>console.warn('Ocean model fallback:',file,error));}
+const mobileMode=matchMedia('(max-width: 760px)').matches || /Android|iPhone|iPad/i.test(navigator.userAgent);
+const qualityCount=(desktop,mobile)=>mobileMode?mobile:desktop;
 let renderer,scene,camera,clock,player,mode='reef',running=true,started=false,pearls=0,shells=0,rescueCount=0,quizCount=0,deepCount=0,subCount=0,deepSeen=new Set(),found=new Set(),aquariumFish=0,selectedDecor=0,trash=[],fishMeshes=[],creatureMeshes=[],coins=[],corals=[],bubbles=[],keys={},target=new THREE.Vector2(0,0),audioOn=true,audioCtx=null,muted=false;
 function load(){try{const s=JSON.parse(localStorage.getItem('ahOceanV2')||'{}');pearls=s.pearls||0;shells=s.shells||0;rescueCount=s.rescues||0;quizCount=s.quiz||0;deepCount=s.deep||0;subCount=s.subCount||0;deepSeen=new Set(s.deepSeen||[]);found=new Set(s.found||[]);aquariumFish=s.aquariumFish||0;selectedDecor=s.decor||0;}catch(e){}}
 function save(){try{localStorage.setItem('ahOceanV2',JSON.stringify({pearls,shells,rescues:rescueCount,quiz:quizCount,deep:deepCount,subCount,deepSeen:[...deepSeen],found:[...found],aquariumFish,decor:selectedDecor}));}catch(e){}updateHUD();}
@@ -68,11 +69,20 @@ function tone(freq,dur){if(!audioOn||muted)return;try{audioCtx=audioCtx||new (wi
 function speak(text){if(!audioOn||muted||!('speechSynthesis'in window))return;try{speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(text);u.rate=.9;u.pitch=1.15;u.volume=.8;speechSynthesis.speak(u);}catch(e){}}
 function mat(c,rough=.7,metal=0,em=0){return new THREE.MeshStandardMaterial({color:c,roughness:rough,metalness:metal,emissive:c,emissiveIntensity:em});}
 function ball(r,m){return new THREE.Mesh(new THREE.SphereGeometry(r,20,16),m);}
-try{renderer=new THREE.WebGLRenderer({canvas,antialias:true,alpha:false});}catch(e){canvas.insertAdjacentHTML('afterend','<p style="padding:20px;text-align:center">This device could not start 3D graphics. Please try an updated browser.</p>');throw e;}
-renderer.setPixelRatio(Math.min(window.devicePixelRatio||1,1.6));renderer.setSize(canvas.clientWidth,canvas.clientHeight,false);renderer.outputColorSpace=THREE.SRGBColorSpace;renderer.shadowMap.enabled=true;
+try{
+  const gl=canvas.getContext('webgl2',{alpha:false,antialias:false,powerPreference:'low-power'})||canvas.getContext('webgl',{alpha:false,antialias:false,powerPreference:'low-power'});
+  if(!gl)throw new Error('WebGL is unavailable or disabled in this browser.');
+  renderer=new THREE.WebGLRenderer({canvas,context:gl,antialias:false,alpha:false,powerPreference:'low-power',precision:'mediump',stencil:false,depth:true});
+}catch(e){
+  console.error('Ocean 3D startup failed:',e);
+  const notice=document.createElement('p');notice.style.cssText='padding:18px;text-align:center;background:#fff1c9;color:#573d16;border-radius:14px;font-weight:800';
+  notice.textContent='3D graphics could not start on this device. Please open this page in the latest Google Chrome and make sure hardware acceleration is enabled.';
+  canvas.insertAdjacentElement('afterend',notice);throw e;
+}
+renderer.setPixelRatio(Math.min(window.devicePixelRatio||1,mobileMode?1.15:1.5));renderer.setSize(canvas.clientWidth,canvas.clientHeight,false);renderer.outputColorSpace=THREE.SRGBColorSpace;renderer.shadowMap.enabled=!mobileMode;
 scene=new THREE.Scene();scene.background=new THREE.Color(0x087d99);scene.fog=new THREE.FogExp2(0x087d99,.013);camera=new THREE.PerspectiveCamera(58,canvas.clientWidth/canvas.clientHeight,.1,240);camera.position.set(0,5,16);
 scene.add(new THREE.HemisphereLight(0xc9ffff,0x073453,2));
-renderer.toneMapping=THREE.ACESFilmicToneMapping;renderer.toneMappingExposure=1.18;renderer.shadowMap.type=THREE.PCFSoftShadowMap;
+renderer.toneMapping=THREE.ACESFilmicToneMapping;renderer.toneMappingExposure=1.18;if(!mobileMode)renderer.shadowMap.type=THREE.PCFSoftShadowMap;
 const keyLight=new THREE.DirectionalLight(0xd5fff2,2.1);keyLight.position.set(-9,18,10);keyLight.castShadow=true;scene.add(keyLight);const glow=new THREE.PointLight(0x42dfff,1.5,60);glow.position.set(0,8,-14);scene.add(glow);
 /* Soft sunbeams and drifting caustic shimmer complete the underwater atmosphere. */
 const beamMat=new THREE.MeshBasicMaterial({color:0x9cfff0,transparent:true,opacity:.045,depthWrite:false,side:THREE.DoubleSide});
@@ -81,21 +91,21 @@ const causticGroup=new THREE.Group();for(let i=0;i<14;i++){const ring=new THREE.
 
 const floor=new THREE.Mesh(new THREE.PlaneGeometry(180,180),mat(0x0b5672));floor.rotation.x=-Math.PI/2;floor.position.y=-8;floor.receiveShadow=true;scene.add(floor);
 const sand=new THREE.Mesh(new THREE.PlaneGeometry(180,180),mat(0x1b7d83));sand.rotation.x=-Math.PI/2;sand.position.set(0,-8.05,-70);scene.add(sand);
-for(let i=0;i<45;i++){const rock=ball(.5+Math.random()*.9,mat([0x0e7280,0x246c79,0x315e7d][i%3]));rock.scale.y=.45;rock.position.set((Math.random()-.5)*72,-7.6,-Math.random()*130);scene.add(rock);}
+for(let i=0;i<qualityCount(45,22);i++){const rock=ball(.5+Math.random()*.9,mat([0x0e7280,0x246c79,0x315e7d][i%3]));rock.scale.y=.45;rock.position.set((Math.random()-.5)*72,-7.6,-Math.random()*130);scene.add(rock);}
 const coralMats=[0xff8298,0xffb85e,0x9d8cff,0x55d7b6,0xf17cc2,0x63b8ff].map(c=>mat(c));
 /* Premium reef environment: branching coral, sculpted rock stacks and cave arches. */
 const reefStoneMats=[0x285e70,0x397b83,0x477b82,0x1c5369].map(c=>mat(c,.92));
 function addBranchingCoral(x,z,hue=0){const group=new THREE.Group(),material=coralMats[(hue+corals.length)%coralMats.length];const grow=(start,end,r,depth)=>{const dir=end.clone().sub(start),mesh=new THREE.Mesh(new THREE.CylinderGeometry(r*.62,r,dir.length(),8),material);mesh.position.copy(start).add(end).multiplyScalar(.5);mesh.quaternion.setFromUnitVectors(new THREE.Vector3(0,1,0),dir.clone().normalize());mesh.castShadow=true;group.add(mesh);if(depth>0){for(let n=0;n<2;n++){const side=new THREE.Vector3((Math.random()-.5)*1.4,.65,(Math.random()-.5)*1.2).normalize(),tip=end.clone().add(side.multiplyScalar(.75+Math.random()*.55));grow(end,tip,r*.68,depth-1);}}else{const bulb=ball(r*.9,material);bulb.position.copy(end);group.add(bulb);}};for(let k=0;k<3;k++){const base=new THREE.Vector3((Math.random()-.5)*.8,0,(Math.random()-.5)*.5);grow(base,new THREE.Vector3(base.x+(Math.random()-.5)*.7,h*(.55+Math.random()*.45),base.z),.22,2);}group.position.set(x,-8,z);scene.add(group);corals.push(group);return group;}
-for(let i=0;i<24;i++)addBranchingCoral((Math.random()-.5)*70,-Math.random()*145-8,i);
+for(let i=0;i<qualityCount(24,12);i++)addBranchingCoral((Math.random()-.5)*70,-Math.random()*145-8,i);
 function addRockFormation(x,z,scale=1){const group=new THREE.Group();for(let n=0;n<7;n++){const rock=new THREE.Mesh(new THREE.DodecahedronGeometry((.65+Math.random()*.8)*scale,1),reefStoneMats[n%reefStoneMats.length]);rock.position.set((Math.random()-.5)*2.8*scale,(Math.random()-.5)*1.5*scale,(Math.random()-.5)*1.8*scale);rock.rotation.set(Math.random(),Math.random(),Math.random());rock.scale.y=.65+Math.random()*.65;rock.castShadow=true;rock.receiveShadow=true;group.add(rock);}group.position.set(x,-7.5,z);scene.add(group);return group;}
-for(let i=0;i<26;i++)addRockFormation((Math.random()-.5)*76,-Math.random()*150-4,.7+Math.random()*.9);
+for(let i=0;i<qualityCount(26,13);i++)addRockFormation((Math.random()-.5)*76,-Math.random()*150-4,.7+Math.random()*.9);
 const caveMat=new THREE.MeshStandardMaterial({color:0x102f50,roughness:1,side:THREE.DoubleSide});
 for(let i=0;i<4;i++){const cave=new THREE.Mesh(new THREE.TorusGeometry(5.2+i*.35,1.65,12,36,Math.PI),caveMat);cave.rotation.z=Math.PI;cave.rotation.y=Math.PI/2;cave.scale.set(1.6,1.1,1);cave.position.set((i%2?1:-1)*(19+i*3),-3.5,-42-i*29);scene.add(cave);const dark=new THREE.Mesh(new THREE.CircleGeometry(5,32),mat(0x061b37));dark.position.set(cave.position.x,cave.position.y,cave.position.z-.4);dark.scale.set(1.35,1.05,1);scene.add(dark);}
 
-for(let i=0;i<42;i++){const g=new THREE.Group(),x=(Math.random()-.5)*68,z=-Math.random()*130+12;for(let j=0;j<5;j++){const h=1.2+Math.random()*2.8,b=new THREE.Mesh(new THREE.CylinderGeometry(.1,.24,h,9),coralMats[i%coralMats.length]);b.position.set((Math.random()-.5)*2,h/2,0);b.rotation.z=(Math.random()-.5)*.65;g.add(b);const tip=ball(.24,coralMats[i%coralMats.length]);tip.position.copy(b.position).add(new THREE.Vector3(0,h/2,0));g.add(tip);}g.position.set(x,-8,z);scene.add(g);corals.push(g);}
+for(let i=0;i<qualityCount(42,20);i++){const g=new THREE.Group(),x=(Math.random()-.5)*68,z=-Math.random()*130+12;for(let j=0;j<5;j++){const h=1.2+Math.random()*2.8,b=new THREE.Mesh(new THREE.CylinderGeometry(.1,.24,h,9),coralMats[i%coralMats.length]);b.position.set((Math.random()-.5)*2,h/2,0);b.rotation.z=(Math.random()-.5)*.65;g.add(b);const tip=ball(.24,coralMats[i%coralMats.length]);tip.position.copy(b.position).add(new THREE.Vector3(0,h/2,0));g.add(tip);}g.position.set(x,-8,z);scene.add(g);corals.push(g);}
 const fishPalette=[0xffb74f,0x69e1d5,0xff86b3,0xffe17b,0x9c91ff,0x8de17b];
 function makeFish(color,scale=1){const g=new THREE.Group(),m=mat(color,.42),body=ball(.62,m);body.scale.set(1.3,.75,.65);g.add(body);const tail=new THREE.Mesh(new THREE.ConeGeometry(.38,.75,3),m);tail.rotation.z=-Math.PI/2;tail.position.x=-.92;g.add(tail);const eye=ball(.07,mat(0x102d43));eye.position.set(.43,.16,.52);g.add(eye);const fin=new THREE.Mesh(new THREE.ConeGeometry(.24,.48,3),mat(color*.82));fin.position.set(-.05,-.48,0);fin.rotation.z=Math.PI;g.add(fin);g.scale.setScalar(scale);return g;}
-for(let i=0;i<24;i++){const f=makeFish(fishPalette[i%fishPalette.length],.65+Math.random()*.55);f.position.set((Math.random()-.5)*52,Math.random()*12-4,-Math.random()*110);scene.add(f);fishMeshes.push(f);}const schoolModels=['clownfish.glb','blue-tang.glb','pufferfish.glb','anglerfish.glb','shark.glb','whale.glb','dolphin.glb'];fishMeshes.forEach((f,i)=>attach3DModel(f,schoolModels[i%schoolModels.length],1.8));
+for(let i=0;i<qualityCount(24,12);i++){const f=makeFish(fishPalette[i%fishPalette.length],.65+Math.random()*.55);f.position.set((Math.random()-.5)*52,Math.random()*12-4,-Math.random()*110);scene.add(f);fishMeshes.push(f);}const schoolModels=['clownfish.glb','blue-tang.glb','pufferfish.glb','anglerfish.glb','shark.glb','whale.glb','dolphin.glb'];fishMeshes.forEach((f,i)=>attach3DModel(f,schoolModels[i%schoolModels.length],1.8));
 const creatureDefs=[
 {...creatures[0],color:0x73d9e6,x:-8,y:2,z:-15},{...creatures[1],color:0x69b879,x:8,y:-2,z:-28},{...creatures[2],color:0xff9a43,x:-12,y:-3,z:-42},{...creatures[3],color:0xd77be8,x:11,y:3,z:-55},{...creatures[4],color:0x517eae,x:-5,y:1,z:-70},{...creatures[5],color:0xe6a6e8,x:13,y:-1,z:-83},{...creatures[6],color:0xf2b56b,x:-14,y:2,z:-96},{...creatures[7],color:0x8da7b9,x:4,y:-4,z:-108},{...creatures[8],color:0xf0a45f,x:-9,y:-5,z:-119},{...creatures[9],color:0x8fc8db,x:14,y:1,z:-130}
 ];
@@ -115,11 +125,11 @@ for(const side of [-1,1]){const lamp=new THREE.SpotLight(0x9cffff,3,32,Math.PI/7
 for(let i=0;i<3;i++){const ring=new THREE.Mesh(new THREE.TorusGeometry(.27,.045,8,18),mat(0x214d6a,.35,.35));ring.position.set(-1.82,.12,(i-1)*.24);ring.rotation.y=Math.PI/2;submarine.add(ring);const blade=new THREE.Mesh(new THREE.BoxGeometry(.07,.8,.16),mat(0xffd36b,.35,.3));blade.position.copy(ring.position);submarine.add(blade);subPropellers.push(blade);}
 for(let i=0;i<4;i++){const port=new THREE.Mesh(new THREE.CircleGeometry(.13,20),mat(0xb8fbff,.15,.2));port.position.set(.15,.32,(i-1.5)*.38);port.rotation.x=-.3;submarine.add(port);}
 
-const pearlMat=mat(0xffe18a,.18,.7,.28);for(let i=0;i<24;i++){const p=new THREE.Mesh(new THREE.SphereGeometry(.25,18,14),pearlMat);p.position.set((Math.random()-.5)*38,Math.random()*13-5,-Math.random()*125-10);p.userData={kind:'pearl',used:false};scene.add(p);coins.push(p);}
-const bubbleMat=new THREE.MeshBasicMaterial({color:0xd6ffff,transparent:true,opacity:.48});for(let i=0;i<70;i++){const b=new THREE.Mesh(new THREE.SphereGeometry(.06+Math.random()*.09,8,8),bubbleMat);b.position.set((Math.random()-.5)*70,Math.random()*17-8,-Math.random()*140);scene.add(b);bubbles.push(b);}
+const pearlMat=mat(0xffe18a,.18,.7,.28);for(let i=0;i<qualityCount(24,14);i++){const p=new THREE.Mesh(new THREE.SphereGeometry(.25,18,14),pearlMat);p.position.set((Math.random()-.5)*38,Math.random()*13-5,-Math.random()*125-10);p.userData={kind:'pearl',used:false};scene.add(p);coins.push(p);}
+const bubbleMat=new THREE.MeshBasicMaterial({color:0xd6ffff,transparent:true,opacity:.48});for(let i=0;i<qualityCount(70,36);i++){const b=new THREE.Mesh(new THREE.SphereGeometry(.06+Math.random()*.09,8,8),bubbleMat);b.position.set((Math.random()-.5)*70,Math.random()*17-8,-Math.random()*140);scene.add(b);bubbles.push(b);}
 function makeTrash(x,y,z){const g=new THREE.Group(),bag=new THREE.Mesh(new THREE.BoxGeometry(.5,.7,.12),mat(0x9cb7c4));g.add(bag);const ring=new THREE.Mesh(new THREE.TorusGeometry(.28,.06,8,14),mat(0xeff4e9));ring.position.y=.42;g.add(ring);g.position.set(x,y,z);g.userData={kind:'trash',used:false};scene.add(g);trash.push(g);}
-for(let i=0;i<10;i++)makeTrash((Math.random()-.5)*26,Math.random()*9-4,-Math.random()*90-8);
-function resize(){renderer.setSize(canvas.clientWidth,canvas.clientHeight,false);camera.aspect=canvas.clientWidth/canvas.clientHeight;camera.updateProjectionMatrix();}new ResizeObserver(resize).observe(canvas);
+for(let i=0;i<qualityCount(10,8);i++)makeTrash((Math.random()-.5)*26,Math.random()*9-4,-Math.random()*90-8);
+function resize(){renderer.setSize(canvas.clientWidth,canvas.clientHeight,false);camera.aspect=canvas.clientWidth/canvas.clientHeight;camera.updateProjectionMatrix();}if('ResizeObserver' in window)new ResizeObserver(resize).observe(canvas);else window.addEventListener('resize',resize);
 function setTarget(e){const r=canvas.getBoundingClientRect();target.x=((e.clientX-r.left)/r.width-.5)*30;target.y=(.5-(e.clientY-r.top)/r.height)*13;}
 canvas.addEventListener('pointermove',e=>{if(e.pointerType==='mouse'||e.buttons)setTarget(e);});canvas.addEventListener('pointerdown',e=>{setTarget(e);if(mode==='reef'||mode==='deep')tryTap(e);else if(mode==='rescue')tryRescue(e);else if(mode==='submarine')tryPearl(e);});
 window.addEventListener('keydown',e=>{keys[e.key.toLowerCase()]=true;if(e.key.startsWith('Arrow'))e.preventDefault();});window.addEventListener('keyup',e=>keys[e.key.toLowerCase()]=false);
