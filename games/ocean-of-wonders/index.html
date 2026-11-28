@@ -30,11 +30,13 @@
 </div></section><section class="side-card"><h2 class="side-title">YOUR OCEAN MISSION</h2><p class="side-note" id="missionText">Discover 10 sea creatures and collect pearls as you explore. Tap a friendly creature to learn about it!</p><div class="progress" style="margin:10px 0 6px"><span id="missionProgress"></span></div><p class="side-note" id="missionCount">Your adventure is just beginning.</p></section></aside></main>
 <footer class="footer">A safe place to explore, learn and care for our blue planet.<br><a href="../../about.html">About</a><a href="../../privacy.html">Privacy</a><a href="../../parent-learning-centre/">For parents</a><a href="../">All games</a></footer></div>
 <div class="modal hidden" id="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle"><div class="modal-card"><div class="modal-head"><h2 id="modalTitle">Ocean discovery</h2><button class="close" id="closeModal" aria-label="Close">×</button></div><div id="modalBody"></div></div></div>
-<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js"}}</script>
-<script type="module">
-import { GLTFLoader } from "https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/loaders/GLTFLoader.js";
-import { clone as cloneSkeleton } from "https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/utils/SkeletonUtils.js";
-import * as THREE from 'https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js';
+<!-- Import-map compatibility shim: keeps the game controls and 3D modules working on a wider range of mobile browsers. -->
+<script async src="https://cdn.jsdelivr.net/npm/es-module-shims@1.10.0/dist/es-module-shims.js"></script>
+<script type="importmap-shim">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"}}</script>
+<script type="module-shim">
+import { GLTFLoader } from "three/addons/loaders/GLTFLoader.js";
+import { clone as cloneSkeleton } from "three/addons/utils/SkeletonUtils.js";
+import * as THREE from "three";
 const $=id=>document.getElementById(id),canvas=$('ocean');
 const creatures=[
 {name:'Dolphin',emoji:'🐬',fact:'Dolphins are mammals. They breathe air through a blowhole on top of their heads.',sound:'Click-click! Dolphins use sounds to find their way.'},
