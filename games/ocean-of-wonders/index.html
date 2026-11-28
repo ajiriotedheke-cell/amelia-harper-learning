@@ -31,6 +31,11 @@
 <footer class="footer">A safe place to explore, learn and care for our blue planet.<br><a href="../../about.html">About</a><a href="../../privacy.html">Privacy</a><a href="../../parent-learning-centre/">For parents</a><a href="../">All games</a></footer></div>
 <div class="modal hidden" id="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle"><div class="modal-card"><div class="modal-head"><h2 id="modalTitle">Ocean discovery</h2><button class="close" id="closeModal" aria-label="Close">×</button></div><div id="modalBody"></div></div></div>
 <!-- Native import maps are supported by current Android Chrome; avoid the async shim race on mobile. -->
+<script>
+window.__oceanLoadError='';
+window.addEventListener('error',function(e){const msg=e.message||(e.target&&(e.target.src||e.target.href))||'A script or resource failed to load';window.__oceanLoadError=String(msg).slice(0,240);});
+window.addEventListener('unhandledrejection',function(e){const r=e.reason;window.__oceanLoadError=String(r&&(r.message||r)||'An unhandled promise was rejected').slice(0,240);});
+</script>
 <script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"}}</script>
 <script type="module">
 import { GLTFLoader } from "three/addons/loaders/GLTFLoader.js";
@@ -213,7 +218,7 @@ window.__oceanModuleReady=true;
       if(banner)banner.textContent='Interactive controls enabled · 3D scene is still loading on this device.';
       const note=document.createElement('p');
       note.id='oceanLoadNotice';note.style.cssText='margin:8px auto;padding:9px 12px;max-width:720px;text-align:center;border-radius:12px;background:#fff1c9;color:#573d16;font-size:12px;font-weight:700';
-      note.textContent='Some 3D features could not start. The adventure buttons are available while we recover the scene.';
+      note.textContent=window.__oceanLoadError?'3D startup error: '+window.__oceanLoadError:'The 3D module did not finish loading. Check your connection to the game graphics files, then refresh.';
       const wrap=document.querySelector('.play-area');if(wrap&&!$('oceanLoadNotice'))wrap.insertBefore(note,wrap.querySelector('.toolbar'));
     }
   },3500);
