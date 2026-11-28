@@ -36,17 +36,18 @@
     {
       "id": "ocean-of-wonders",
       "title": "Ocean of Wonders",
-      "description": "Swim freely through a real-time 3D underwater reef, steer with your mouse and collect golden coins.",
+      "description": "Explore a colourful 3D ocean, discover 10 sea creatures, complete rescue missions, collect pearls, play ocean quizzes and build a dream aquarium.",
       "ageBands": [
+        "2-4",
         "5-7",
-        "8-10",
-        "11-12"
+        "8-10"
       ],
       "path": "/games/ocean-of-wonders/",
-      "category": "Adventure Universe",
+      "category": "Ocean Exploration & Learning",
       "status": "published",
       "featured": true,
-      "icon": "🐠"
+      "icon": "🌊",
+      "coverageNote": "Designed for young ocean explorers, with simple touch and mouse controls, narrated discoveries and optional learning challenges."
     },
     {
       "id": "amelias-little-wonder-world",
