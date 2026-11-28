@@ -152,4 +152,60 @@ animatedCreatures.forEach((animal,i)=>{const pulse=Math.sin(t*2.1+i)*.22;if(anim
 subPropellers.forEach((p,i)=>{p.rotation.x=t*15+i;});subLamps.forEach((l,i)=>{l.intensity=2.5+Math.sin(t*4+i)*.5;});causticGroup.children.forEach((r,i)=>{r.rotation.z=Math.sin(t*.4+i)*.2;r.material.opacity=.07+Math.abs(Math.sin(t*.8+i))*.07;});
 coins.forEach((c,i)=>{c.rotation.y+=dt*1.2;c.position.y+=Math.sin(t+i)*.0008;});bubbles.forEach((b,i)=>{b.position.y+=dt*(.3+(i%5)*.12);if(b.position.y>11)b.position.y=-8;});corals.forEach((c,i)=>c.rotation.z=Math.sin(t*.3+i)*.018);trash.forEach((o,i)=>{o.rotation.y=Math.sin(t+i)*.2;o.position.y+=Math.sin(t*.8+i)*.0008;});renderer.render(scene,camera);}
 load();updateHUD();clock=new THREE.Clock();animate(0);
+window.__oceanModuleReady=true;
+</script>
+<!-- Independent control layer: keeps buttons usable even if WebGL or an ES module fails on a mobile browser. -->
+<script>
+(function(){
+  const $=id=>document.getElementById(id);
+  const modes={
+    reef:['Coral Kingdom','Explore the reef and tap sea creatures to discover them.'],
+    rescue:['Ocean Rescue','Help clean the ocean! Tap floating rubbish to rescue the reef.'],
+    submarine:['Submarine Treasure Quest','Take a submarine ride and collect glowing pearls.'],
+    aquarium:['My Dream Aquarium','Make your aquarium your own and welcome new fish.'],
+    learning:['Ocean Learning Games','Answer fun ocean questions and learn about sea life.'],
+    deep:['Deep Ocean Discovery','Explore the glowing deep sea and find hidden wonders.']
+  };
+  function modal(title,body){
+    const m=$('modal'),t=$('modalTitle'),b=$('modalBody');
+    if(!m||!t||!b)return;
+    t.textContent=title;b.innerHTML=body;m.classList.remove('hidden');
+  }
+  function close(){if($('modal'))$('modal').classList.add('hidden');}
+  function choose(mode){
+    document.querySelectorAll('.area').forEach(x=>x.classList.toggle('active',x.dataset.mode===mode));
+    if($('missionBanner'))$('missionBanner').textContent=modes[mode][1];
+    if($('missionText'))$('missionText').textContent=modes[mode][1];
+    if($('welcome'))$('welcome').classList.add('hidden');
+    if($('modal'))close();
+    if(mode==='learning')modal('Ocean Learning','<p>The ocean quiz is temporarily unavailable because the 3D game engine did not finish loading. You can still explore the other game sections.</p><button class="primary" id="fallbackClose">Continue</button>');
+    if(mode==='aquarium')modal('Dream Aquarium','<p>Your aquarium adventure is ready to explore when the game engine finishes loading.</p><button class="primary" id="fallbackClose">Continue</button>');
+  }
+  function bind(){
+    if(window.__oceanFallbackBound)return;
+    window.__oceanFallbackBound=true;
+    document.addEventListener('click',function(e){
+      const b=e.target.closest('button');if(!b)return;
+      if(b.id==='begin'){if($('welcome'))$('welcome').classList.add('hidden');choose('reef');}
+      else if(b.matches('.area[data-mode]'))choose(b.dataset.mode);
+      else if(b.id==='homeBtn')choose('reef');
+      else if(b.id==='howBtn')modal('How to play','<p>Choose one of the six adventures. On a phone, drag across the ocean scene to swim and tap creatures or objects to interact.</p><p>If the 3D scene does not load, refresh the page after the game update has deployed.</p><button class="primary" id="fallbackClose">Got it</button>');
+      else if(b.id==='journalBtn')modal('Discovery Book','<p>Your discovery book will be available once the game engine is ready.</p><button class="primary" id="fallbackClose">Close</button>');
+      else if(b.id==='soundBtn'||b.id==='soundToggle'){const off=b.dataset.muted!=='true';document.querySelectorAll('#soundBtn,#soundToggle').forEach(x=>{x.dataset.muted=String(off);x.textContent=off?'🔇 Sound off':(x.id==='soundBtn'?'🎵 Sound on':'🔊 Sound on');});}
+      else if(b.id==='closeModal'||b.id==='fallbackClose'||b.id==='gotIt'||b.id==='continue')close();
+    });
+    const m=$('modal');if(m)m.addEventListener('click',e=>{if(e.target===m)close();});
+  }
+  setTimeout(function(){
+    if(!window.__oceanModuleReady){
+      bind();
+      const banner=$('missionBanner');
+      if(banner)banner.textContent='Interactive controls enabled · 3D scene is still loading on this device.';
+      const note=document.createElement('p');
+      note.id='oceanLoadNotice';note.style.cssText='margin:8px auto;padding:9px 12px;max-width:720px;text-align:center;border-radius:12px;background:#fff1c9;color:#573d16;font-size:12px;font-weight:700';
+      note.textContent='Some 3D features could not start. The adventure buttons are available while we recover the scene.';
+      const wrap=document.querySelector('.play-area');if(wrap&&!$('oceanLoadNotice'))wrap.insertBefore(note,wrap.querySelector('.toolbar'));
+    }
+  },3500);
+})();
 </script></body></html>
