@@ -1,6 +1,12 @@
 const form = document.getElementById('settings-form');
 const statusEl = document.getElementById('status');
 const submitButton = form?.querySelector('button[type="submit"]');
+const DEFAULT_SOCIAL_LINKS = {
+  facebookUrl: 'https://web.facebook.com/AmeliaHarperKids/',
+  youtubeUrl: 'https://www.youtube.com/@kidsAmeliaHarper',
+  tiktokUrl: 'https://www.tiktok.com/@ameliaharperkids',
+  gumroadStoreUrl: 'https://ajiriotd.gumroad.com/'
+};
 
 function showStatus(message, kind = 'info') {
   statusEl.textContent = message;
@@ -11,7 +17,7 @@ function showStatus(message, kind = 'info') {
 async function readResponse(response) {
   const data = await response.json().catch(() => ({}));
   if (!response.ok) {
-    if (response.status === 403) throw new Error('Cloudflare Access is not authorising this administrator. Check the Access application and ADMIN_EMAIL setting.');
+    if (response.status === 403) throw new Error('Cloudflare Access is not authorising this administrator. Confirm the Access policy and that ADMIN_EMAIL exactly matches your Access login email.');
     if (response.status === 503) throw new Error('The website database is not connected yet. Configure the D1 database binding named DB in Cloudflare Pages.');
     throw new Error(data.error || `Request failed (${response.status}).`);
   }
@@ -32,21 +38,27 @@ function getYouTubeId(rawUrl) {
   return id;
 }
 
+function populateSettings(data = {}) {
+  const merged = { ...DEFAULT_SOCIAL_LINKS, ...data };
+  for (const [key, value] of Object.entries(merged)) {
+    const field = form.elements.namedItem(key);
+    if (!field) continue;
+    if (field.type === 'checkbox') field.checked = Boolean(value);
+    else if (key === 'youtubeVideos' && Array.isArray(value)) field.value = value.map(video => `${video.title} | https://www.youtube.com/watch?v=${video.videoId}`).join('\n');
+    else field.value = value ?? '';
+  }
+}
+
 async function loadSettings() {
-  showStatus('Checking saved settings…');
+  showStatus('Loading saved settings…');
   try {
     const response = await fetch('../api/config', { cache: 'no-store' });
     const data = await readResponse(response);
-    for (const [key, value] of Object.entries(data)) {
-      const field = form.elements.namedItem(key);
-      if (!field) continue;
-      if (field.type === 'checkbox') field.checked = Boolean(value);
-      else if (key === 'youtubeVideos' && Array.isArray(value)) field.value = value.map(video => `${video.title} | https://www.youtube.com/watch?v=${video.videoId}`).join('\n');
-      else field.value = value ?? '';
-    }
-    showStatus('Saved settings loaded. You can edit and save your links.', 'success');
+    populateSettings(data);
+    showStatus('Settings loaded. Your four social links are prefilled; review and save when administrator access is authorised.', 'success');
   } catch (error) {
-    showStatus(error.message, 'error');
+    populateSettings();
+    showStatus(`${error.message} Your four social links are prefilled locally; saving still requires the database and administrator access.`, 'error');
   }
 }
 
