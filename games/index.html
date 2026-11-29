@@ -36,13 +36,13 @@
    card.append(icon,meta,title,desc);
    if(g.coverageNote){const note=document.createElement('p');note.className='coverage-note';note.textContent=g.coverageNote;card.append(note);}
    if(g.status==='published'&&g.path){const link=document.createElement('a');link.className='btn primary';link.href='..'+g.path+(a?'?age='+encodeURIComponent(a):'');link.textContent='Play now →';card.append(link);}
-   else{const status=document.createElement('span');status.className='status-pill';status.textContent='Coming soon';card.append(status);}
+
    cards.append(card);
   });
  }
  try{
   const response=await fetch('../game-library.json');if(!response.ok)throw new Error('Could not load game library');
-  const data=await response.json();games=Array.isArray(data.games)?data.games:[];
+  const data=await response.json();games=Array.isArray(data.games)?data.games.filter(g=>g&&g.status==='published'&&g.path):[];
   [...new Set(games.map(g=>g.category).filter(Boolean))].sort().forEach(value=>{const o=document.createElement('option');o.value=value;o.textContent=value;category.append(o)});
   render();
  }catch(e){count.textContent='The game library could not be loaded.';cards.textContent='Please refresh the page in a moment.';}
