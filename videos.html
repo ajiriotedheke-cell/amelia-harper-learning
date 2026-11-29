@@ -53,7 +53,7 @@
   const config=await response.json();
   const videos=Array.isArray(config.youtubeVideos)?config.youtubeVideos:[];
   grid.replaceChildren();
-  if(!videos.length){const empty=document.createElement('p');empty.className='video-empty';empty.textContent='Our video collection is being prepared. Please come back soon!';grid.append(empty);}
+  if(!videos.length){const empty=document.createElement('p');empty.className='video-empty';empty.textContent='Our video collection is being updated.';grid.append(empty);}
   videos.forEach(video=>{
    if(!video||typeof video.title!=='string'||!/^[A-Za-z0-9_-]{11}$/.test(video.videoId||''))return;
    const card=document.createElement('article');card.className='video-card';
