@@ -1,0 +1,62 @@
+/* Amelia Harper Kids — Support Us page */
+.support-page{overflow:hidden}
+.support-hero{max-width:1180px;margin:0 auto;padding:72px 25px 65px;display:grid;grid-template-columns:1fr 1fr;gap:54px;align-items:center}
+.support-hero h1{font:600 clamp(42px,5.8vw,68px)/1.02 Fredoka;letter-spacing:-.04em;margin:16px 0}
+.support-hero h1 em{font-style:normal;color:#e76d96}
+.support-hero-copy>p{color:var(--muted);font-size:15px;line-height:1.8;max-width:590px}
+.support-hero-copy .support-hero-lead{font-size:19px;line-height:1.55;color:#44366f;font-weight:700}
+.support-primary-cta,.support-secondary-cta{display:inline-flex;align-items:center;justify-content:center;gap:13px;border-radius:30px;padding:15px 23px;background:var(--purple);color:#fff;font-size:13px;font-weight:800;box-shadow:0 9px 22px #5b45b52a;transition:transform .2s}
+.support-primary-cta:hover,.support-secondary-cta:hover{transform:translateY(-2px)}
+.support-currency-note{font-size:11px!important;color:#8b8499!important;margin-top:14px}
+.support-hero-art{position:relative}
+.support-hero-art>img{display:block;width:100%;border-radius:30px;border:7px solid #fff;box-shadow:0 22px 60px #35245e20}
+.hero-art-note{position:absolute;left:-22px;bottom:20px;background:white;border-radius:17px;padding:13px 17px;display:flex;gap:11px;align-items:center;box-shadow:var(--shadow-card)}
+.hero-art-note>span:first-child{font-size:27px}.hero-art-note strong,.hero-art-note small{display:block}.hero-art-note strong{font:600 15px Fredoka}.hero-art-note small{font-size:10px;color:var(--muted);margin-top:3px}
+.support-belief{display:flex;justify-content:center;gap:15px 34px;flex-wrap:wrap;padding:22px 18px;background:#f4f0ff;color:#62558a;font-size:12px;font-weight:800}
+.support-section{max-width:1130px;margin:auto;padding:78px 25px}
+.support-section-heading{max-width:720px;margin-bottom:30px}
+.support-section-heading h2,.support-vision h2,.support-final-cta h2{font:600 clamp(31px,4vw,45px)/1.1 Fredoka;letter-spacing:-.025em;margin:10px 0}
+.support-section-heading>p,.support-intro-copy p,.support-vision p{color:var(--muted);font-size:14px;line-height:1.8}
+.support-intro{display:grid;grid-template-columns:.9fr 1.1fr;gap:55px;align-items:start}
+.support-intro .support-section-heading{margin:0}
+.support-intro-copy p:first-child{margin-top:0}
+.support-work{max-width:none;background:#faf7ff;padding-left:max(calc((100% - 1080px)/2),5%);padding-right:max(calc((100% - 1080px)/2),5%)}
+.support-work .support-section-heading{max-width:740px}
+.support-work-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.support-work-card{background:white;border:1px solid #eee8f7;border-radius:22px;padding:23px;box-shadow:0 9px 28px #33245e08}
+.support-work-icon{width:48px;height:48px;display:grid;place-items:center;border-radius:15px;background:#f3efff;font-size:25px}
+.support-work-card h3,.giving-card h3{font:600 20px/1.2 Fredoka;margin:16px 0 9px}
+.support-work-card p,.giving-card p{color:var(--muted);font-size:12px;line-height:1.75;margin:0}
+.support-quote{padding:52px 22px;text-align:center;background:linear-gradient(115deg,#302b70,#6550b3 70%,#8a71c9);color:#fff}
+.support-quote p{font:600 clamp(25px,4vw,38px)/1.2 Fredoka;max-width:850px;margin:0 auto 12px}
+.support-quote span{font-size:11px;color:#e5def8;font-weight:700;letter-spacing:.06em}
+.giving-section{scroll-margin-top:100px}
+.giving-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:15px}
+.giving-card{border:1px solid var(--line);border-radius:21px;padding:23px;background:#fff;min-height:190px}
+.giving-card-featured{background:#f4f0ff;border-color:#dcd1f6}
+.giving-amount{font:600 36px Fredoka;color:#5b45b5}
+.giving-card h3{margin:8px 0}
+.giving-disclaimer{font-size:11px;line-height:1.7;color:#777187;margin:18px 0 25px}
+.donation-status{display:flex;align-items:flex-start;gap:14px;max-width:760px;margin:0 auto;padding:19px 21px;background:#fff8e9;border:1px solid #f2dfb5;border-radius:17px;color:#594a2d}
+.donation-status>span{font-size:23px}.donation-status strong{font:600 17px Fredoka}.donation-status p{font-size:12px;line-height:1.65;margin:5px 0 0;color:#756647}
+.support-vision{display:grid;grid-template-columns:.85fr 1.15fr;gap:55px;align-items:center}
+.support-vision-art img{display:block;width:100%;border-radius:25px;border:6px solid white;box-shadow:var(--shadow-card)}
+.support-vision h2{margin:10px 0 15px}
+.support-secondary-cta{background:#f1edfc;color:var(--purple);box-shadow:none;margin-top:8px}
+.support-faq{background:#faf7ff;padding:75px max(calc((100% - 850px)/2),5%)}
+.support-faq .support-section-heading{margin-bottom:25px}
+.support-faq details{background:white;border:1px solid #eee8f7;border-radius:14px;margin:10px 0;padding:17px 19px}
+.support-faq summary{font:600 16px Fredoka;cursor:pointer;list-style:none;position:relative;padding-right:25px}
+.support-faq summary::-webkit-details-marker{display:none}
+.support-faq summary:after{content:"+";position:absolute;right:0;top:-3px;color:var(--purple);font:700 22px 'DM Sans'}
+.support-faq details[open] summary:after{content:"−"}
+.support-faq details p{font-size:12px;line-height:1.75;color:var(--muted);margin:12px 0 0}
+.support-final-cta{margin:0 auto 20px;max-width:1130px;padding:55px 30px;text-align:center;border-radius:28px;background:linear-gradient(120deg,#fff0e8,#f1ebff)}
+.support-final-cta .eyebrow{color:#8b70c7}
+.support-final-cta h2{max-width:720px;margin:12px auto}
+.support-final-cta p{max-width:650px;margin:0 auto 23px;color:var(--muted);font-size:14px;line-height:1.8}
+.support-final-cta small{display:block;margin-top:13px;color:#898298;font-size:10px}
+@media(max-width:850px){.support-hero{gap:30px;padding-top:55px}.support-work-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.support-intro,.support-vision{gap:30px}}
+@media(max-width:620px){.support-hero{grid-template-columns:1fr;padding:35px 20px 45px;gap:25px}.support-hero-art{order:-1}.support-hero-art>img{border-width:4px;border-radius:22px}.hero-art-note{left:8px;bottom:12px;padding:10px 12px}.support-hero h1{font-size:clamp(42px,12vw,54px)}.support-hero-copy .support-hero-lead{font-size:17px}.support-belief{justify-content:flex-start;gap:12px 18px;font-size:10px}.support-section{padding:58px 20px}.support-intro,.support-vision{grid-template-columns:1fr;gap:12px}.support-work{padding:58px 20px}.support-work-grid,.giving-grid{grid-template-columns:1fr 1fr;gap:10px}.support-work-card,.giving-card{padding:16px;border-radius:17px}.support-work-card h3,.giving-card h3{font-size:17px}.support-work-card p,.giving-card p{font-size:11px}.giving-card{min-height:180px}.giving-amount{font-size:31px}.support-quote{padding:42px 22px}.support-faq{padding:58px 20px}.support-faq summary{font-size:14px}.support-final-cta{margin:0 14px 15px;padding:42px 22px;border-radius:23px}}
+@media(max-width:380px){.support-work-grid,.giving-grid{grid-template-columns:1fr}.giving-card{min-height:0}}
+@media(prefers-reduced-motion:reduce){.support-primary-cta,.support-secondary-cta{transition:none}}
