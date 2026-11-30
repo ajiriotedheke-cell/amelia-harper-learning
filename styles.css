@@ -276,3 +276,7 @@ footer a:hover{transform:translateX(3px)}
 #songs .song-category-copy strong{font-size:15px}
 @media(max-width:900px){#songs .song-category-grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
 @media(max-width:600px){#songs .song-category-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}#songs .song-category-art{height:88px!important;min-height:88px}#songs .song-category-art img{max-width:82px!important;max-height:74px!important}}
+
+/* Shared footer donation button */
+footer .footer-donate-link{display:inline-flex;align-items:center;justify-content:center;margin-top:14px;padding:10px 20px;border-radius:999px;background:#f5b942;color:#30205f!important;font-weight:800;font-size:14px;line-height:1.2;text-decoration:none!important;box-shadow:0 4px 12px rgba(35,24,76,.16);transition:transform .2s ease,box-shadow .2s ease}
+footer .footer-donate-link:hover,footer .footer-donate-link:focus-visible{transform:translateY(-2px);box-shadow:0 7px 16px rgba(35,24,76,.22);outline:2px solid #30205f;outline-offset:3px}
