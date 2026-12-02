@@ -53,7 +53,14 @@
   const response=await fetch('/api/config',{cache:'no-store'});
   if(!response.ok)throw new Error('The video collection is not available right now.');
   const config=await response.json();
-  const videos=Array.isArray(config.youtubeVideos)?config.youtubeVideos:[];
+  const savedVideos=Array.isArray(config.youtubeVideos)?config.youtubeVideos:[];
+  const starterVideos=[
+   {title:'Tumi and the Little Star – A Magical Bedtime Story',videoId:'7TeRfHEeEjM'},
+   {title:'Kpakpa Dance – Kids Dance Short',videoId:'v9a_wFgRPVA'},
+   {title:'Shine, Little Star – Kids Song Short',videoId:'6aHsJlYibQM'}
+  ];
+  const savedIds=new Set(savedVideos.map(video=>video&&video.videoId).filter(Boolean));
+  const videos=[...savedVideos,...starterVideos.filter(video=>!savedIds.has(video.videoId))];
   grid.replaceChildren();
   if(!videos.length){const empty=document.createElement('p');empty.className='video-empty';empty.textContent='Our video collection is being updated.';grid.append(empty);}
   videos.forEach(video=>{
