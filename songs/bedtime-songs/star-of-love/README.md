@@ -1,0 +1,1 @@
+Star of Love assets folder. Upload Star of Love.mp3 and star-of-love.jpg here.
