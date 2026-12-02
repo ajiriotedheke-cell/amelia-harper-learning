@@ -5,3 +5,64 @@ function setLink(id,url){const el=document.getElementById(id);if(!el)return;if(u
 
 // Add a consistent donation call-to-action to every page footer.
 document.querySelectorAll('footer .footer-brand').forEach(brand=>{if(brand.querySelector('.footer-donate-link'))return;const link=document.createElement('a');link.className='footer-donate-link';link.href='https://flutterwave.com/donate/8kyhxgfqbofi';link.target='_blank';link.rel='noopener noreferrer';link.textContent='Support Us';link.setAttribute('aria-label','Support Amelia Harper Kids');brand.appendChild(link)});
+
+
+// Add responsive AdSense placements across public pages.
+// The publisher loader is already included in each page's <head>; do not load it again.
+(function addAdSensePlacements(){
+  if (location.pathname.startsWith('/admin')) return;
+  const main = document.querySelector('main');
+  const header = document.querySelector('.site-header, header');
+  const footer = document.querySelector('footer');
+  if (!main || !footer || document.querySelector('.ahk-ad-slot')) return;
+
+  const createAdSlot = (position) => {
+    const wrap = document.createElement('div');
+    wrap.className = 'ahk-ad-slot ahk-ad-slot-' + position;
+    wrap.setAttribute('aria-label', 'Advertisement');
+    wrap.style.cssText = 'width:100%;max-width:1100px;margin:24px auto;padding:12px 16px;box-sizing:border-box;text-align:center;clear:both;';
+    const label = document.createElement('div');
+    label.textContent = 'Advertisement';
+    label.style.cssText = 'font:11px/1.4 Arial,sans-serif;letter-spacing:.08em;text-transform:uppercase;color:#777;margin-bottom:8px;';
+    const ins = document.createElement('ins');
+    ins.className = 'adsbygoogle';
+    ins.style.cssText = 'display:block;min-height:90px;width:100%;';
+    ins.setAttribute('data-ad-client', 'ca-pub-3866139033268742');
+    ins.setAttribute('data-ad-slot', '1642742274');
+    ins.setAttribute('data-ad-format', 'auto');
+    ins.setAttribute('data-full-width-responsive', 'true');
+    wrap.append(label, ins);
+    return {wrap, ins};
+  };
+
+  const placements = [];
+  // Placement 1: after the main site navigation/header.
+  if (header && header.parentNode) {
+    const top = createAdSlot('top');
+    header.insertAdjacentElement('afterend', top.wrap);
+    placements.push(top.ins);
+  }
+
+  // Placement 2: within the content flow, after an early content section.
+  const contentBlocks = Array.from(main.children).filter(el => /^(SECTION|ARTICLE|DIV)$/i.test(el.tagName));
+  if (contentBlocks.length >= 2) {
+    const middleIndex = Math.min(contentBlocks.length - 1, Math.max(1, Math.floor(contentBlocks.length / 2)));
+    const middle = createAdSlot('middle');
+    contentBlocks[middleIndex].insertAdjacentElement('beforebegin', middle.wrap);
+    placements.push(middle.ins);
+  }
+
+  // Placement 3: immediately before the footer.
+  const bottom = createAdSlot('bottom');
+  footer.insertAdjacentElement('beforebegin', bottom.wrap);
+  placements.push(bottom.ins);
+
+  // Use the existing AdSense loader and request an ad for each inserted unit.
+  placements.forEach(ins => {
+    try {
+      (window.adsbygoogle = window.adsbygoogle || []).push({});
+    } catch (error) {
+      // Ad serving may be unavailable until the site is approved or ads are enabled.
+    }
+  });
+})();
