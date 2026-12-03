@@ -18,8 +18,12 @@
 .video-card{background:#fff;border:1px solid var(--line-strong);border-radius:24px;padding:16px;box-shadow:var(--shadow-card);min-width:0}
 .video-frame{aspect-ratio:16/9;background:linear-gradient(135deg,#eee8ff,#fff1e8);border-radius:16px;overflow:hidden;display:grid;place-items:center}
 .video-frame iframe{width:100%;height:100%;border:0}
-.video-load{width:100%;height:100%;border:0;background:transparent;cursor:pointer;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;color:#4b3b88;font:700 15px 'DM Sans'}
-.video-load .play{width:64px;height:64px;border-radius:50%;background:#fff;box-shadow:0 8px 24px #34235c22;display:grid;place-items:center;font-size:26px;color:#e45b75}
+.video-load{position:relative;width:100%;height:100%;padding:0;border:0;background:#eee8ff;cursor:pointer;display:grid;place-items:center;overflow:hidden;color:#fff;font:700 15px 'DM Sans'}
+.video-load .video-thumbnail{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
+.video-load .play{position:relative;z-index:1;width:68px;height:48px;border-radius:14px;background:#f00024;box-shadow:0 4px 18px #0005;display:grid;place-items:center;font-size:28px;color:#fff;padding-left:3px}
+.video-load:after{content:'';position:absolute;inset:0;background:#00000012;pointer-events:none}
+.video-load:hover .play{background:#d90020;transform:scale(1.06)}
+.video-load .load-label{position:absolute;z-index:1;left:10px;bottom:10px;padding:5px 9px;border-radius:6px;background:#0009;color:#fff;font-size:11px;font-weight:700}
 .video-load:focus-visible{outline:3px solid #e5b83f;outline-offset:-5px}
 .video-card h2{font:600 22px Fredoka;margin:14px 2px 5px}
 .video-card p{font-size:12px;color:#80798e;margin:0 2px 8px}
@@ -68,9 +72,10 @@
    const card=document.createElement('article');card.className='video-card';
    const frame=document.createElement('div');frame.className='video-frame';
    const load=document.createElement('button');load.type='button';load.className='video-load';load.setAttribute('aria-label','Load YouTube player for '+video.title);
+   const thumbnail=document.createElement('img');thumbnail.className='video-thumbnail';thumbnail.src='https://i.ytimg.com/vi/'+encodeURIComponent(video.videoId)+'/hqdefault.jpg';thumbnail.alt='';thumbnail.loading='eager';thumbnail.decoding='async';
    const play=document.createElement('span');play.className='play';play.setAttribute('aria-hidden','true');play.textContent='▶';
-   const prompt=document.createElement('span');prompt.textContent='Load video player';
-   load.append(play,prompt);frame.append(load);
+   const prompt=document.createElement('span');prompt.className='load-label';prompt.textContent='Play video';
+   load.append(thumbnail,play,prompt);frame.append(load);
    load.addEventListener('click',()=>{
     const iframe=document.createElement('iframe');
     iframe.src='https://www.youtube.com/embed/'+encodeURIComponent(video.videoId)+'?playsinline=1&rel=0';
