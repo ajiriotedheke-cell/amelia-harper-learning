@@ -78,7 +78,7 @@
   featuredButton?.addEventListener('click',()=>{
    const frame=document.getElementById('featured-bedtime-player');
    const iframe=document.createElement('iframe');
-   iframe.src='https://www.youtube.com/embed/6aHsJlYibQM?playsinline=1&rel=0';
+   iframe.src='https://www.youtube.com/embed/6aHsJlYibQM?playsinline=1&rel=0&loop=1&playlist=6aHsJlYibQM';
    iframe.title='Shine, Little Star – Amelia Harper Kids bedtime song';
    iframe.loading='lazy';iframe.referrerPolicy='strict-origin-when-cross-origin';
    iframe.allow='encrypted-media; picture-in-picture; fullscreen';iframe.allowFullscreen=true;
@@ -105,7 +105,7 @@
    load.append(thumbnail,play,prompt);frame.append(load);
    load.addEventListener('click',()=>{
     const iframe=document.createElement('iframe');
-    iframe.src='https://www.youtube.com/embed/'+encodeURIComponent(video.videoId)+'?playsinline=1&rel=0';
+    iframe.src='https://www.youtube.com/embed/'+encodeURIComponent(video.videoId)+'?playsinline=1&rel=0&loop=1&playlist='+encodeURIComponent(video.videoId);
     iframe.title=video.title;iframe.loading='lazy';iframe.referrerPolicy='strict-origin-when-cross-origin';
     iframe.allow='encrypted-media; picture-in-picture; fullscreen';iframe.allowFullscreen=true;
     frame.replaceChildren(iframe);
