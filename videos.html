@@ -62,7 +62,7 @@
 <main id="main-content" class="video-page">
 <a class="text-link" href="index.html">← Back home</a>
 <section class="video-hero"><span class="eyebrow">THE AMELIA HARPER VIDEO CLUB</span><h1>Kids Songs, Bedtime Stories &amp; Relaxing Sleep Music for Children</h1><p>Help your little ones wind down and drift off to sleep with <strong>Amelia Harper’s popular bedtime relaxing songs for children</strong>. Explore our full collection of gentle lullabies, calming bedtime stories, and playful learning adventures designed specifically for babies, toddlers, and preschoolers. From soothing sleep music and classic nursery rhymes to interactive phonics songs, every video is crafted to spark curiosity, support healthy bedtime routines, and encourage early childhood development in a safe, kid-friendly environment.</p><p>Choose a video below and press play when you’re ready to watch right here on the page. Enjoying our music and stories? Subscribe to the <strong>Amelia Harper Kids YouTube channel</strong> to support our channel and stay connected with our newest relaxing bedtime songs, lullabies, and fun learning videos every week.</p><a class="video-subscribe" href="https://www.youtube.com/@kidsameliaharper" target="_blank" rel="noopener noreferrer" aria-label="Subscribe to Amelia Harper Kids on YouTube"><span aria-hidden="true">▶</span> Subscribe on YouTube</a></section>
-<section class="featured-bedtime" aria-labelledby="featured-bedtime-title"><h2 id="featured-bedtime-title">Featured: Amelia Harper’s Popular Bedtime Relaxing Songs for Children</h2><div class="featured-video-frame" id="featured-bedtime-player"><button class="featured-video-load" type="button" aria-label="Play Shine, Little Star bedtime song"><img src="https://i.ytimg.com/vi/6aHsJlYibQM/hqdefault.jpg" alt="" loading="eager" decoding="async"><span class="featured-play" aria-hidden="true">▶</span><span class="featured-play-label">Play bedtime song</span></button></div><p class="featured-bedtime-blurb">Looking for a peaceful night’s sleep? Press play on Amelia Harper’s popular bedtime relaxing song for children, featuring gentle melodies and calming animations designed to help toddlers and kids relax at bedtime.</p></section>
+<section class="featured-bedtime" aria-labelledby="featured-bedtime-title"><h2 id="featured-bedtime-title">Featured Video: New from Amelia Harper Kids</h2><div class="featured-video-frame" id="featured-bedtime-player"><button class="featured-video-load" type="button" aria-label="Play the featured Amelia Harper Kids video"><img src="https://i.ytimg.com/vi/y-E_utwkq3E/hqdefault.jpg" alt="" loading="eager" decoding="async"><span class="featured-play" aria-hidden="true">▶</span><span class="featured-play-label">Play featured video</span></button></div><p class="featured-bedtime-blurb">Enjoy our latest featured video from Amelia Harper Kids. Press play to watch right here on the website, or explore the rest of our songs, stories, and learning adventures below.</p></section>
 <section id="video-library" class="video-grid" aria-label="YouTube video library"><p class="video-empty">Loading our video collection…</p></section>
 </main>
 <footer><div class="footer-brand"><img src="assets/images/amelia-harper-logo.png" alt=""><b>Amelia Harper</b><p>Learn. Play. Sing. Dance. Grow.</p></div><div><b>Explore</b><a href="games/">Games</a><a href="stories.html">Audio stories</a><a href="songs.html">Songs</a><a href="videos.html">Watch videos</a></div><div><b>For parents</b><a href="index.html#parents">Community</a><a href="privacy.html">Privacy & safety</a></div><small>© <span id="year"></span> Amelia Harper.</small></footer>
@@ -78,8 +78,8 @@
   featuredButton?.addEventListener('click',()=>{
    const frame=document.getElementById('featured-bedtime-player');
    const iframe=document.createElement('iframe');
-   iframe.src='https://www.youtube.com/embed/6aHsJlYibQM?playsinline=1&rel=0&loop=1&playlist=6aHsJlYibQM';
-   iframe.title='Shine, Little Star – Amelia Harper Kids bedtime song';
+   iframe.src='https://www.youtube.com/embed/y-E_utwkq3E?playsinline=1&rel=0&loop=1&playlist=y-E_utwkq3E';
+   iframe.title='Featured video – Amelia Harper Kids';
    iframe.loading='lazy';iframe.referrerPolicy='strict-origin-when-cross-origin';
    iframe.allow='encrypted-media; picture-in-picture; fullscreen';iframe.allowFullscreen=true;
    frame.replaceChildren(iframe);
@@ -90,7 +90,8 @@
    {title:'Kpakpa Dance – Kids Dance Short',videoId:'v9a_wFgRPVA'},
    {title:'Shine, Little Star – Kids Song Short',videoId:'6aHsJlYibQM'},
    {title:'Thank You, Mama – You Are My Sunshine',videoId:'wlx0LlDfpUY'},
-   {title:'The Jump, Stomp & Phonics ABC Adventure',videoId:'_ug7T3oSpn8'}
+   {title:'The Jump, Stomp & Phonics ABC Adventure',videoId:'_ug7T3oSpn8'},
+   {title:'New Featured Video – Amelia Harper Kids',videoId:'y-E_utwkq3E'}
   ];
   const savedIds=new Set(savedVideos.map(video=>video&&video.videoId).filter(Boolean));
   const videos=[...savedVideos,...starterVideos.filter(video=>!savedIds.has(video.videoId))];
