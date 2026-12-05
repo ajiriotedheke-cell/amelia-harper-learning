@@ -88,7 +88,9 @@
   const starterVideos=[
    {title:'Tumi and the Little Star – A Magical Bedtime Story',videoId:'7TeRfHEeEjM'},
    {title:'Kpakpa Dance – Kids Dance Short',videoId:'v9a_wFgRPVA'},
-   {title:'Shine, Little Star – Kids Song Short',videoId:'6aHsJlYibQM'}
+   {title:'Shine, Little Star – Kids Song Short',videoId:'6aHsJlYibQM'},
+   {title:'Thank You, Mama – You Are My Sunshine',videoId:'wlx0LlDfpUY'},
+   {title:'The Jump, Stomp & Phonics ABC Adventure',videoId:'_ug7T3oSpn8'}
   ];
   const savedIds=new Set(savedVideos.map(video=>video&&video.videoId).filter(Boolean));
   const videos=[...savedVideos,...starterVideos.filter(video=>!savedIds.has(video.videoId))];
