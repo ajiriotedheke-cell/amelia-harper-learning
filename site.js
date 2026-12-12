@@ -76,12 +76,21 @@ document.querySelectorAll('footer .footer-brand').forEach(brand=>{if(brand.query
   wrap.id='ahk-language-wrap';
   wrap.className='ahk-language-wrap';
   wrap.setAttribute('aria-label','Choose website language');
-  wrap.innerHTML='<span class="ahk-language-label" aria-hidden="true">🌐</span><div id="google_translate_element"></div>';
+  wrap.innerHTML='<span class="ahk-language-label" aria-hidden="true">🌐</span><label class="ahk-language-sr" for="ahk-language-select">Select language</label><select id="ahk-language-select" aria-label="Choose website language"><option value="">Language</option><option value="en">English</option><option value="fr">Français</option><option value="es">Español</option><option value="pt">Português</option><option value="ar">العربية</option><option value="zh-CN">中文</option><option value="yo">Yorùbá</option><option value="no">Norsk</option></select><div id="google_translate_element" aria-hidden="true"></div>';
   const menu=header.querySelector('.menu-toggle');
   if(menu) header.insertBefore(wrap,menu); else header.appendChild(wrap);
+  const picker=wrap.querySelector('#ahk-language-select');
+  picker.addEventListener('change',function(){
+    const translated=document.querySelector('.goog-te-combo');
+    if(translated){translated.value=this.value;translated.dispatchEvent(new Event('change'));}
+    else if(this.value && this.value!=='en'){picker.value='';alert('The translation service is still loading. Please try again in a moment.');}
+    else if(this.value==='en'){document.cookie='googtrans=/en/en;path=/;max-age=0';document.cookie='googtrans=/en/en;domain='+location.hostname+';path=/;max-age=0';location.reload();}
+  });
   window.googleTranslateElementInit=function(){
     if(!window.google || !google.translate || !google.translate.TranslateElement) return;
     new google.translate.TranslateElement({pageLanguage:'en',includedLanguages:'en,fr,es,pt,ar,zh-CN,yo,no',autoDisplay:false,layout:google.translate.TranslateElement.InlineLayout.SIMPLE},'google_translate_element');
+    const combo=document.querySelector('.goog-te-combo');
+    if(combo) combo.setAttribute('aria-label','Google website translation language');
   };
   if(!document.querySelector('script[data-ahk-google-translate]')){
     const script=document.createElement('script');
