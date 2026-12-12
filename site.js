@@ -68,7 +68,7 @@ document.querySelectorAll('footer .footer-brand').forEach(brand=>{if(brand.query
 })();
 
 
-// Initialize the language control (HTML is rendered directly in the page header).
+// Initialize GTranslate website language selector.
 (function(){
   function initLanguagePicker(){
     let wrap=document.getElementById('ahk-language-wrap');
@@ -76,29 +76,22 @@ document.querySelectorAll('footer .footer-brand').forEach(brand=>{if(brand.query
       wrap=document.createElement('div');
       wrap.id='ahk-language-wrap';
       wrap.className='ahk-language-wrap';
-      wrap.innerHTML='<span class="ahk-language-label" aria-hidden="true">🌐</span><label class="ahk-language-sr" for="ahk-language-select">Choose language</label><select id="ahk-language-select" aria-label="Choose website language"><option value="">Language</option><option value="en">English</option><option value="fr">Français</option><option value="es">Español</option><option value="pt">Português</option><option value="ar">العربية</option><option value="zh-CN">中文</option><option value="yo">Yorùbá</option><option value="no">Norsk</option></select><div id="google_translate_element" aria-hidden="true"></div>';
+      wrap.innerHTML='<span class="ahk-language-label" aria-hidden="true">🌐</span><div class="gtranslate_wrapper" aria-label="Choose website language"></div>';
       document.body.appendChild(wrap);
     }
-    const picker=wrap.querySelector('#ahk-language-select');
-    if(picker && !picker.dataset.bound){
-      picker.dataset.bound='true';
-      picker.addEventListener('change',function(){
-        const combo=document.querySelector('.goog-te-combo');
-        if(this.value==='en'){document.cookie='googtrans=/en/en;path=/';location.reload();return;}
-        if(combo){combo.value=this.value;combo.dispatchEvent(new Event('change'));}
-        else{this.value='';alert('The translation service is loading. Please try again in a few seconds.');}
-      });
+    if(!window.gtranslateSettings){
+      window.gtranslateSettings={
+        "default_language":"en",
+        "languages":["en","fr","es","pt","ar","zh-CN","yo","no"],
+        "wrapper_selector":".gtranslate_wrapper"
+      };
     }
-    window.googleTranslateElementInit=function(){
-      if(!window.google || !google.translate || !google.translate.TranslateElement) return;
-      if(!document.querySelector('#google_translate_element .skiptranslate'))
-        new google.translate.TranslateElement({pageLanguage:'en',includedLanguages:'en,fr,es,pt,ar,zh-CN,yo,no',autoDisplay:false,layout:google.translate.TranslateElement.InlineLayout.SIMPLE},'google_translate_element');
-    };
-    if(!document.querySelector('script[data-ahk-google-translate]')){
+    if(!document.querySelector('script[data-ahk-gtranslate]')){
       const script=document.createElement('script');
-      script.src='https://translate.google.com/translate_a/element.js?cb=googleTranslateElementInit';
-      script.async=true;script.dataset.ahkGoogleTranslate='true';
-      document.head.appendChild(script);
+      script.src='https://cdn.gtranslate.net/widgets/latest/dropdown.js';
+      script.defer=true;
+      script.dataset.ahkGtranslate='true';
+      document.body.appendChild(script);
     }
   }
   if(document.readyState==='loading') document.addEventListener('DOMContentLoaded',initLanguagePicker,{once:true});
