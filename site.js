@@ -66,3 +66,28 @@ document.querySelectorAll('footer .footer-brand').forEach(brand=>{if(brand.query
     }
   });
 })();
+
+
+// Accessible site-wide language selector (Google Translate).
+(function addLanguageSelector(){
+  const header=document.querySelector('.site-header');
+  if(!header || document.getElementById('ahk-language-wrap')) return;
+  const wrap=document.createElement('div');
+  wrap.id='ahk-language-wrap';
+  wrap.className='ahk-language-wrap';
+  wrap.setAttribute('aria-label','Choose website language');
+  wrap.innerHTML='<span class="ahk-language-label" aria-hidden="true">🌐</span><div id="google_translate_element"></div>';
+  const menu=header.querySelector('.menu-toggle');
+  if(menu) header.insertBefore(wrap,menu); else header.appendChild(wrap);
+  window.googleTranslateElementInit=function(){
+    if(!window.google || !google.translate || !google.translate.TranslateElement) return;
+    new google.translate.TranslateElement({pageLanguage:'en',includedLanguages:'en,fr,es,pt,ar,zh-CN,yo,no',autoDisplay:false,layout:google.translate.TranslateElement.InlineLayout.SIMPLE},'google_translate_element');
+  };
+  if(!document.querySelector('script[data-ahk-google-translate]')){
+    const script=document.createElement('script');
+    script.src='https://translate.google.com/translate_a/element.js?cb=googleTranslateElementInit';
+    script.async=true;
+    script.dataset.ahkGoogleTranslate='true';
+    document.head.appendChild(script);
+  }
+})();
