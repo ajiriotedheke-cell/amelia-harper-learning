@@ -68,35 +68,32 @@ document.querySelectorAll('footer .footer-brand').forEach(brand=>{if(brand.query
 })();
 
 
-// Accessible site-wide language selector (Google Translate).
-(function addLanguageSelector(){
-  const header=document.querySelector('.site-header');
-  if(!header || document.getElementById('ahk-language-wrap')) return;
-  const wrap=document.createElement('div');
-  wrap.id='ahk-language-wrap';
-  wrap.className='ahk-language-wrap';
-  wrap.setAttribute('aria-label','Choose website language');
-  wrap.innerHTML='<span class="ahk-language-label" aria-hidden="true">🌐</span><label class="ahk-language-sr" for="ahk-language-select">Select language</label><select id="ahk-language-select" aria-label="Choose website language"><option value="">Language</option><option value="en">English</option><option value="fr">Français</option><option value="es">Español</option><option value="pt">Português</option><option value="ar">العربية</option><option value="zh-CN">中文</option><option value="yo">Yorùbá</option><option value="no">Norsk</option></select><div id="google_translate_element" aria-hidden="true"></div>';
-  const menu=header.querySelector('.menu-toggle');
-  if(menu) header.insertBefore(wrap,menu); else header.appendChild(wrap);
-  const picker=wrap.querySelector('#ahk-language-select');
-  picker.addEventListener('change',function(){
-    const translated=document.querySelector('.goog-te-combo');
-    if(translated){translated.value=this.value;translated.dispatchEvent(new Event('change'));}
-    else if(this.value && this.value!=='en'){picker.value='';alert('The translation service is still loading. Please try again in a moment.');}
-    else if(this.value==='en'){document.cookie='googtrans=/en/en;path=/;max-age=0';document.cookie='googtrans=/en/en;domain='+location.hostname+';path=/;max-age=0';location.reload();}
-  });
-  window.googleTranslateElementInit=function(){
-    if(!window.google || !google.translate || !google.translate.TranslateElement) return;
-    new google.translate.TranslateElement({pageLanguage:'en',includedLanguages:'en,fr,es,pt,ar,zh-CN,yo,no',autoDisplay:false,layout:google.translate.TranslateElement.InlineLayout.SIMPLE},'google_translate_element');
-    const combo=document.querySelector('.goog-te-combo');
-    if(combo) combo.setAttribute('aria-label','Google website translation language');
-  };
-  if(!document.querySelector('script[data-ahk-google-translate]')){
-    const script=document.createElement('script');
-    script.src='https://translate.google.com/translate_a/element.js?cb=googleTranslateElementInit';
-    script.async=true;
-    script.dataset.ahkGoogleTranslate='true';
-    document.head.appendChild(script);
+// Floating, always-visible language selector. Kept independent of the navigation menu.
+(function(){
+  function installLanguagePicker(){
+    if(document.getElementById('ahk-language-wrap')) return;
+    const wrap=document.createElement('div');
+    wrap.id='ahk-language-wrap';
+    wrap.className='ahk-language-wrap';
+    wrap.innerHTML='<span class="ahk-language-label" aria-hidden="true">🌐</span><label class="ahk-language-sr" for="ahk-language-select">Choose language</label><select id="ahk-language-select" aria-label="Choose website language"><option value="">Language</option><option value="en">English</option><option value="fr">Français</option><option value="es">Español</option><option value="pt">Português</option><option value="ar">العربية</option><option value="zh-CN">中文</option><option value="yo">Yorùbá</option><option value="no">Norsk</option></select><div id="google_translate_element" aria-hidden="true"></div>';
+    document.body.appendChild(wrap);
+    const picker=wrap.querySelector('select');
+    picker.addEventListener('change',function(){
+      const apply=()=>{const combo=document.querySelector('.goog-te-combo');if(combo){combo.value=picker.value;combo.dispatchEvent(new Event('change'));return true;}return false;};
+      if(picker.value==='en'){document.cookie='googtrans=/en/en;path=/';location.reload();return;}
+      if(!apply()){picker.value='';alert('Translation is loading. Please try again in a few seconds.');}
+    });
+    window.googleTranslateElementInit=function(){
+      if(!window.google || !google.translate || !google.translate.TranslateElement) return;
+      new google.translate.TranslateElement({pageLanguage:'en',includedLanguages:'en,fr,es,pt,ar,zh-CN,yo,no',autoDisplay:false,layout:google.translate.TranslateElement.InlineLayout.SIMPLE},'google_translate_element');
+    };
+    if(!document.querySelector('script[data-ahk-google-translate]')){
+      const script=document.createElement('script');
+      script.src='https://translate.google.com/translate_a/element.js?cb=googleTranslateElementInit';
+      script.async=true;script.dataset.ahkGoogleTranslate='true';
+      document.head.appendChild(script);
+    }
   }
+  if(document.readyState==='loading') document.addEventListener('DOMContentLoaded',installLanguagePicker,{once:true});
+  else installLanguagePicker();
 })();
