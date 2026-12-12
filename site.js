@@ -71,8 +71,14 @@ document.querySelectorAll('footer .footer-brand').forEach(brand=>{if(brand.query
 // Initialize the language control (HTML is rendered directly in the page header).
 (function(){
   function initLanguagePicker(){
-    const wrap=document.getElementById('ahk-language-wrap');
-    if(!wrap) return;
+    let wrap=document.getElementById('ahk-language-wrap');
+    if(!wrap){
+      wrap=document.createElement('div');
+      wrap.id='ahk-language-wrap';
+      wrap.className='ahk-language-wrap';
+      wrap.innerHTML='<span class="ahk-language-label" aria-hidden="true">🌐</span><label class="ahk-language-sr" for="ahk-language-select">Choose language</label><select id="ahk-language-select" aria-label="Choose website language"><option value="">Language</option><option value="en">English</option><option value="fr">Français</option><option value="es">Español</option><option value="pt">Português</option><option value="ar">العربية</option><option value="zh-CN">中文</option><option value="yo">Yorùbá</option><option value="no">Norsk</option></select><div id="google_translate_element" aria-hidden="true"></div>';
+      document.body.appendChild(wrap);
+    }
     const picker=wrap.querySelector('#ahk-language-select');
     if(picker && !picker.dataset.bound){
       picker.dataset.bound='true';
