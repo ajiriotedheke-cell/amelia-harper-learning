@@ -122,19 +122,24 @@ document.querySelectorAll('footer .footer-brand').forEach(brand=>{if(brand.query
   applyTheme(saved==='dark'||saved==='light'?saved:(systemDark?'dark':'light'));
   function addToggle(){
     const header=document.querySelector('.site-header');
-    if(!header||document.getElementById('ahk-theme-toggle'))return;
-    const button=document.createElement('button');
-    button.type='button';
-    button.id='ahk-theme-toggle';
-    button.className='theme-toggle';
+    if(!header)return;
+    let button=document.getElementById('ahk-theme-toggle');
+    if(!button){
+      button=document.createElement('button');
+      button.type='button';
+      button.id='ahk-theme-toggle';
+      button.className='theme-toggle';
+      const nav=header.querySelector('nav');
+      if(nav)header.insertBefore(button,nav);
+      else header.appendChild(button);
+    }
+    if(button.dataset.themeReady==='true'){applyTheme(root.dataset.theme);return;}
+    button.dataset.themeReady='true';
     button.addEventListener('click',function(){
       const next=root.dataset.theme==='dark'?'light':'dark';
       try{localStorage.setItem(storageKey,next)}catch(error){}
       applyTheme(next);
     });
-    const nav=header.querySelector('nav');
-    if(nav)header.insertBefore(button,nav);
-    else header.appendChild(button);
     applyTheme(root.dataset.theme);
   }
   if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',addToggle,{once:true});
