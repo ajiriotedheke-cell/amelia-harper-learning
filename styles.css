@@ -299,3 +299,144 @@ footer .footer-donate-link:hover,footer .footer-donate-link:focus-visible{transf
 #ahk-language-wrap .gtranslate_wrapper{display:block!important;min-width:120px}
 #ahk-language-wrap .gt_selector{max-width:130px!important;padding:7px 9px!important;border:1px solid #ded6f0!important;border-radius:16px!important;background:#f7f4ff!important;color:#30244f!important;font:600 12px 'DM Sans',sans-serif!important;cursor:pointer!important}
 @media(max-width:620px){#ahk-language-wrap .gtranslate_wrapper{min-width:100px}#ahk-language-wrap .gt_selector{max-width:108px!important;font-size:11px!important}}
+
+
+/* =========================================================
+   SITE-WIDE DARK MODE — Amelia Harper Kids
+   ========================================================= */
+html[data-theme="dark"]{
+  color-scheme:dark;
+  --ink:#f2efff;
+  --muted:#b9b2ce;
+  --purple:#b5a2ff;
+  --purple-dark:#c3b4ff;
+  --paper:#171526;
+  --line:#39334f;
+  --line-strong:#49415f;
+  --surface:#211e32;
+  --surface-soft:#29243d;
+  --lavender:#29243d;
+  --shadow:0 18px 55px rgba(0,0,0,.28);
+  --shadow-card:0 14px 38px rgba(0,0,0,.24);
+  --shadow-hover:0 22px 48px rgba(0,0,0,.34);
+  background:#171526;
+}
+html[data-theme="dark"] body{
+  background:
+    radial-gradient(ellipse at 8% 10%,rgba(255,214,110,.045),transparent 28rem),
+    radial-gradient(ellipse at 92% 24%,rgba(151,125,224,.09),transparent 30rem),
+    var(--paper);
+  color:var(--ink);
+}
+html[data-theme="dark"] .site-header{
+  background:rgba(30,27,46,.97);
+  border-bottom-color:#39334f;
+  box-shadow:0 7px 25px rgba(0,0,0,.25);
+}
+html[data-theme="dark"] nav{background:#211e32}
+html[data-theme="dark"] nav a:not(.nav-cta),
+html[data-theme="dark"] .text-link,
+html[data-theme="dark"] .story-jump,
+html[data-theme="dark"] .privacy-page h2{color:#c7baff}
+html[data-theme="dark"] .brand small,
+html[data-theme="dark"] .hero-copy>p,
+html[data-theme="dark"] .section-heading p,
+html[data-theme="dark"] .story-copy>p,
+html[data-theme="dark"] .parent-copy>p,
+html[data-theme="dark"] .feature-game p,
+html[data-theme="dark"] .resource-card p,
+html[data-theme="dark"] .song-grid p,
+html[data-theme="dark"] .library-hero p,
+html[data-theme="dark"] .media-card p,
+html[data-theme="dark"] .note,
+html[data-theme="dark"] .center-note,
+html[data-theme="dark"] .age-note{color:#b9b2ce}
+html[data-theme="dark"] .trust-strip,
+html[data-theme="dark"] .story-section,
+html[data-theme="dark"] .parent-section{
+  background:#211e32;
+  border-color:#39334f;
+  color:#d5cdef;
+}
+html[data-theme="dark"] .age-card,
+html[data-theme="dark"] .feature-game,
+html[data-theme="dark"] .audio-card,
+html[data-theme="dark"] .song-grid article,
+html[data-theme="dark"] .resource-card,
+html[data-theme="dark"] .newsletter,
+html[data-theme="dark"] .social-links a,
+html[data-theme="dark"] .media-card,
+html[data-theme="dark"] .catalogue-card,
+html[data-theme="dark"] .read-story,
+html[data-theme="dark"] .esl-card,
+html[data-theme="dark"] .filters,
+html[data-theme="dark"] .story-filter,
+html[data-theme="dark"] .story-search,
+html[data-theme="dark"] .topic,
+html[data-theme="dark"] .resource-item{
+  background:#242137;
+  color:#f2efff;
+  border-color:#403955;
+  box-shadow:0 10px 28px rgba(0,0,0,.18);
+}
+html[data-theme="dark"] .feature-game,
+html[data-theme="dark"] .song-grid article:nth-child(n){
+  background:#242137;
+}
+html[data-theme="dark"] .peach,
+html[data-theme="dark"] .lilac,
+html[data-theme="dark"] .mint,
+html[data-theme="dark"] .sky{background:#302a43;color:#f2efff}
+html[data-theme="dark"] .age-card>span:last-child,
+html[data-theme="dark"] .age-card small{color:#c4b9df}
+html[data-theme="dark"] .library-hero,
+html[data-theme="dark"] .catalogue-hero,
+html[data-theme="dark"] .privacy-hero{
+  background:linear-gradient(120deg,#2b2543,#332638);
+  border-color:#49415f;
+}
+html[data-theme="dark"] .story-reading,
+html[data-theme="dark"] .story-reading p,
+html[data-theme="dark"] .read-story summary,
+html[data-theme="dark"] .media-card h2{color:#e9e4f8}
+html[data-theme="dark"] input,
+html[data-theme="dark"] select,
+html[data-theme="dark"] textarea{
+  background:#211e32;
+  color:#f2efff;
+  border-color:#514766;
+}
+html[data-theme="dark"] input::placeholder,
+html[data-theme="dark"] textarea::placeholder{color:#a69bbd}
+html[data-theme="dark"] .floating-note,
+html[data-theme="dark"] .round-icon,
+html[data-theme="dark"] .feature-emoji,
+html[data-theme="dark"] .newsletter,
+html[data-theme="dark"] .download-note{background:#302a43;color:#f2efff}
+html[data-theme="dark"] .parent-art img,
+html[data-theme="dark"] .hero-art img,
+html[data-theme="dark"] .story-art img{border-color:#39334f}
+html[data-theme="dark"] .nav-cta,
+html[data-theme="dark"] .btn.primary{background:#7662c5;color:#fff}
+html[data-theme="dark"] .btn.light{background:#39314f;color:#e5ddff}
+html[data-theme="dark"] .announcement{background:#302653}
+html[data-theme="dark"] footer{background:#100f1b;color:#f2efff}
+html[data-theme="dark"] footer a{color:#d0c9e5}
+html[data-theme="dark"] footer small,
+html[data-theme="dark"] .footer-brand p{color:#a69bbd}
+html[data-theme="dark"] #ahk-language-wrap{background:#242137!important;border-color:#514766!important;color:#e9e4f8!important}
+html[data-theme="dark"] #ahk-language-select,
+html[data-theme="dark"] #ahk-language-wrap .gt_selector{background:#39314f!important;color:#f2efff!important;border-color:#514766!important}
+html[data-theme="dark"] .theme-toggle{
+  background:#39314f;
+  border-color:#62547f;
+  color:#fff;
+}
+html[data-theme="dark"] a:focus-visible,
+html[data-theme="dark"] button:focus-visible,
+html[data-theme="dark"] input:focus-visible,
+html[data-theme="dark"] select:focus-visible,
+html[data-theme="dark"] textarea:focus-visible{outline-color:#ffd66e}
+@media(max-width:620px){
+  html[data-theme="dark"] nav{background:#211e32}
+}
