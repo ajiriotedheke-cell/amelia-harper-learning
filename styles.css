@@ -440,3 +440,30 @@ html[data-theme="dark"] textarea:focus-visible{outline-color:#ffd66e}
 @media(max-width:620px){
   html[data-theme="dark"] nav{background:#211e32}
 }
+
+
+/* Theme control */
+.theme-toggle{
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  gap:7px;
+  flex:0 0 auto;
+  min-height:40px;
+  padding:8px 13px;
+  border:1px solid #e4ddf0;
+  border-radius:24px;
+  background:#f7f4ff;
+  color:#49358f;
+  font:700 12px 'DM Sans',sans-serif;
+  cursor:pointer;
+  transition:background .18s ease,border-color .18s ease,transform .18s ease;
+}
+.theme-toggle:hover{transform:translateY(-1px);background:#eee8ff}
+.theme-toggle span[aria-hidden="true"]{font-size:15px;line-height:1}
+.theme-toggle:focus-visible{outline:3px solid var(--focus);outline-offset:3px}
+@media(max-width:850px){.theme-toggle{margin-left:auto;margin-right:10px}}
+@media(max-width:620px){
+  .theme-toggle{min-height:36px;padding:7px 10px;font-size:11px;margin-right:8px}
+  .theme-toggle-label{display:inline}
+}
