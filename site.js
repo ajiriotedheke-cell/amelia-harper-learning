@@ -97,3 +97,46 @@ document.querySelectorAll('footer .footer-brand').forEach(brand=>{if(brand.query
   if(document.readyState==='loading') document.addEventListener('DOMContentLoaded',initLanguagePicker,{once:true});
   else initLanguagePicker();
 })();
+
+// Accessible site-wide theme switch. The visitor's choice is saved locally;
+// otherwise the operating-system colour preference is used.
+(function(){
+  const root=document.documentElement;
+  const storageKey='ahk-theme';
+  let saved=null;
+  try{saved=localStorage.getItem(storageKey)}catch(error){}
+  const systemDark=window.matchMedia&&window.matchMedia('(prefers-color-scheme: dark)').matches;
+  function applyTheme(theme){
+    const dark=theme==='dark';
+    root.dataset.theme=dark?'dark':'light';
+    const button=document.getElementById('ahk-theme-toggle');
+    if(button){
+      button.setAttribute('aria-pressed',String(dark));
+      button.setAttribute('aria-label',dark?'Switch to light mode':'Switch to dark mode');
+      button.title=dark?'Switch to light mode':'Switch to dark mode';
+      button.innerHTML=dark?'<span aria-hidden="true">☀️</span><span class="theme-toggle-label">Light</span>':'<span aria-hidden="true">🌙</span><span class="theme-toggle-label">Dark</span>';
+    }
+    const themeColor=document.querySelector('meta[name="theme-color"]');
+    if(themeColor)themeColor.setAttribute('content',dark?'#171526':'#4f39a8');
+  }
+  applyTheme(saved==='dark'||saved==='light'?saved:(systemDark?'dark':'light'));
+  function addToggle(){
+    const header=document.querySelector('.site-header');
+    if(!header||document.getElementById('ahk-theme-toggle'))return;
+    const button=document.createElement('button');
+    button.type='button';
+    button.id='ahk-theme-toggle';
+    button.className='theme-toggle';
+    button.addEventListener('click',function(){
+      const next=root.dataset.theme==='dark'?'light':'dark';
+      try{localStorage.setItem(storageKey,next)}catch(error){}
+      applyTheme(next);
+    });
+    const nav=header.querySelector('nav');
+    if(nav)header.insertBefore(button,nav);
+    else header.appendChild(button);
+    applyTheme(root.dataset.theme);
+  }
+  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',addToggle,{once:true});
+  else addToggle();
+})();
