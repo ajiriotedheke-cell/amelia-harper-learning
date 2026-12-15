@@ -3,6 +3,40 @@ async function loadPublicSettings(){try{const r=await fetch('/api/config',{cache
 function setLink(id,url){const el=document.getElementById(id);if(!el)return;if(url){el.href=url;el.target='_blank';el.rel='noopener'}else{el.href='#parents';el.addEventListener('click',e=>{e.preventDefault();alert('This link will be added by the Amelia Harper administrator soon.')})}}
 (async()=>{const s=await loadPublicSettings();setLink('facebook-link',s.facebookUrl);setLink('youtube-link',s.youtubeUrl);setLink('tiktok-link',s.tiktokUrl);setLink('gumroad-link',s.gumroadStoreUrl);const bedtimeTitle=document.getElementById('bedtime-title');if(bedtimeTitle&&s.bedtimeTitle)bedtimeTitle.textContent=s.bedtimeTitle;const bedtimeDescription=document.getElementById('bedtime-description');if(bedtimeDescription&&s.bedtimeDescription)bedtimeDescription.textContent=s.bedtimeDescription;if(s.bedtimePublished&&s.bedtimeCollectionUrl){const b=document.getElementById('bedtime-gumroad');b.href=s.bedtimeCollectionUrl;b.target='_blank';b.rel='noopener';b.textContent=(s.bedtimeButtonText||DEFAULTS.bedtimeButtonText)+' →'}document.getElementById('year').textContent=new Date().getFullYear();const menu=document.querySelector('.menu-toggle');const nav=document.getElementById('nav');menu.addEventListener('click',()=>{const open=nav.classList.toggle('open');menu.setAttribute('aria-expanded',String(open));menu.setAttribute('aria-label',open?'Close menu':'Open menu')});nav.querySelectorAll('a').forEach(link=>link.addEventListener('click',()=>{nav.classList.remove('open');menu.setAttribute('aria-expanded','false');menu.setAttribute('aria-label','Open menu')}));document.addEventListener('keydown',e=>{if(e.key==='Escape'){nav.classList.remove('open');menu.setAttribute('aria-expanded','false');menu.setAttribute('aria-label','Open menu')}})})();
 
+// Apply the approved high-contrast gold Support Us style to every footer in dark mode.
+(function styleFooterSupportButton(){
+  if(document.getElementById('ahk-support-button-theme')) return;
+  const style=document.createElement('style');
+  style.id='ahk-support-button-theme';
+  style.textContent=`
+    html[data-theme="dark"] footer .footer-brand > a.footer-donate-link,
+    html[data-theme="dark"] footer .footer-brand > a.footer-donate-link:link,
+    html[data-theme="dark"] footer .footer-brand > a.footer-donate-link:visited {
+      display:inline-flex!important;align-items:center!important;justify-content:center!important;
+      min-height:56px!important;padding:13px 29px!important;margin:20px 0 12px!important;
+      box-sizing:border-box!important;border:2px solid #fff4c6!important;border-radius:999px!important;
+      background:#ffd64f!important;background-image:linear-gradient(180deg,#ffe27a 0%,#ffd34b 58%,#ffc72f 100%)!important;
+      color:#171126!important;-webkit-text-fill-color:#171126!important;opacity:1!important;filter:none!important;
+      font-family:inherit!important;font-size:18px!important;font-weight:900!important;line-height:1.15!important;
+      letter-spacing:.015em!important;text-decoration:none!important;text-shadow:none!important;
+      box-shadow:0 4px 0 #9b6711,0 7px 0 #68430c,0 10px 20px rgba(0,0,0,.38),inset 0 2px 0 rgba(255,255,255,.65)!important;
+      transform:none!important;transition:transform .18s ease,box-shadow .18s ease,background .18s ease!important;
+      -webkit-font-smoothing:antialiased!important;text-rendering:geometricPrecision!important;
+    }
+    html[data-theme="dark"] footer .footer-brand > a.footer-donate-link:hover,
+    html[data-theme="dark"] footer .footer-brand > a.footer-donate-link:focus-visible {
+      background:#ffe18a!important;color:#100b1c!important;-webkit-text-fill-color:#100b1c!important;
+      transform:translateY(-2px)!important;
+      box-shadow:0 4px 0 #9b6711,0 7px 0 #68430c,0 13px 23px rgba(0,0,0,.42),inset 0 2px 0 rgba(255,255,255,.7)!important;
+      outline:3px solid #fff2bd!important;outline-offset:4px!important;
+    }
+    @media(max-width:600px){
+      html[data-theme="dark"] footer .footer-brand > a.footer-donate-link {min-height:54px!important;padding:12px 26px!important;font-size:17px!important}
+    }
+  `;
+  document.head.appendChild(style);
+})();
+
 // Add a consistent donation call-to-action to every page footer.
 document.querySelectorAll('footer .footer-brand').forEach(brand=>{if(brand.querySelector('.footer-donate-link'))return;const link=document.createElement('a');link.className='footer-donate-link';link.href='https://flutterwave.com/donate/8kyhxgfqbofi';link.target='_blank';link.rel='noopener noreferrer';link.textContent='Support Us';link.setAttribute('aria-label','Support Amelia Harper Kids');brand.appendChild(link)});
 
