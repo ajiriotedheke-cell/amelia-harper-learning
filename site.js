@@ -77,8 +77,13 @@ document.querySelectorAll('footer .footer-brand').forEach(brand=>{if(brand.query
       wrap.id='ahk-language-wrap';
       wrap.className='ahk-language-wrap';
       wrap.innerHTML='<span class="ahk-language-label" aria-hidden="true">🌐</span><div class="gtranslate_wrapper" aria-label="Choose website language"></div>';
-      document.body.appendChild(wrap);
     }
+    // Keep the selector in the document flow, directly below the sticky header.
+    // This prevents it floating over headings, cards, links or story text.
+    const siteHeader=document.querySelector('.site-header, header');
+    if(siteHeader && wrap.parentNode!==siteHeader.parentNode) siteHeader.insertAdjacentElement('afterend',wrap);
+    else if(siteHeader && wrap.parentNode===siteHeader) siteHeader.insertAdjacentElement('afterend',wrap);
+    else if(!wrap.isConnected) document.body.appendChild(wrap);
     if(!window.gtranslateSettings){
       window.gtranslateSettings={
         "default_language":"en",
