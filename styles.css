@@ -708,3 +708,47 @@ html[data-theme="dark"] body .story-details span {
   white-space: normal;
   max-width: 100%;
 }
+
+
+/* BEDTIME ROUTINE + STORY FILTERS: remove pale light-mode surfaces in dark mode. */
+html[data-theme="dark"] body .bedtime-routine {
+  background: #242137 !important;
+  background-image: none !important;
+  border-left-color: #a88be8 !important;
+  border-top: 1px solid #514765 !important;
+  border-right: 1px solid #514765 !important;
+  border-bottom: 1px solid #514765 !important;
+  color: #f4f1fb !important;
+}
+html[data-theme="dark"] body .bedtime-routine h2,
+html[data-theme="dark"] body .bedtime-routine p {
+  color: #f4f1fb !important;
+}
+html[data-theme="dark"] body .story-discovery {
+  background: #242137 !important;
+  background-image: none !important;
+  border-color: #514765 !important;
+  color: #f4f1fb !important;
+}
+html[data-theme="dark"] body .story-filter,
+html[data-theme="dark"] body .story-search-clear {
+  background: #39314f !important;
+  border-color: #625777 !important;
+  color: #f4f1fb !important;
+}
+html[data-theme="dark"] body .story-filter.is-active {
+  background: #6046a3 !important;
+  border-color: #a88be8 !important;
+  color: #ffffff !important;
+}
+html[data-theme="dark"] body .story-search-row input {
+  background: #211e32 !important;
+  border-color: #625777 !important;
+  color: #ffffff !important;
+}
+html[data-theme="dark"] body .story-search-label,
+html[data-theme="dark"] body .story-results,
+html[data-theme="dark"] body .story-discovery h3,
+html[data-theme="dark"] body .story-discovery p {
+  color: #f4f1fb !important;
+}
