@@ -811,3 +811,53 @@ html[data-theme="dark"] body footer .footer-brand a.footer-donate-link:visited{
   color:#241735!important;
   border-color:#ffe08a!important;
 }
+
+
+/* Dark-mode footer Support Us CTA: crisp, high-contrast text and edges. */
+html[data-theme="dark"] body footer .footer-brand > a.footer-donate-link,
+html[data-theme="dark"] body footer .footer-brand > a.footer-donate-link:link,
+html[data-theme="dark"] body footer .footer-brand > a.footer-donate-link:visited,
+body.dark-mode footer .footer-brand > a.footer-donate-link,
+body.dark-mode footer .footer-brand > a.footer-donate-link:visited,
+footer .footer-brand > a.footer-donate-link{
+  display:inline-flex!important;
+  align-items:center!important;
+  justify-content:center!important;
+  min-height:52px!important;
+  padding:13px 27px!important;
+  margin:18px 0 10px!important;
+  background:#ffd34f!important;
+  background-image:none!important;
+  border:2px solid #fff2bd!important;
+  border-radius:999px!important;
+  color:#171126!important;
+  -webkit-text-fill-color:#171126!important;
+  opacity:1!important;
+  filter:none!important;
+  font-family:inherit!important;
+  font-size:17px!important;
+  font-weight:900!important;
+  line-height:1.15!important;
+  letter-spacing:.015em!important;
+  text-decoration:none!important;
+  text-shadow:none!important;
+  box-shadow:0 3px 0 #98620d,0 7px 16px rgba(0,0,0,.35)!important;
+  transform:none!important;
+  transition:background-color .18s ease,box-shadow .18s ease,transform .18s ease!important;
+  -webkit-font-smoothing:antialiased!important;
+  text-rendering:geometricPrecision!important;
+}
+html[data-theme="dark"] body footer .footer-brand > a.footer-donate-link:hover,
+html[data-theme="dark"] body footer .footer-brand > a.footer-donate-link:focus-visible,
+body.dark-mode footer .footer-brand > a.footer-donate-link:hover,
+body.dark-mode footer .footer-brand > a.footer-donate-link:focus-visible,
+footer .footer-brand > a.footer-donate-link:hover,
+footer .footer-brand > a.footer-donate-link:focus-visible{
+  background:#ffe18a!important;
+  color:#100b1c!important;
+  -webkit-text-fill-color:#100b1c!important;
+  box-shadow:0 3px 0 #98620d,0 9px 20px rgba(0,0,0,.4)!important;
+  transform:translateY(-2px)!important;
+  outline:3px solid #fff2bd!important;
+  outline-offset:3px!important;
+}
