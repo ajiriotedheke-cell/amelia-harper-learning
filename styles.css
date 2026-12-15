@@ -504,3 +504,41 @@ html[data-theme="dark"] body ::placeholder {
   color: #b9afce !important;
   opacity: 1;
 }
+
+
+/* FINAL DARK THEME CONTRAST PASS — covers inline-coloured text and
+   less-common content components used across the site's page templates. */
+html[data-theme="dark"] body :is(p, li, span, small, em, strong, b, label, summary, figcaption, caption, td, th, dt, dd, blockquote, legend, output, .muted, .text-muted, .lead, .intro, .caption, .meta, .description, .article-meta, .story-meta, .card-copy, .faq-answer) {
+  color: #ded8eb !important;
+}
+html[data-theme="dark"] body :is(h1, h2, h3, h4, h5, h6, .eyebrow, .section-title, .section-heading, .card-title, .page-title, .article-title) {
+  color: #d8caff !important;
+}
+html[data-theme="dark"] body [style*="color"] {
+  color: #ded8eb !important;
+}
+html[data-theme="dark"] body :is(h1, h2, h3, h4, h5, h6)[style*="color"] {
+  color: #d8caff !important;
+}
+html[data-theme="dark"] body a:not(.btn):not(.nav-cta):not(.theme-toggle) {
+  color: #cdbdff !important;
+}
+html[data-theme="dark"] body :is(button, .btn, .nav-cta, .theme-toggle) {
+  text-shadow: none;
+}
+html[data-theme="dark"] body :is(input, select, textarea, option) {
+  color: #f4f0ff !important;
+  background-color: #242137 !important;
+  border-color: #625777 !important;
+}
+html[data-theme="dark"] body ::placeholder {
+  color: #c1b7d4 !important;
+  opacity: 1 !important;
+}
+html[data-theme="dark"] body :is(table, th, td, hr, fieldset) {
+  border-color: #514765 !important;
+}
+html[data-theme="dark"] body :is(code, pre, kbd) {
+  color: #eee8ff !important;
+  background-color: #242137 !important;
+}
