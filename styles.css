@@ -467,3 +467,40 @@ html[data-theme="dark"] textarea:focus-visible{outline-color:#ffd66e}
   .theme-toggle{min-height:36px;padding:7px 10px;font-size:11px;margin-right:8px}
   .theme-toggle-label{display:inline}
 }
+
+
+/* SITE-WIDE DARK MODE READABILITY PATCH
+   Raise contrast for content text and headings, including pages with
+   their own embedded styles and hard-coded light-theme colours. */
+html[data-theme="dark"] body :is(p, li, dd, dt, label, figcaption, caption, blockquote, .article-meta, .story-results, .note, .help-text, .description, .subtitle) {
+  color: #d4cde3 !important;
+}
+html[data-theme="dark"] body :is(h1, h2, h3, h4, h5, h6, .eyebrow, .section-title, .article-body h2, .article-body h3, .story-discovery h3) {
+  color: #d4c5ff !important;
+}
+html[data-theme="dark"] body :is(strong, b, th) {
+  color: #f1ecff !important;
+}
+html[data-theme="dark"] body main a:not(.btn):not(.story-filter):not(.nav-cta),
+html[data-theme="dark"] body article a:not(.btn) {
+  color: #c8b8ff !important;
+}
+html[data-theme="dark"] body :is(.article-hero, .story-card, .story-discovery, .article-tip, .faq, .story-section, .story-reading, .story-panel, .content-card, .info-card) {
+  background-color: #242137 !important;
+  border-color: #49415f !important;
+  color: #eee9fa !important;
+}
+html[data-theme="dark"] body :is(.article-hero p, .article-body p, .article-body li, .story-card p, .story-discovery p, .article-tip, .faq p) {
+  color: #d4cde3 !important;
+}
+html[data-theme="dark"] body :is(.article-body h2, .article-body h3, .story-discovery h2, .story-discovery h3) {
+  color: #d4c5ff !important;
+}
+html[data-theme="dark"] body :is(input, select, textarea, option) {
+  color: #f1ecff !important;
+  background-color: #211e32 !important;
+}
+html[data-theme="dark"] body ::placeholder {
+  color: #b9afce !important;
+  opacity: 1;
+}
