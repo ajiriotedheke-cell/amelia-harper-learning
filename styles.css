@@ -636,3 +636,37 @@ html[data-theme="dark"] body :is(.video-hero, .featured-bedtime, .video-card, .v
 html[data-theme="dark"] body :is(.video-card, .featured-bedtime) a {
   color: #d6c8ff !important;
 }
+
+
+/* STORY PAGES — dark surfaces with bright, readable story text. */
+html[data-theme="dark"] body :is(.library-page, .library-hero, .article-wrap, .article-hero, .article-body, .media-card, .read-story, .story-reading, .story-card, .story-discovery, .article-tip, .faq, .story-section, .story-panel, .story-details, .story-artwork, .note) {
+  background-color: #242137 !important;
+  background-image: none !important;
+  border-color: #514765 !important;
+  color: #f4f1fb !important;
+}
+html[data-theme="dark"] body :is(.library-hero, .article-hero, .media-card, .read-story, .story-reading, .story-card, .story-discovery, .article-tip, .faq, .article-body) :is(h1, h2, h3, h4, p, li, span, small, strong, summary, figcaption, .article-meta, .story-number, .audio-meta, .story-end) {
+  color: #f4f1fb !important;
+}
+html[data-theme="dark"] body :is(.read-story, .read-story summary) {
+  background-color: #2b2640 !important;
+  color: #ffffff !important;
+}
+html[data-theme="dark"] body .story-reading {
+  background-color: #242137 !important;
+  color: #f4f1fb !important;
+  line-height: 1.9;
+}
+html[data-theme="dark"] body .library-hero,
+html[data-theme="dark"] body .article-hero {
+  background: #242137 !important;
+}
+html[data-theme="dark"] body .media-card {
+  background: #242137 !important;
+  box-shadow: 0 10px 28px rgba(0,0,0,.22) !important;
+}
+html[data-theme="dark"] body .story-artwork figcaption,
+html[data-theme="dark"] body .article-meta,
+html[data-theme="dark"] body .note {
+  color: #d8d1e7 !important;
+}
