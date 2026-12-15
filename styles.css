@@ -620,3 +620,19 @@ html[data-theme="dark"] body :disabled {
   color: #c5bfd2 !important;
   opacity: 1;
 }
+
+
+/* Dark-mode surfaces for video library and other page-specific light cards.
+   The previous contrast rules brighten text; these surfaces now turn dark too. */
+html[data-theme="dark"] body :is(.video-hero, .featured-bedtime, .video-card, .video-empty, .video-page .featured-bedtime, .contact-hero, .contact-email-card, .privacy-hero, .privacy-page .notice, .library-hero, .resource-item, .resource-card, .about-hero, .article-hero, .article-tip, .story-discovery, .story-card, .filters, .filter-panel, .song-card, .audio-card, .esl-card, .age-card, .feature-game, .parent-card, .parent-hero, .support-hero, .support-work-card, .giving-card, .support-faq, .support-faq details) {
+  background: #242137 !important;
+  background-image: none !important;
+  border-color: #514765 !important;
+  color: #f4f1fb !important;
+}
+html[data-theme="dark"] body :is(.video-hero, .featured-bedtime, .video-card, .video-empty) :is(h1, h2, h3, p, span, strong, a) {
+  color: #f4f1fb !important;
+}
+html[data-theme="dark"] body :is(.video-card, .featured-bedtime) a {
+  color: #d6c8ff !important;
+}
