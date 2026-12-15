@@ -670,3 +670,41 @@ html[data-theme="dark"] body .article-meta,
 html[data-theme="dark"] body .note {
   color: #d8d1e7 !important;
 }
+
+
+/* BEDTIME STORY CARD FIX: prevent horizontal overflow and keep metadata
+   pills readable against the dark story-card background. */
+html[data-theme="dark"] body .article-wrap,
+html[data-theme="dark"] body .article-body,
+html[data-theme="dark"] body .story-card {
+  width: 100%;
+  max-width: 100%;
+  min-width: 0;
+  box-sizing: border-box;
+}
+html[data-theme="dark"] body .story-card {
+  overflow-wrap: anywhere;
+  overflow-x: hidden;
+}
+html[data-theme="dark"] body .story-card p {
+  max-width: 100%;
+  white-space: normal;
+  overflow-wrap: anywhere;
+  word-break: normal;
+  line-height: 1.85;
+}
+html[data-theme="dark"] body .story-details {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 7px;
+  max-width: 100%;
+}
+html[data-theme="dark"] body .story-details span {
+  background: #39314f !important;
+  color: #f4f1fb !important;
+  border: 1px solid #625777;
+  padding: 5px 10px;
+  border-radius: 999px;
+  white-space: normal;
+  max-width: 100%;
+}
