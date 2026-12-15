@@ -579,3 +579,44 @@ html[data-theme="dark"] body .support-primary-cta,
 html[data-theme="dark"] body .support-secondary-cta {
   color: #ffffff !important;
 }
+
+
+/* FINAL USER-REQUESTED DARK MODE: make ALL rendered text high-contrast.
+   This intentionally overrides per-page muted/inline text colours so no
+   paragraph, heading, label, card caption or navigation text stays dim. */
+html[data-theme="dark"] body,
+html[data-theme="dark"] body * {
+  color: #f4f1fb !important;
+}
+html[data-theme="dark"] body a,
+html[data-theme="dark"] body a *,
+html[data-theme="dark"] body .text-link,
+html[data-theme="dark"] body .story-jump {
+  color: #d6c8ff !important;
+}
+html[data-theme="dark"] body button,
+html[data-theme="dark"] body button *,
+html[data-theme="dark"] body .btn,
+html[data-theme="dark"] body .btn *,
+html[data-theme="dark"] body .nav-cta,
+html[data-theme="dark"] body .nav-cta *,
+html[data-theme="dark"] body .theme-toggle,
+html[data-theme="dark"] body .theme-toggle * {
+  color: #ffffff !important;
+}
+html[data-theme="dark"] body input,
+html[data-theme="dark"] body select,
+html[data-theme="dark"] body textarea,
+html[data-theme="dark"] body option {
+  color: #ffffff !important;
+  background-color: #242137 !important;
+}
+html[data-theme="dark"] body input::placeholder,
+html[data-theme="dark"] body textarea::placeholder {
+  color: #d2cbe0 !important;
+  opacity: 1 !important;
+}
+html[data-theme="dark"] body :disabled {
+  color: #c5bfd2 !important;
+  opacity: 1;
+}
