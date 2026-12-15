@@ -542,3 +542,40 @@ html[data-theme="dark"] body :is(code, pre, kbd) {
   color: #eee8ff !important;
   background-color: #242137 !important;
 }
+
+
+/* Darken light-theme hero, callout and inline-background panels in dark mode
+   so the brighter text above always has a dark enough surface. */
+html[data-theme="dark"] body :is(.contact-hero, .privacy-hero, .library-hero, .catalogue-hero, .support-belief, .support-work, .support-work-card, .giving-card, .giving-card-featured, .support-faq, .support-faq details, .hero-art-note, .resource-item, .contact-email-card, .notice, .coming, .draft-note, .song-category-card, .song-category-copy, .story-discovery, .story-card, .article-tip, .faq, .panel) {
+  background-color: #242137 !important;
+  background-image: none !important;
+  border-color: #514765 !important;
+  color: #ded8eb !important;
+}
+html[data-theme="dark"] body [style*="background:"] ,
+html[data-theme="dark"] body [style*="background-color:"] {
+  background-color: #242137 !important;
+  background-image: none !important;
+}
+html[data-theme="dark"] body .support-quote {
+  background: linear-gradient(115deg, #211b48, #393064 70%, #51417c) !important;
+  color: #ffffff !important;
+}
+html[data-theme="dark"] body .support-quote :is(p, span) {
+  color: #ffffff !important;
+}
+html[data-theme="dark"] body .donation-status {
+  background: #302a3d !important;
+  border-color: #66577a !important;
+  color: #f1eaff !important;
+}
+html[data-theme="dark"] body .donation-status p {
+  color: #ded8eb !important;
+}
+html[data-theme="dark"] body .support-hero-copy .support-hero-lead {
+  color: #e3dcff !important;
+}
+html[data-theme="dark"] body .support-primary-cta,
+html[data-theme="dark"] body .support-secondary-cta {
+  color: #ffffff !important;
+}
