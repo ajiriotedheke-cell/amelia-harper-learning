@@ -861,3 +861,29 @@ footer .footer-brand > a.footer-donate-link:focus-visible{
   outline:3px solid #fff2bd!important;
   outline-offset:3px!important;
 }
+
+
+/* PARENT LEARNING CENTRE — consistent dark surfaces and readable text. */
+html[data-theme="dark"] body :is(.parent-hub,.hub,.hub-hero,.hero-box,.hub-card,.guide,.hub-callout,.hub-note,.guide-grid,.hub-grid,.article-wrap,.article-hero,.article-body,.article-tip,.article-meta,.article-featured-image){
+  color:#f4f1fb!important;
+}
+html[data-theme="dark"] body :is(.hub-hero,.hero-box,.hub-card,.guide,.hub-callout,.hub-note,.article-hero,.article-tip){
+  background:#242137!important;
+  background-image:none!important;
+  border:1px solid #514765!important;
+  box-shadow:0 10px 28px rgba(0,0,0,.18)!important;
+}
+html[data-theme="dark"] body :is(.hub-hero,.hero-box,.hub-card,.guide,.hub-callout,.hub-note,.article-hero,.article-body,.article-tip) :is(h1,h2,h3,h4,p,li,ul,ol,span,strong,small,b,em,figcaption,.hub-label,.topic-label,.article-meta){
+  color:#f4f1fb!important;
+  opacity:1!important;
+}
+html[data-theme="dark"] body :is(.hub-label,.topic-label){color:#d6c8ff!important;}
+html[data-theme="dark"] body :is(.hub-card,.guide) a,
+html[data-theme="dark"] body .article-body a{color:#d6c8ff!important;text-decoration:underline;text-underline-offset:3px;}
+html[data-theme="dark"] body :is(.hub-card,.guide) a:hover,
+html[data-theme="dark"] body .article-body a:hover{color:#fff!important;}
+html[data-theme="dark"] body :is(.hub-callout,.hub-note){border-left:4px solid #a88be8!important;}
+html[data-theme="dark"] body .article-featured-image{background:#242137!important;}
+html[data-theme="dark"] body .article-featured-image img{border:1px solid #514765!important;}
+html[data-theme="dark"] body .parent-hub :is(.btn,.hub-cta),
+html[data-theme="dark"] body .hub :is(.btn,.hub-cta){color:#fff!important;}
