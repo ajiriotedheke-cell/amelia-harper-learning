@@ -3,6 +3,42 @@
 .library-page{max-width:1160px;margin:auto;padding:48px 24px 88px}.library-hero{background:linear-gradient(120deg,#fff0e8,#f1ebff);border-radius:28px;padding:36px;margin:24px 0 34px}.library-hero h1{font:600 clamp(38px,6vw,56px)/1.05 Fredoka;margin:10px 0}.library-hero p{max-width:660px;color:#706c83;line-height:1.7}.song-topics{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:18px}.topic{grid-column:span 2;display:flex;flex-direction:column;min-height:350px;overflow:hidden;text-decoration:none;color:inherit;background:#fff;border:1px solid #eeeaf5;border-radius:24px;box-shadow:0 9px 24px rgba(51,35,91,.08);transition:transform .2s ease,box-shadow .2s ease}.topic:nth-child(1),.topic:nth-child(2){grid-column:span 3}.topic:hover,.topic:focus-visible{transform:translateY(-5px);box-shadow:0 16px 32px rgba(51,35,91,.15);outline:3px solid #b99aff;outline-offset:3px}.topic-art{height:215px;display:flex;align-items:center;justify-content:center;overflow:hidden;padding:10px;background:linear-gradient(135deg,#f8f5ff,#fff)}.topic-art img{display:block;width:100%;height:100%;object-fit:contain;filter:drop-shadow(0 9px 10px rgba(48,34,80,.14));transition:transform .25s ease}.topic:hover .topic-art img{transform:scale(1.045)}.topic[data-theme="lavender"] .topic-art{background:linear-gradient(135deg,#f0e9ff,#d8c7ff)}.topic[data-theme="mint"] .topic-art{background:linear-gradient(135deg,#e4faef,#b9ead5)}.topic[data-theme="sky"] .topic-art{background:linear-gradient(135deg,#e4f7ff,#b9e5fa)}.topic[data-theme="peach"] .topic-art{background:linear-gradient(135deg,#fff0df,#fbd0b5)}.topic[data-theme="aqua"] .topic-art{background:linear-gradient(135deg,#e4f9fa,#b8e8e7)}.topic-copy{padding:20px 22px 18px;display:flex;flex:1;flex-direction:column}.topic h2{font:600 23px Fredoka;margin:0 0 8px;color:#35265f}.topic p{font-size:14px;color:#706c83;line-height:1.65;margin:0 0 15px}.topic-link{display:flex;align-items:center;justify-content:space-between;margin-top:auto;color:#6843b6;font-weight:700;font-size:13px}.topic-link span:last-child{width:30px;height:30px;border-radius:50%;display:grid;place-items:center;color:#fff;background:linear-gradient(145deg,#a37af1,#7145c4);box-shadow:0 3px 0 #57329d}.kindness-prompt{margin-top:30px;padding:24px;border-radius:20px;background:#f4f0ff}.kindness-prompt h2{font:600 24px Fredoka}.kindness-prompt p{line-height:1.8;color:#625d72}
 @media(max-width:760px){.library-page{padding:35px 18px 65px}.song-topics{grid-template-columns:repeat(2,minmax(0,1fr));gap:13px}.topic,.topic:nth-child(1),.topic:nth-child(2){grid-column:span 1}.topic{min-height:330px}.topic-art{height:175px}.topic-copy{padding:17px}.topic h2{font-size:20px}}
 @media(max-width:480px){.library-page{padding:30px 15px 60px}.library-hero{padding:24px}.song-topics{gap:11px}.topic{min-height:300px;border-radius:19px}.topic-art{height:135px;padding:6px}.topic-copy{padding:14px}.topic h2{font-size:18px}.topic p{font-size:12px}}
+
+/* Dark-mode readability for the music streaming promotion banner. */
+html[data-theme="dark"] .music-release,
+html[data-theme="dark"] .music-release *:not(.music-platform):not(.music-platform *) {
+  color:#f4f1fb!important;
+}
+html[data-theme="dark"] .music-release {
+  background:#242137!important;
+  background-image:none!important;
+  border-color:#514765!important;
+}
+html[data-theme="dark"] .music-release h2 {
+  color:#e3d8ff!important;
+}
+html[data-theme="dark"] .music-release p {
+  color:#e2dced!important;
+}
+html[data-theme="dark"] .music-release .eyebrow {
+  color:#d6c8ff!important;
+}
+html[data-theme="dark"] .music-release-art {
+  background:#302a43!important;
+  color:#ffffff!important;
+}
+html[data-theme="dark"] .music-release .spotify-link,
+html[data-theme="dark"] .music-release .spotify-link:visited {
+  background:#1ed760!important;
+  color:#102b19!important;
+  -webkit-text-fill-color:#102b19!important;
+}
+html[data-theme="dark"] .music-release .youtube-link,
+html[data-theme="dark"] .music-release .youtube-link:visited {
+  background:linear-gradient(135deg,#8068c9 0%,#7057bd 55%,#654bb0 100%)!important;
+  color:#ffffff!important;
+  -webkit-text-fill-color:#ffffff!important;
+}
 </style>    <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3866139033268742"
      crossorigin="anonymous"></script>
 <style>
