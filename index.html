@@ -32,6 +32,38 @@
 .bedtime-music-links{display:flex;align-items:center;justify-content:space-between;gap:20px;margin:26px auto;padding:25px}
 .bedtime-music-links h2{font-size:27px}.bedtime-music-links p{margin-bottom:0}
 @media(max-width:700px){.music-release{grid-template-columns:1fr;padding:24px}.music-release-art{display:none}.official-music{padding:20px;margin:25px 15px}.official-music-grid{grid-template-columns:1fr}.bedtime-music-links{display:block;margin:22px 15px;padding:22px}.music-platform{width:100%}}
+
+/* Homepage music promotion: dark mode must pair readable text with a dark card. */
+html[data-theme="dark"] .music-release {
+  background:#242137!important;
+  background-image:none!important;
+  border-color:#514765!important;
+  color:#f4f1fb!important;
+}
+html[data-theme="dark"] .music-release h2,
+html[data-theme="dark"] .music-release .eyebrow {
+  color:#e3d8ff!important;
+}
+html[data-theme="dark"] .music-release p,
+html[data-theme="dark"] .music-release .text-link {
+  color:#e2dced!important;
+}
+html[data-theme="dark"] .music-release-art {
+  background:#302a43!important;
+  color:#ffffff!important;
+}
+html[data-theme="dark"] .music-release .spotify-link,
+html[data-theme="dark"] .music-release .spotify-link:visited {
+  background:#1ed760!important;
+  color:#102b19!important;
+  -webkit-text-fill-color:#102b19!important;
+}
+html[data-theme="dark"] .music-release .youtube-link,
+html[data-theme="dark"] .music-release .youtube-link:visited {
+  background:linear-gradient(135deg,#8068c9 0%,#7057bd 55%,#654bb0 100%)!important;
+  color:#ffffff!important;
+  -webkit-text-fill-color:#ffffff!important;
+}
 </style>
 </head>
 <body>
