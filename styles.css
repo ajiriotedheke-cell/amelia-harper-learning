@@ -887,3 +887,40 @@ html[data-theme="dark"] body .article-featured-image{background:#242137!importan
 html[data-theme="dark"] body .article-featured-image img{border:1px solid #514765!important;}
 html[data-theme="dark"] body .parent-hub :is(.btn,.hub-cta),
 html[data-theme="dark"] body .hub :is(.btn,.hub-cta){color:#fff!important;}
+
+
+/* MATCHED PURPLE CTA STYLE — footer Support Us / Donate button.
+   Styled to match the rounded YouTube subscription button. */
+footer .footer-brand > a.footer-donate-link,
+html[data-theme="dark"] footer .footer-brand > a.footer-donate-link,
+body.dark-mode footer .footer-brand > a.footer-donate-link {
+  display:inline-flex!important;
+  align-items:center!important;
+  justify-content:center!important;
+  min-height:56px!important;
+  padding:14px 28px!important;
+  margin:18px 0 12px!important;
+  border:1px solid rgba(255,255,255,.22)!important;
+  border-radius:999px!important;
+  background:linear-gradient(135deg,#8068c9 0%,#7057bd 55%,#654bb0 100%)!important;
+  background-image:linear-gradient(135deg,#8068c9 0%,#7057bd 55%,#654bb0 100%)!important;
+  color:#fff!important;
+  -webkit-text-fill-color:#fff!important;
+  font-size:15px!important;
+  font-weight:900!important;
+  line-height:1.2!important;
+  text-decoration:none!important;
+  text-shadow:0 1px 1px rgba(30,20,65,.18)!important;
+  box-shadow:0 5px 14px rgba(76,55,143,.24),inset 0 1px 0 rgba(255,255,255,.22)!important;
+  transform:none!important;
+}
+footer .footer-brand > a.footer-donate-link:hover,
+footer .footer-brand > a.footer-donate-link:focus-visible {
+  background:linear-gradient(135deg,#8d76d3 0%,#755cc2 55%,#694fb6 100%)!important;
+  color:#fff!important;
+  -webkit-text-fill-color:#fff!important;
+  transform:translateY(-2px)!important;
+  box-shadow:0 8px 18px rgba(76,55,143,.3)!important;
+  outline:3px solid rgba(128,104,201,.3)!important;
+  outline-offset:3px!important;
+}
