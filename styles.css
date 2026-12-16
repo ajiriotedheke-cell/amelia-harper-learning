@@ -887,3 +887,57 @@ html[data-theme="dark"] body .article-featured-image{background:#242137!importan
 html[data-theme="dark"] body .article-featured-image img{border:1px solid #514765!important;}
 html[data-theme="dark"] body .parent-hub :is(.btn,.hub-cta),
 html[data-theme="dark"] body .hub :is(.btn,.hub-cta){color:#fff!important;}
+
+
+/* SITE-WIDE DARK MODE REQUEST — retain the dark-mode toggle, but use a
+   clean white reading canvas with black text throughout every page. */
+html[data-theme="dark"] body,
+body.dark-mode {
+  background:#ffffff!important;
+  color:#111111!important;
+}
+html[data-theme="dark"] body *,
+body.dark-mode * {
+  color:#111111!important;
+  background-color:#ffffff!important;
+  background-image:none!important;
+  border-color:#dedede!important;
+  text-shadow:none!important;
+  -webkit-text-fill-color:currentColor!important;
+}
+html[data-theme="dark"] body a,
+body.dark-mode a {
+  color:#111111!important;
+  text-decoration:underline;
+  text-underline-offset:3px;
+}
+html[data-theme="dark"] body :is(img,video,canvas,iframe),
+body.dark-mode :is(img,video,canvas,iframe) {
+  background-color:transparent!important;
+  background-image:initial!important;
+}
+html[data-theme="dark"] body :is(input,select,textarea,option,button),
+body.dark-mode :is(input,select,textarea,option,button) {
+  background:#ffffff!important;
+  color:#111111!important;
+  border-color:#bdbdbd!important;
+}
+html[data-theme="dark"] body :is(input,textarea)::placeholder,
+body.dark-mode :is(input,textarea)::placeholder {
+  color:#666666!important;
+  opacity:1!important;
+}
+html[data-theme="dark"] body :is(.footer-donate-link),
+body.dark-mode :is(.footer-donate-link) {
+  background:#ffd34f!important;
+  background-image:none!important;
+  color:#171126!important;
+  -webkit-text-fill-color:#171126!important;
+  border-color:#e5b83e!important;
+}
+html[data-theme="dark"] body :is(.theme-toggle,.nav-cta,.btn),
+body.dark-mode :is(.theme-toggle,.nav-cta,.btn) {
+  background:#ffffff!important;
+  color:#111111!important;
+  border:1px solid #bdbdbd!important;
+}
