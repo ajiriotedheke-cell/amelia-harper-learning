@@ -43,6 +43,10 @@
 .video-load .load-label{position:absolute;z-index:1;left:10px;bottom:10px;padding:5px 9px;border-radius:6px;background:#0009;color:#fff;font-size:11px;font-weight:700}
 .video-load:focus-visible{outline:3px solid #e5b83f;outline-offset:-5px}
 .video-card h2{font:600 22px Fredoka;margin:14px 2px 5px}
+.video-card-short .video-frame{width:min(100%,340px);aspect-ratio:9/16;margin:0 auto;background:#171526}
+.video-card-short .video-load .video-thumbnail{object-fit:cover}
+.video-card-short h2,.video-card-short p,.video-card-short .youtube-link{max-width:340px;margin-left:auto;margin-right:auto;display:block}
+
 .video-card p{font-size:12px;color:#80798e;margin:0 2px 8px}
 .video-card .youtube-link{font-size:12px;font-weight:800;color:#5b45b5;margin:0 2px}
 .video-empty{text-align:center;padding:38px;background:#faf8ff;border-radius:20px;color:#777187;grid-column:1/-1}
@@ -86,6 +90,9 @@
   },{once:true});
   const savedVideos=Array.isArray(config.youtubeVideos)?config.youtubeVideos:[];
   const starterVideos=[
+   {title:'New Amelia Harper Kids Short 1',videoId:'YU9J9C3AZ8o',isShort:true},
+   {title:'New Amelia Harper Kids Short 2',videoId:'IEl1NCe0jS0',isShort:true},
+   {title:'New Amelia Harper Kids Short 3',videoId:'ha8R9xGgXps',isShort:true},
    {title:'Tumi and the Little Star – A Magical Bedtime Story',videoId:'7TeRfHEeEjM'},
    {title:'Kpakpa Dance – Kids Dance Short',videoId:'v9a_wFgRPVA'},
    {title:'Shine, Little Star – Kids Song Short',videoId:'6aHsJlYibQM'},
@@ -99,7 +106,7 @@
   if(!videos.length){const empty=document.createElement('p');empty.className='video-empty';empty.textContent='Our video collection is being updated.';grid.append(empty);}
   videos.forEach(video=>{
    if(!video||typeof video.title!=='string'||!/^[A-Za-z0-9_-]{11}$/.test(video.videoId||''))return;
-   const card=document.createElement('article');card.className='video-card';
+   const card=document.createElement('article');card.className='video-card'+(video.isShort?' video-card-short':'');
    const frame=document.createElement('div');frame.className='video-frame';
    const load=document.createElement('button');load.type='button';load.className='video-load';load.setAttribute('aria-label','Load YouTube player for '+video.title);
    const thumbnail=document.createElement('img');thumbnail.className='video-thumbnail';thumbnail.src='https://i.ytimg.com/vi/'+encodeURIComponent(video.videoId)+'/hqdefault.jpg';thumbnail.alt='';thumbnail.loading='eager';thumbnail.decoding='async';
