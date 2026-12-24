@@ -924,3 +924,10 @@ footer .footer-brand > a.footer-donate-link:focus-visible {
   outline:3px solid rgba(128,104,201,.3)!important;
   outline-offset:3px!important;
 }
+
+
+/* Header shop button — consistent across key content pages */
+.shop-download-btn{display:inline-flex!important;align-items:center;justify-content:center;gap:8px;padding:11px 17px!important;border-radius:999px;background:linear-gradient(105deg,#7545d8 0%,#a34bc5 55%,#e35b9b 100%);color:#fff!important;-webkit-text-fill-color:#fff!important;font-size:12px;font-weight:800;letter-spacing:.01em;white-space:nowrap;box-shadow:0 5px 16px rgba(116,69,216,.28);border:1px solid rgba(255,255,255,.24);text-decoration:none!important;transition:transform .2s ease,box-shadow .2s ease}
+.shop-download-btn:hover,.shop-download-btn:focus-visible{color:#fff!important;-webkit-text-fill-color:#fff!important;transform:translateY(-2px);box-shadow:0 8px 20px rgba(116,69,216,.36)}
+.shop-download-btn .shop-download-arrow{font-size:14px;line-height:1}
+@media(max-width:620px){nav .shop-download-btn{align-self:flex-start;width:auto;max-width:100%;margin-top:7px;padding:12px 18px!important;font-size:13px}}
