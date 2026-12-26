@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#052f50">
+<title>Ocean of Wonders 3.0 — Babylon.js Prototype | Amelia Harper Kids</title>
+<meta name="description" content="Preview the next-generation Ocean of Wonders underwater adventure.">
+<style>
+:root{color-scheme:dark;--aqua:#9af7e9;--gold:#ffd77d;--navy:#052b49}
+*{box-sizing:border-box}html,body{margin:0;width:100%;height:100%;overflow:hidden;background:#031d35;color:#fff;font-family:system-ui,-apple-system,Segoe UI,sans-serif}
+#game{position:relative;width:100%;height:100%;isolation:isolate;background:radial-gradient(ellipse at 50% 0,#0b8ca2,#052b49 65%,#03172d)}
+#renderCanvas{width:100%;height:100%;display:block;outline:none;touch-action:none}
+.top{position:absolute;z-index:4;top:0;left:0;right:0;display:flex;justify-content:space-between;align-items:flex-start;padding:14px clamp(12px,3vw,34px);pointer-events:none;background:linear-gradient(#031d35b8,transparent)}
+.brand{font-weight:950;letter-spacing:.2px;text-shadow:0 2px 10px #00172b}.brand small{display:block;color:#b8f5ee;font-size:10px;letter-spacing:1.8px;margin-top:2px}
+.stats{display:flex;gap:8px}.stat{min-width:82px;padding:8px 12px;border:1px solid #b7fff044;border-radius:14px;background:#032a4ccc;backdrop-filter:blur(12px);font-size:9px;font-weight:900;letter-spacing:1px;color:#b7eee8}.stat b{display:block;color:white;font-size:18px;letter-spacing:0}
+.hud{position:absolute;z-index:4;left:50%;bottom:20px;transform:translateX(-50%);width:min(600px,calc(100% - 30px));display:flex;align-items:center;justify-content:space-between;gap:12px;padding:11px 15px;border:1px solid #b7fff044;border-radius:18px;background:#032849d9;backdrop-filter:blur(14px);box-shadow:0 12px 40px #00132366}
+#mission{font-size:12px;font-weight:750;line-height:1.4}.hint{font-size:10px;color:#b6e7e5;white-space:nowrap}
+.action{border:1px solid #fff5;border-radius:12px;background:#ffffff16;color:#fff;padding:9px 12px;font-weight:850;font-size:11px;cursor:pointer}
+#startScreen{position:absolute;z-index:8;inset:0;display:grid;place-items:center;padding:18px;background:linear-gradient(#01233b66,#01233bcc);backdrop-filter:blur(5px)}
+.panel{width:min(500px,100%);padding:26px;border:1px solid #b9fff066;border-radius:26px;background:linear-gradient(145deg,#0c6982f5,#052d50f5);box-shadow:0 25px 80px #00132399;text-align:center}
+.mascot{font-size:50px}.panel h1{font-size:clamp(26px,6vw,38px);line-height:1.05;margin:8px 0}.panel p{color:#d5f7f1;font-size:13px;line-height:1.65}.primary{border:0;border-radius:30px;padding:13px 23px;background:linear-gradient(#fff1b6,#ffc75e);color:#382a38;font-weight:1000;cursor:pointer;box-shadow:0 4px 0 #b27b35}
+#discovery{position:absolute;z-index:7;left:50%;top:50%;transform:translate(-50%,-50%);width:min(360px,calc(100% - 32px));padding:19px;border-radius:22px;background:#f5fffd;color:#16384c;box-shadow:0 20px 80px #001323aa;display:none}
+#discovery h2{margin:0 0 6px;font-size:22px}#discovery p{font-size:13px;line-height:1.55}#discovery button{background:#087d85;color:#fff;border:0;border-radius:20px;padding:10px 18px;font-weight:850}
+#joystick{position:absolute;z-index:5;left:18px;bottom:80px;width:112px;height:112px;border:2px solid #c6ffff88;border-radius:50%;background:#0b496b77;display:none;touch-action:none}
+#knob{position:absolute;left:50%;top:50%;width:43px;height:43px;margin:-21.5px;border-radius:50%;background:linear-gradient(145deg,#fff1b6,#ffbd4c);border:2px solid #fff9d9;box-shadow:0 4px 15px #001323aa}
+#help{position:absolute;z-index:4;right:14px;bottom:88px;padding:9px 12px;border:1px solid #b7fff044;border-radius:12px;background:#032849b8;color:#c9efec;font-size:10px}
+#fallback{display:none;position:absolute;inset:0;z-index:10;place-items:center;padding:25px;text-align:center;background:#052b49}
+@media(max-width:700px){.stats{gap:5px}.stat{min-width:62px;padding:7px 8px;font-size:8px}.stat b{font-size:15px}.top{padding:10px}.brand{font-size:12px}.brand small{font-size:8px}.hud{bottom:12px;padding:9px 11px}.hint{display:none}#joystick{display:block}#help{display:none}}
+</style>
+</head>
+<body>
+<div id="game">
+<canvas id="renderCanvas" aria-label="Ocean of Wonders 3D underwater game prototype"></canvas>
+<div class="top"><div class="brand">🌊 OCEAN OF WONDERS <small>3.0 · CORAL KINGDOM PROTOTYPE</small></div><div class="stats"><div class="stat">PEARLS<b id="pearls">0</b></div><div class="stat">DISCOVERIES<b id="discoveries">0 / 3</b></div></div></div>
+<div class="hud"><div><div id="mission">Explore the reef and meet three ocean friends.</div><div class="hint">WASD / arrows to swim · tap creatures to learn</div></div><button class="action" id="resetView">Reset view</button></div>
+<div id="joystick" aria-label="Touch swimming control"><div id="knob"></div></div>
+<div id="help">WASD / arrows · drag to look · tap a creature</div>
+<div id="startScreen"><div class="panel"><div class="mascot">🐬 🪸 🐢</div><div style="font-size:10px;letter-spacing:2px;color:#a8fff0;font-weight:900">A NEW UNDERWATER ADVENTURE</div><h1>Welcome to Coral Kingdom</h1><p>Swim through a living reef, discover friendly sea creatures and collect glowing pearls. This is the first playable preview of Ocean of Wonders 3.0.</p><button class="primary" id="start">Start exploring</button></div></div>
+<div id="discovery"><h2 id="discoveryTitle">Ocean discovery</h2><p id="discoveryFact"></p><button id="closeDiscovery">Back to exploring</button></div>
+<div id="fallback"><div><h2>3D preview unavailable</h2><p>Please open this preview in an up-to-date browser with WebGL enabled. The existing Ocean of Wonders game has not been changed.</p></div></div>
+</div>
+<script src="https://cdn.babylonjs.com/babylon.js"></script>
+<script src="./ocean-babylon-vertical-slice.js"></script>
+</body>
+</html>
