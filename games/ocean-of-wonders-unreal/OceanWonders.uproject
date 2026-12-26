@@ -1,0 +1,9 @@
+{
+  "FileVersion": 3,
+  "EngineAssociation": "5.9",
+  "Category": "Games",
+  "Description": "Ocean of Wonders — Amelia's Underwater Adventure",
+  "Modules": [
+    { "Name": "OceanWonders", "Type": "Runtime", "LoadingPhase": "Default" }
+  ]
+}
