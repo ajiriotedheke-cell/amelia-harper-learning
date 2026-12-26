@@ -5,6 +5,7 @@
 
 class USphereComponent;
 class UStaticMeshComponent;
+class UPrimitiveComponent;
 
 UENUM(BlueprintType)
 enum class EOceanPickupKind : uint8 { Discovery, Gold };
