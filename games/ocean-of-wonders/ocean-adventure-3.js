@@ -92,7 +92,7 @@
       m.found.push(m.first.k,card.k); m.first=null;
       if (m.found.length===6) {
         state.matchesWon++; if (!state.stars.includes('match')) state.stars.push('match');
-        if (m.isDaily && state.dailyDate!==todayKey()) { state.dailyDate=todayKey();state.dailyDone=true;state.stars.push('daily'); }
+        if (m.isDaily && state.dailyDate!==todayKey()) { state.dailyDate=todayKey();state.dailyDone=true;if(!state.stars.includes('daily'))state.stars.push('daily'); }
         persist(); reward(m.isDaily ? 5 : 3);
         open('🎉 Brilliant matching!', '<p>You found all three pairs. You are a Sea Creature Superstar!</p><p>'+(m.isDaily?'Today’s daily challenge is complete.':'Try the daily challenge for an extra reward!')+'</p><button class="primary" id="v3MatchDone">Wonderful!</button>');
         $('v3MatchDone').onclick=close;
