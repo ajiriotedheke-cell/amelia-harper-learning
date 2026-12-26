@@ -4,6 +4,7 @@
 #include "OceanCastleGoal.generated.h"
 class USphereComponent;
 class UStaticMeshComponent;
+class UPrimitiveComponent;
 
 UCLASS()
 class OCEANWONDERS_API AOceanCastleGoal : public AActor
