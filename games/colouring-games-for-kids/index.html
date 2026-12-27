@@ -112,6 +112,56 @@ function renderArt(){
  });
  art.setAttribute('aria-label',current+' picture to colour');
 }
+
+function setCreatorMessage(message){creatorStatus.textContent=message;}
+async function requestColouringImage(prompt,file){
+ const button=document.getElementById(file?'convertPicture':'generatePicture');button.disabled=true;button.textContent=file?'Converting picture…':'Creating picture…';setCreatorMessage('Please wait while we prepare your colouring page.');
+ try{
+  let response;
+  if(file){const fd=new FormData();fd.append('image',file);fd.append('prompt','Convert this uploaded picture into a clean, child-friendly black-and-white colouring book line drawing. Preserve the main subject and composition. Use bold, smooth, closed outlines, white background, no grey shading, no colours, no text, no watermark. Make large enclosed areas easy for a child to fill.');response=await fetch('/api/colouring-image',{method:'POST',body:fd});}
+  else{response=await fetch('/api/colouring-image',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({prompt})});}
+  const data=await response.json();if(!response.ok)throw new Error(data.error||'We could not create that picture. Please try again.');
+  loadCustomImage('data:image/png;base64,'+data.image);setCreatorMessage('Your colouring page is ready! Choose a colour and tap an area.');status.textContent='Your custom picture is ready. Let’s colour it!';
+ }catch(error){setCreatorMessage(error.message+' Ready-made pictures are still available below.');}
+ finally{button.disabled=false;button.textContent=file?'🖼️ Turn it into a colouring page':'✨ Create my picture';}
+}
+function loadCustomImage(src){
+ const img=new Image();img.onload=()=>{
+  const size=900;customCanvas.width=size;customCanvas.height=size;customCtx.fillStyle='#fff';customCtx.fillRect(0,0,size,size);
+  const scale=Math.min((size-40)/img.width,(size-40)/img.height),w=img.width*scale,h=img.height*scale;
+  customCtx.drawImage(img,(size-w)/2,(size-h)/2,w,h);
+  customOriginal=customCtx.getImageData(0,0,size,size);customPixels=new ImageData(new Uint8ClampedArray(customOriginal.data),size,size);
+  buildCustomRegions();customUndo=[];updateUndoButton();customMode=true;art.style.display='none';customCanvas.style.display='block';painted=0;count.textContent='0 areas coloured';customCtx.putImageData(customPixels,0,0);
+ };img.onerror=()=>setCreatorMessage('That image could not be opened. Please try another PNG, JPG or WebP image.');img.src=src;
+}
+function buildCustomRegions(){
+ const w=customCanvas.width,h=customCanvas.height,total=w*h,labels=new Int32Array(total),data=customOriginal.data,queue=new Int32Array(total);let next=0;
+ const isLine=i=>{const p=i*4;return (data[p]+data[p+1]+data[p+2])/3<185;};
+ for(let i=0;i<total;i++){if(labels[i]||isLine(i))continue;next++;let head=0,tail=0;queue[tail++]=i;labels[i]=next;
+  while(head<tail){const p=queue[head++],x=p%w;
+   if(x>0){const n=p-1;if(!labels[n]&&!isLine(n)){labels[n]=next;queue[tail++]=n;}}
+   if(x<w-1){const n=p+1;if(!labels[n]&&!isLine(n)){labels[n]=next;queue[tail++]=n;}}
+   if(p>=w){const n=p-w;if(!labels[n]&&!isLine(n)){labels[n]=next;queue[tail++]=n;}}
+   if(p<total-w){const n=p+w;if(!labels[n]&&!isLine(n)){labels[n]=next;queue[tail++]=n;}}
+  }
+ }
+ customLabels=labels;
+}
+function updateUndoButton(){document.getElementById('undoPaint').disabled=!customUndo.length;}
+function fillCustomAt(event){
+ if(!customMode||!customLabels)return;
+ const rect=customCanvas.getBoundingClientRect(),x=Math.max(0,Math.min(customCanvas.width-1,Math.floor((event.clientX-rect.left)*customCanvas.width/rect.width))),y=Math.max(0,Math.min(customCanvas.height-1,Math.floor((event.clientY-rect.top)*customCanvas.height/rect.height))),idx=y*customCanvas.width+x,label=customLabels[idx];
+ if(!label){setCreatorMessage('Tap inside a closed picture area to add colour.');return;}
+ customUndo.push(customCtx.getImageData(0,0,customCanvas.width,customCanvas.height));if(customUndo.length>8)customUndo.shift();
+ const d=customPixels.data,r=parseInt(selected.slice(1,3),16),g=parseInt(selected.slice(3,5),16),b=parseInt(selected.slice(5,7),16);
+ for(let i=0;i<customLabels.length;i++)if(customLabels[i]===label){const p=i*4;d[p]=r;d[p+1]=g;d[p+2]=b;d[p+3]=255;}
+ customCtx.putImageData(customPixels,0,0);painted++;count.textContent=painted+' areas coloured';updateUndoButton();setCreatorMessage('Lovely colouring! Tap another section or use Undo.');
+}
+document.getElementById('promptForm').addEventListener('submit',e=>{e.preventDefault();const prompt=document.getElementById('picturePrompt').value.trim();if(prompt.length<3){setCreatorMessage('Please describe the picture you want to colour.');return;}requestColouringImage(prompt,null);});
+document.getElementById('uploadForm').addEventListener('submit',e=>{e.preventDefault();const file=document.getElementById('pictureUpload').files[0];if(!file){setCreatorMessage('Please choose a picture to upload first.');return;}if(!['image/png','image/jpeg','image/webp'].includes(file.type)||file.size>5*1024*1024){setCreatorMessage('Please choose a PNG, JPG or WebP image smaller than 5 MB.');return;}requestColouringImage('',file);});
+customCanvas.addEventListener('click',fillCustomAt);
+document.getElementById('undoPaint').addEventListener('click',()=>{if(!customUndo.length)return;customPixels=customUndo.pop();customCtx.putImageData(customPixels,0,0);painted=Math.max(0,painted-1);count.textContent=painted+' areas coloured';updateUndoButton();});
+
 function chooseColour(hex,name,button){
  selected=hex;selectedLabel.textContent='Selected: '+name;
  palette.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed','false'));
@@ -124,7 +174,8 @@ colours.forEach((colour,i)=>{
  palette.append(b);
 });
 document.getElementById('pictureChoices').addEventListener('click',e=>{const b=e.target.closest('[data-picture]');if(!b)return;current=b.dataset.picture;painted=0;count.textContent='0 areas coloured';renderArt();status.textContent='New picture ready! Choose a colour and start painting.';});
-document.getElementById('resetArt').addEventListener('click',()=>{painted=0;count.textContent='0 areas coloured';renderArt();status.textContent='Fresh page! Choose your colours.';});
-document.getElementById('downloadArt').addEventListener('click',()=>{const clone=art.cloneNode(true);clone.setAttribute('xmlns','http://www.w3.org/2000/svg');const blob=new Blob([new XMLSerializer().serializeToString(clone)],{type:'image/svg+xml'});const u=URL.createObjectURL(blob);const a=document.createElement('a');a.href=u;a.download='my-amelia-harper-colouring.svg';a.click();setTimeout(()=>URL.revokeObjectURL(u),1000);status.textContent='Your colouring picture has been saved.';});
+document.getElementById('resetArt').addEventListener('click',()=>{painted=0;count.textContent='0 areas coloured';if(customMode&&customOriginal){customPixels=new ImageData(new Uint8ClampedArray(customOriginal.data),customCanvas.width,customCanvas.height);customCtx.putImageData(customPixels,0,0);customUndo=[];updateUndoButton();}else renderArt();status.textContent='Fresh page! Choose your colours.';});
+document.getElementById('downloadArt').addEventListener('click',()=>{let url,name;if(customMode){url=customCanvas.toDataURL('image/png');name='my-magic-colouring.png';}else{const clone=art.cloneNode(true);clone.setAttribute('xmlns','http://www.w3.org/2000/svg');url=URL.createObjectURL(new Blob([new XMLSerializer().serializeToString(clone)],{type:'image/svg+xml'}));name='my-amelia-harper-colouring.svg';}const a=document.createElement('a');a.href=url;a.download=name;a.click();if(!customMode)setTimeout(()=>URL.revokeObjectURL(url),1000);status.textContent='Your colouring picture has been saved.';});
+document.getElementById('printArt').addEventListener('click',()=>{let url;if(customMode)url=customCanvas.toDataURL('image/png');else{const clone=art.cloneNode(true);clone.setAttribute('xmlns','http://www.w3.org/2000/svg');url=URL.createObjectURL(new Blob([new XMLSerializer().serializeToString(clone)],{type:'image/svg+xml'}));}const win=window.open('','_blank');if(!win){status.textContent='Please allow pop-ups to print your picture.';return;}win.document.write('<!doctype html><html><head><title>My Colouring</title><style>body{margin:0;display:grid;place-items:center;min-height:100vh}img{max-width:95vw;max-height:95vh;object-fit:contain}@media print{img{width:100%;max-height:95vh}}</style></head><body><img src="'+url+'" onload="setTimeout(()=>window.print(),300)"></body></html>');win.document.close();if(!customMode)setTimeout(()=>URL.revokeObjectURL(url),60000);});
 renderArt();</script><script>document.getElementById('year').textContent=new Date().getFullYear();(()=>{const b=document.querySelector('.menu-toggle'),n=document.getElementById('nav');if(!b||!n)return;b.addEventListener('click',()=>{const o=n.classList.toggle('open');b.setAttribute('aria-expanded',String(o));b.setAttribute('aria-label',o?'Close menu':'Open menu')});n.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>{n.classList.remove('open');b.setAttribute('aria-expanded','false')}));})();</script><script src="/site.js"></script>
 </body></html>
