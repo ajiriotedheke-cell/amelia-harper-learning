@@ -58,6 +58,68 @@ html[data-theme="dark"] #colourArt [data-paint]{fill-opacity:1!important;filter:
 #customCanvas{display:none;width:min(100%,650px);height:auto;touch-action:manipulation;background:#fff;cursor:crosshair;border-radius:10px}
 html[data-theme="dark"] .creator-panel{background:#201d32!important;border-color:#625477!important}html[data-theme="dark"] .creator-heading h3,html[data-theme="dark"] .creator-heading p,html[data-theme="dark"] .creator-status{color:#f4f0ff!important}html[data-theme="dark"] .creator-card{background:#2b2740!important;border-color:#65577f!important}html[data-theme="dark"] .creator-card label,html[data-theme="dark"] .creator-card small{color:#f0eafa!important}html[data-theme="dark"] .creator-card textarea,html[data-theme="dark"] .creator-card input{background:#171526!important;color:#fff!important;border-color:#8575a4!important}
 @media(max-width:700px){.creator-grid{grid-template-columns:1fr}.creator-panel{padding:15px}.creator-card .game-btn{width:100%}}
+
+/* Dark-mode contrast and control clarity for Magic Colouring Studio */
+html[data-theme="dark"] .creator-panel,
+html[data-theme="dark"] .creator-card {
+  color: #f8f5ff !important;
+}
+html[data-theme="dark"] .creator-heading h3 {
+  color: #ffffff !important;
+  text-shadow: 0 1px 2px #0008;
+}
+html[data-theme="dark"] .creator-heading p,
+html[data-theme="dark"] .creator-card label,
+html[data-theme="dark"] .creator-card small,
+html[data-theme="dark"] .creator-status {
+  color: #f1edff !important;
+}
+html[data-theme="dark"] .creator-card textarea,
+html[data-theme="dark"] .creator-card input[type="file"] {
+  background: #171526 !important;
+  color: #ffffff !important;
+  border: 1px solid #a99ac8 !important;
+}
+html[data-theme="dark"] .creator-card textarea::placeholder {
+  color: #c9c1d9 !important;
+  opacity: 1;
+}
+html[data-theme="dark"] .creator-card input[type="file"]::file-selector-button {
+  background: #514078 !important;
+  color: #ffffff !important;
+  border: 1px solid #a99ac8 !important;
+  border-radius: 7px;
+  padding: 7px 10px;
+  cursor: pointer;
+}
+html[data-theme="dark"] .creator-card .game-btn,
+html[data-theme="dark"] .game-btn:not(.secondary-btn),
+html[data-theme="dark"] .choice-btn:not(.secondary-btn) {
+  background: #7658c9 !important;
+  color: #ffffff !important;
+  border: 1px solid #a995e7 !important;
+  box-shadow: 0 4px 0 #49347f !important;
+}
+html[data-theme="dark"] .creator-card .game-btn.secondary-btn,
+html[data-theme="dark"] .game-btn.secondary-btn,
+html[data-theme="dark"] .choice-btn.secondary-btn {
+  background: #3d3458 !important;
+  color: #ffffff !important;
+  border: 1px solid #9b8cbb !important;
+  box-shadow: 0 4px 0 #211b35 !important;
+}
+html[data-theme="dark"] .creator-card .game-btn:disabled {
+  background: #51496a !important;
+  color: #ffffff !important;
+  opacity: .85;
+  cursor: wait;
+}
+html[data-theme="dark"] .creator-card .game-btn:focus-visible,
+html[data-theme="dark"] .choice-btn:focus-visible {
+  outline: 3px solid #ffe27a !important;
+  outline-offset: 3px;
+}
+
 </style>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"VideoGame","name":"Free Online Colouring Games for Kids","description":"Create custom printable colouring pages from text descriptions or uploaded images, colour them online, and download or print your artwork at Amelia Harper Kids.","url":"https://ameliaharperkids.com/games/colouring-games-for-kids/","applicationCategory":"Game","operatingSystem":"Web browser","gamePlatform":["Desktop","Mobile","Tablet"],"inLanguage":"en","publisher":{"@type":"Organization","name":"Amelia Harper Kids","url":"https://ameliaharperkids.com/"}}</script></head>
 <body><a class="skip-link" href="#main-content">Skip to content</a><div class="announcement">AMELIA HARPER · LEARN THROUGH PLAY</div>
