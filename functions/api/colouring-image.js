@@ -37,7 +37,7 @@ export async function onRequestPost({ request, env }) {
       form.append("prompt", prompt);
       form.append("size", "1024x1024");
       form.append("quality", "low");
-      form.append("image", imageFile, imageFile.name || "upload.png");
+      form.append("image[]", imageFile, imageFile.name || "upload.png");
       upstream = await fetch("https://api.openai.com/v1/images/edits", { method: "POST", headers, body: form });
     } else {
       upstream = await fetch("https://api.openai.com/v1/images/generations", {
