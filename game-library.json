@@ -63,6 +63,64 @@
       "status": "coming-soon",
       "featured": true,
       "icon": "🏡"
+    },
+    {
+      "id": "colouring-games-for-kids",
+      "title": "Colouring Games for Kids",
+      "description": "Choose a fish, butterfly, flower or rocket, fill picture areas with colour and save your own artwork in a relaxed creative activity.",
+      "ageBands": [
+        "2-4",
+        "5-7",
+        "8-10"
+      ],
+      "path": "/games/colouring-games-for-kids/",
+      "category": "Creative Studio",
+      "status": "published",
+      "featured": false,
+      "icon": "🎨"
+    },
+    {
+      "id": "fish-sort",
+      "title": "Fish Sort",
+      "description": "Match clownfish, blue tangs and pufferfish with their reef homes in a colourful underwater sorting game.",
+      "ageBands": [
+        "2-4",
+        "5-7",
+        "8-10"
+      ],
+      "path": "/games/fish-sort/",
+      "category": "Ocean Exploration & Learning",
+      "status": "published",
+      "featured": false,
+      "icon": "🐠"
+    },
+    {
+      "id": "animal-puzzle",
+      "title": "Animal Picture Puzzle",
+      "description": "Slide the picture tiles to complete panda, lion, turtle and elephant puzzles while practising visual matching and problem-solving.",
+      "ageBands": [
+        "5-7",
+        "8-10"
+      ],
+      "path": "/games/animal-puzzle/",
+      "category": "Puzzle Kingdom",
+      "status": "published",
+      "featured": false,
+      "icon": "🧩"
+    },
+    {
+      "id": "animal-word-search",
+      "title": "Animal Word Search",
+      "description": "Find six hidden animal names in a letter grid and practise reading, spelling and animal vocabulary.",
+      "ageBands": [
+        "5-7",
+        "8-10"
+      ],
+      "path": "/games/animal-word-search/",
+      "category": "Learning Adventures",
+      "status": "published",
+      "featured": false,
+      "icon": "🔎"
     }
   ]
 }
