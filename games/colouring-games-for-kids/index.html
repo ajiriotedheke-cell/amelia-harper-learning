@@ -108,6 +108,10 @@ html[data-theme="dark"] .choice-btn.secondary-btn {
   border: 1px solid #9b8cbb !important;
   box-shadow: 0 4px 0 #211b35 !important;
 }
+html[data-theme="dark"] #palette .paint-swatch {
+  background-color: var(--swatch-colour) !important;
+  background-image: none !important;
+}
 html[data-theme="dark"] .creator-card .game-btn:disabled {
   background: #51496a !important;
   color: #ffffff !important;
@@ -232,7 +236,7 @@ function chooseColour(hex,name,button){
 }
 colours.forEach((colour,i)=>{
  const b=document.createElement('button');b.type='button';b.className='paint-swatch';b.title='Choose '+colour.name;b.setAttribute('aria-label','Choose '+colour.name);b.setAttribute('aria-pressed',i===0?'true':'false');
- b.style.backgroundColor=colour.hex;
+ b.style.setProperty("--swatch-colour",colour.hex);b.style.backgroundColor=colour.hex;
  b.addEventListener('click',()=>chooseColour(colour.hex,colour.name,b));
  palette.append(b);
 });
