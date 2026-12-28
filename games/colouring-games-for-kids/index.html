@@ -45,6 +45,37 @@ html[data-theme="dark"] .stat{background:#37304f;color:#fff;border-color:#71628f
 #colourArt [data-paint]{cursor:pointer;transition:fill .12s ease}
 #colourArt [data-paint]:focus{outline:none;stroke:#7158bd;stroke-width:10}
 html[data-theme="dark"] .palette-wrap{background:#171526!important;border-color:#6b5c89!important}
+html[data-theme="dark"] .game-btn.secondary-btn{
+ background:#51436f!important;
+ background-image:none!important;
+ color:#fff!important;
+ border:2px solid #b9a5e8!important;
+ box-shadow:0 4px 0 #302344!important;
+ text-shadow:0 1px 1px #241b35!important;
+ opacity:1!important;
+}
+html[data-theme="dark"] .game-btn.secondary-btn:hover:not(:disabled){
+ background:#69558f!important;
+ border-color:#e0d2ff!important;
+ color:#fff!important;
+}
+html[data-theme="dark"] .game-btn.secondary-btn:disabled{
+ background:#393149!important;
+ color:#e5deef!important;
+ border-color:#776b8c!important;
+ box-shadow:0 3px 0 #282235!important;
+ opacity:1!important;
+ cursor:not-allowed;
+}
+html[data-theme="dark"] .game-btn:not(.secondary-btn){
+ color:#fff!important;
+ border:2px solid #bda9f2!important;
+ box-shadow:0 4px 0 #3c2b70!important;
+}
+html[data-theme="dark"] .game-btn:focus-visible{
+ outline:3px solid #ffe17a!important;
+ outline-offset:4px!important;
+}
 html[data-theme="dark"] .paint-swatch{background:var(--swatch-colour,#ff4f64)!important;background-color:var(--swatch-colour,#ff4f64)!important;background-image:none!important;appearance:none!important;-webkit-appearance:none!important;border:3px solid #fff!important;outline:2px solid #b8aacd!important;box-shadow:inset 0 0 0 1px #211b35,0 2px 8px #000b!important;filter:none!important;opacity:1!important;mix-blend-mode:normal!important}
 html[data-theme="dark"] .paint-swatch[aria-pressed="true"]{outline:4px solid #ffe17a!important;outline-offset:4px;box-shadow:0 0 0 7px #6952a5,inset 0 0 0 1px #211b35!important;transform:scale(1.08)}
 html[data-theme="dark"] .paint-swatch[aria-label="Choose White"]{background-color:#fff!important;border:4px double #a99bbf!important;box-shadow:inset 0 0 0 2px #ddd,0 2px 8px #000b!important}
