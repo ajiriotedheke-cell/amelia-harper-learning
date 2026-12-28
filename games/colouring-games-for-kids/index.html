@@ -45,8 +45,10 @@ html[data-theme="dark"] .stat{background:#37304f;color:#fff;border-color:#71628f
 #colourArt [data-paint]{cursor:pointer;transition:fill .12s ease}
 #colourArt [data-paint]:focus{outline:none;stroke:#7158bd;stroke-width:10}
 html[data-theme="dark"] .palette-wrap{background:#171526!important;border-color:#6b5c89!important}
-html[data-theme="dark"] .paint-swatch{border:3px solid #fff!important;outline:2px solid #b8aacd!important;box-shadow:0 2px 7px #0009!important}
-html[data-theme="dark"] .paint-swatch[aria-pressed="true"]{outline:4px solid #f5d36a!important;outline-offset:3px;box-shadow:0 0 0 7px #6952a5!important}
+html[data-theme="dark"] .paint-swatch{background-color:var(--swatch-colour)!important;border:3px solid #fff!important;outline:2px solid #b8aacd!important;box-shadow:inset 0 0 0 1px #211b35,0 2px 8px #000b!important;filter:none!important;opacity:1!important}
+html[data-theme="dark"] .paint-swatch[aria-pressed="true"]{outline:4px solid #ffe17a!important;outline-offset:4px;box-shadow:0 0 0 7px #6952a5,inset 0 0 0 1px #211b35!important;transform:scale(1.08)}
+html[data-theme="dark"] .paint-swatch[aria-label="Choose White"]{background-color:#fff!important;border:4px double #a99bbf!important;box-shadow:inset 0 0 0 2px #ddd,0 2px 8px #000b!important}
+html[data-theme="dark"] .paint-swatch:focus-visible{outline:4px solid #fff!important;outline-offset:5px}
 html[data-theme="dark"] #selectedColour{color:#fff!important}
 html[data-theme="dark"] .art-stage{background:#171526!important;border-color:#6b5c89!important}
 html[data-theme="dark"] #colourArt [data-paint]{fill-opacity:1!important;filter:none!important}
