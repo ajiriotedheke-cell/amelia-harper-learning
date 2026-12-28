@@ -52,78 +52,6 @@ html[data-theme="dark"] .art-stage{background:#171526!important;border-color:#6b
 html[data-theme="dark"] #colourArt [data-paint]{fill-opacity:1!important;filter:none!important}
 @media(max-width:650px){.game-wrap{padding:0 14px}.game-hero{grid-template-columns:1fr;padding:23px}.game-icon{width:76px;height:76px;font-size:42px}.search-guide{margin:22px 14px 45px;padding:20px}}
 
-.creator-panel{margin:22px 0;padding:20px;border:1px solid #e5dcf4;border-radius:20px;background:linear-gradient(135deg,#faf7ff,#fff9f2)}
-.creator-heading{display:flex;align-items:center;gap:12px;margin-bottom:16px}.creator-heading>span{font-size:34px}.creator-heading h3{font:600 22px Fredoka,sans-serif;color:var(--ink);margin:0}.creator-heading p{margin:3px 0 0;color:var(--muted);font-size:13px}
-.creator-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}.creator-card{display:flex;flex-direction:column;gap:10px;padding:16px;background:#fff;border:1px solid #e7e0f0;border-radius:15px}.creator-card label{font-weight:800;color:#3d315d}.creator-card textarea,.creator-card input{width:100%;box-sizing:border-box;border:1px solid #cfc5e2;border-radius:10px;padding:11px;font:inherit;background:#fff;color:#29233c}.creator-card textarea{resize:vertical}.creator-card small{font-size:12px;line-height:1.5;color:#6c647b}.creator-card .game-btn{align-self:flex-start}.creator-status{margin:12px 0 0;font-size:13px;font-weight:700;color:#574582;min-height:22px}
-#customCanvas{display:none;width:min(100%,650px);height:auto;touch-action:manipulation;background:#fff;cursor:crosshair;border-radius:10px}
-html[data-theme="dark"] .creator-panel{background:#201d32!important;border-color:#625477!important}html[data-theme="dark"] .creator-heading h3,html[data-theme="dark"] .creator-heading p,html[data-theme="dark"] .creator-status{color:#f4f0ff!important}html[data-theme="dark"] .creator-card{background:#2b2740!important;border-color:#65577f!important}html[data-theme="dark"] .creator-card label,html[data-theme="dark"] .creator-card small{color:#f0eafa!important}html[data-theme="dark"] .creator-card textarea,html[data-theme="dark"] .creator-card input{background:#171526!important;color:#fff!important;border-color:#8575a4!important}
-@media(max-width:700px){.creator-grid{grid-template-columns:1fr}.creator-panel{padding:15px}.creator-card .game-btn{width:100%}}
-
-/* Dark-mode contrast and control clarity for Magic Colouring Studio */
-html[data-theme="dark"] .creator-panel,
-html[data-theme="dark"] .creator-card {
-  color: #f8f5ff !important;
-}
-html[data-theme="dark"] .creator-heading h3 {
-  color: #ffffff !important;
-  text-shadow: 0 1px 2px #0008;
-}
-html[data-theme="dark"] .creator-heading p,
-html[data-theme="dark"] .creator-card label,
-html[data-theme="dark"] .creator-card small,
-html[data-theme="dark"] .creator-status {
-  color: #f1edff !important;
-}
-html[data-theme="dark"] .creator-card textarea,
-html[data-theme="dark"] .creator-card input[type="file"] {
-  background: #171526 !important;
-  color: #ffffff !important;
-  border: 1px solid #a99ac8 !important;
-}
-html[data-theme="dark"] .creator-card textarea::placeholder {
-  color: #c9c1d9 !important;
-  opacity: 1;
-}
-html[data-theme="dark"] .creator-card input[type="file"]::file-selector-button {
-  background: #514078 !important;
-  color: #ffffff !important;
-  border: 1px solid #a99ac8 !important;
-  border-radius: 7px;
-  padding: 7px 10px;
-  cursor: pointer;
-}
-html[data-theme="dark"] .creator-card .game-btn,
-html[data-theme="dark"] .game-btn:not(.secondary-btn),
-html[data-theme="dark"] .choice-btn:not(.secondary-btn) {
-  background: #7658c9 !important;
-  color: #ffffff !important;
-  border: 1px solid #a995e7 !important;
-  box-shadow: 0 4px 0 #49347f !important;
-}
-html[data-theme="dark"] .creator-card .game-btn.secondary-btn,
-html[data-theme="dark"] .game-btn.secondary-btn,
-html[data-theme="dark"] .choice-btn.secondary-btn {
-  background: #3d3458 !important;
-  color: #ffffff !important;
-  border: 1px solid #9b8cbb !important;
-  box-shadow: 0 4px 0 #211b35 !important;
-}
-html[data-theme="dark"] #palette .paint-swatch {
-  background-color: var(--swatch-colour) !important;
-  background-image: none !important;
-}
-html[data-theme="dark"] .creator-card .game-btn:disabled {
-  background: #51496a !important;
-  color: #ffffff !important;
-  opacity: .85;
-  cursor: wait;
-}
-html[data-theme="dark"] .creator-card .game-btn:focus-visible,
-html[data-theme="dark"] .choice-btn:focus-visible {
-  outline: 3px solid #ffe27a !important;
-  outline-offset: 3px;
-}
-
 .picture-grid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px;margin:18px 0}.picture-choice{border:1px solid #ded5ee;border-radius:14px;padding:10px 8px;background:#f8f5ff;color:#392c58;font:700 13px 'DM Sans',sans-serif;cursor:pointer;min-height:56px}.picture-choice:hover{border-color:#8a6bd0;transform:translateY(-1px)}.picture-choice[aria-pressed='true']{border:3px solid #7158bd;background:#eee7ff;box-shadow:0 0 0 3px #d8c9ff}.print-brand{margin:10px auto 0;text-align:center;font:800 17px Fredoka,sans-serif;color:#6545a9}html[data-theme='dark'] .picture-choice{background:#302a46!important;border-color:#786a94!important;color:#fff!important}html[data-theme='dark'] .picture-choice[aria-pressed='true']{background:#493a70!important;border-color:#c4aaff!important;box-shadow:0 0 0 3px #7257b2!important}html[data-theme='dark'] .print-brand{color:#e6d7ff!important}@media(max-width:800px){.picture-grid{grid-template-columns:repeat(3,minmax(0,1fr))}}@media(max-width:520px){.picture-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}</style>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"VideoGame","name":"Free Online Colouring Games for Kids","description":"Create custom printable colouring pages from text descriptions or uploaded images, colour them online, and download or print your artwork at Amelia Harper Kids.","url":"https://ameliaharperkids.com/games/colouring-games-for-kids/","applicationCategory":"Game","operatingSystem":"Web browser","gamePlatform":["Desktop","Mobile","Tablet"],"inLanguage":"en","publisher":{"@type":"Organization","name":"Amelia Harper Kids","url":"https://ameliaharperkids.com/"}}</script></head>
 <body><a class="skip-link" href="#main-content">Skip to content</a><div class="announcement">AMELIA HARPER · LEARN THROUGH PLAY</div>
@@ -146,7 +74,7 @@ let customMode=false,customOriginal=null,customPixels=null,customLabels=null,cus
 const colours=[
 {name:'Red',hex:'#F05D5E'},{name:'Orange',hex:'#FF9F43'},{name:'Yellow',hex:'#F6E76B'},{name:'Green',hex:'#45B96B'},{name:'Sky blue',hex:'#54B8D9'},{name:'Blue',hex:'#4267D5'},{name:'Purple',hex:'#9270D8'},{name:'Pink',hex:'#F29BC1'},{name:'Brown',hex:'#8C5B3E'},{name:'Black',hex:'#30364A'},{name:'White',hex:'#FFFFFF'}
 ];
-let selected=colours[0].hex,painted=0,current='animals';
+let selected=colours[0].hex,painted=0,current='animals',svgUndo=[];
 const pictures={
 fish:`<ellipse data-paint cx="285" cy="180" rx="125" ry="82"/><path data-paint d="M400 180 L520 92 L520 268 Z"/><path data-paint d="M270 105 Q320 25 365 105 Z"/><path data-paint d="M270 255 Q320 335 365 255 Z"/><path data-paint d="M165 178 Q220 135 260 180 Q220 225 165 178 Z"/><circle cx="350" cy="158" r="12" fill="#30364A" stroke="none"/><path d="M345 207 Q370 222 392 205" fill="none" stroke="#30364A" stroke-width="6" stroke-linecap="round"/>`,
 butterfly:`<path data-paint d="M300 160 C205 30 70 65 105 190 C120 260 230 245 292 195 Z"/><path data-paint d="M308 160 C395 30 530 65 495 190 C480 260 370 245 316 195 Z"/><path data-paint d="M295 192 C210 205 190 300 265 295 C300 285 305 230 300 205 Z"/><path data-paint d="M315 192 C390 205 410 300 335 295 C300 285 295 230 310 205 Z"/><ellipse cx="304" cy="194" rx="14" ry="76" fill="#6D4B36" stroke="none"/><path d="M300 120 Q260 65 245 82 M310 120 Q350 65 365 82" fill="none" stroke="#6D4B36" stroke-width="7" stroke-linecap="round"/>`,
@@ -173,66 +101,16 @@ train:"<rect data-paint x=\"90\" y=\"145\" width=\"230\" height=\"160\" rx=\"28\
 birthday:"<path data-paint d=\"M145 210 Q145 175 180 175 L420 175 Q455 175 455 210 L455 325 L145 325 Z\"/><path data-paint d=\"M145 225 Q185 255 220 225 Q255 255 290 225 Q325 255 360 225 Q395 255 455 225\"/><rect data-paint x=\"180\" y=\"105\" width=\"35\" height=\"70\"/><rect data-paint x=\"280\" y=\"105\" width=\"35\" height=\"70\"/><rect data-paint x=\"380\" y=\"105\" width=\"35\" height=\"70\"/><path d=\"M180 100 Q165 75 197 45 Q230 75 215 100 M280 100 Q265 75 297 45 Q330 75 315 100 M380 100 Q365 75 397 45 Q430 75 415 100\" fill=\"none\" stroke=\"#343047\" stroke-width=\"7\"/>",
 };
 function renderArt(){
- customMode=false;customCanvas.style.display='none';art.style.display='block';customUndo=[];if(document.getElementById('undoPaint'))updateUndoButton();
+ customMode=false;customCanvas.style.display='none';art.style.display='block';customUndo=[];svgUndo=[];if(document.getElementById('undoPaint'))updateUndoButton();
  art.replaceChildren();
  art.innerHTML=pictures[current];
  art.querySelectorAll('[data-paint]').forEach((el,index)=>{
   el.setAttribute('fill','#FFFFFF');el.setAttribute('stroke','#343047');el.setAttribute('stroke-width','7');el.setAttribute('stroke-linejoin','round');el.setAttribute('stroke-linecap','round');el.style.cursor='pointer';el.setAttribute('tabindex','0');el.setAttribute('role','button');el.setAttribute('aria-label','Colour section '+(index+1));
-  const paint=()=>{el.setAttribute('fill',selected);el.setAttribute('fill-opacity','1');painted++;count.textContent=painted+' areas coloured';status.textContent='Lovely choice! Keep colouring your picture.';};
+  const paint=()=>{svgUndo.push({element:el,fill:el.getAttribute('fill')||'#FFFFFF'});el.setAttribute('fill',selected);el.setAttribute('fill-opacity','1');painted++;count.textContent=painted+' areas coloured';updateUndoButton();status.textContent='Lovely choice! Keep colouring your picture.';};
   el.addEventListener('click',paint);el.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();paint();}});
  });
  art.setAttribute('aria-label',current+' picture to colour');
 }
-
-function setCreatorMessage(message){creatorStatus.textContent=message;}
-async function requestColouringImage(prompt,file){
- const button=document.getElementById(file?'convertPicture':'generatePicture');button.disabled=true;button.textContent=file?'Converting picture…':'Creating picture…';setCreatorMessage('Please wait while we prepare your colouring page.');
- try{
-  let response;
-  if(file){const fd=new FormData();fd.append('image',file);fd.append('prompt','Convert this uploaded picture into a clean, child-friendly black-and-white colouring book line drawing. Preserve the main subject and composition. Use bold, smooth, closed outlines, white background, no grey shading, no colours, no text, no watermark. Make large enclosed areas easy for a child to fill.');response=await fetch('/api/colouring-image',{method:'POST',body:fd});}
-  else{response=await fetch('/api/colouring-image',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({prompt})});}
-  const data=await response.json();if(!response.ok)throw new Error(data.error||'We could not create that picture. Please try again.');
-  loadCustomImage('data:image/png;base64,'+data.image);setCreatorMessage('Your colouring page is ready! Choose a colour and tap an area.');status.textContent='Your custom picture is ready. Let’s colour it!';
- }catch(error){setCreatorMessage(error.message+' Ready-made pictures are still available below.');}
- finally{button.disabled=false;button.textContent=file?'🖼️ Turn it into a colouring page':'✨ Create my picture';}
-}
-function loadCustomImage(src){
- const img=new Image();img.onload=()=>{
-  const size=900;customCanvas.width=size;customCanvas.height=size;customCtx.fillStyle='#fff';customCtx.fillRect(0,0,size,size);
-  const scale=Math.min((size-40)/img.width,(size-40)/img.height),w=img.width*scale,h=img.height*scale;
-  customCtx.drawImage(img,(size-w)/2,(size-h)/2,w,h);
-  customOriginal=customCtx.getImageData(0,0,size,size);customPixels=new ImageData(new Uint8ClampedArray(customOriginal.data),size,size);
-  buildCustomRegions();customUndo=[];updateUndoButton();customMode=true;art.style.display='none';customCanvas.style.display='block';painted=0;count.textContent='0 areas coloured';customCtx.putImageData(customPixels,0,0);
- };img.onerror=()=>setCreatorMessage('That image could not be opened. Please try another PNG, JPG or WebP image.');img.src=src;
-}
-function buildCustomRegions(){
- const w=customCanvas.width,h=customCanvas.height,total=w*h,labels=new Int32Array(total),data=customOriginal.data,queue=new Int32Array(total);let next=0;customBackground=new Set();
- const isLine=i=>{const p=i*4;return (data[p]+data[p+1]+data[p+2])/3<185;};
- for(let i=0;i<total;i++){if(labels[i]||isLine(i))continue;next++;let head=0,tail=0;queue[tail++]=i;labels[i]=next;
-  let touchesEdge=false;while(head<tail){const p=queue[head++],x=p%w;if(x===0||x===w-1||p<w||p>=total-w)touchesEdge=true;
-   if(x>0){const n=p-1;if(!labels[n]&&!isLine(n)){labels[n]=next;queue[tail++]=n;}}
-   if(x<w-1){const n=p+1;if(!labels[n]&&!isLine(n)){labels[n]=next;queue[tail++]=n;}}
-   if(p>=w){const n=p-w;if(!labels[n]&&!isLine(n)){labels[n]=next;queue[tail++]=n;}}
-   if(p<total-w){const n=p+w;if(!labels[n]&&!isLine(n)){labels[n]=next;queue[tail++]=n;}}
-  }
-  if(touchesEdge)customBackground.add(next);
- }
- customLabels=labels;
-}
-function updateUndoButton(){document.getElementById('undoPaint').disabled=!customUndo.length;}
-function fillCustomAt(event){
- if(!customMode||!customLabels)return;
- const rect=customCanvas.getBoundingClientRect(),x=Math.max(0,Math.min(customCanvas.width-1,Math.floor((event.clientX-rect.left)*customCanvas.width/rect.width))),y=Math.max(0,Math.min(customCanvas.height-1,Math.floor((event.clientY-rect.top)*customCanvas.height/rect.height))),idx=y*customCanvas.width+x,label=customLabels[idx];
- if(!label||customBackground.has(label)){setCreatorMessage('Tap inside a closed picture area to add colour.');return;}
- customUndo.push(customCtx.getImageData(0,0,customCanvas.width,customCanvas.height));if(customUndo.length>8)customUndo.shift();
- const d=customPixels.data,r=parseInt(selected.slice(1,3),16),g=parseInt(selected.slice(3,5),16),b=parseInt(selected.slice(5,7),16);
- for(let i=0;i<customLabels.length;i++)if(customLabels[i]===label){const p=i*4;d[p]=r;d[p+1]=g;d[p+2]=b;d[p+3]=255;}
- customCtx.putImageData(customPixels,0,0);painted++;count.textContent=painted+' areas coloured';updateUndoButton();setCreatorMessage('Lovely colouring! Tap another section or use Undo.');
-}
-
-
-customCanvas.addEventListener('click',fillCustomAt);
-document.getElementById('undoPaint').addEventListener('click',()=>{if(!customUndo.length)return;customPixels=customUndo.pop();customCtx.putImageData(customPixels,0,0);painted=Math.max(0,painted-1);count.textContent=painted+' areas coloured';updateUndoButton();});
 
 function chooseColour(hex,name,button){
  selected=hex;selectedLabel.textContent='Selected: '+name;
