@@ -63,7 +63,7 @@ html[data-theme="dark"] #colourArt [data-paint]{fill-opacity:1!important;filter:
 <section class="play-panel" aria-label="Colouring game">
 <div class="panel-top"><h2>Choose a colour, then tap a picture area</h2><div class="game-stats"><span class="stat" id="paintCount">0 areas coloured</span></div></div>
 <div class="game-help">Choose one of the 20 pictures below, select a colour, then tap or click an outlined section. When your masterpiece is ready, save it or print it.</div><div id="pictureChoices" class="picture-grid" aria-label="Choose a colouring picture"></div><div class="palette-wrap"><div id="palette" class="game-stats" aria-label="Colour palette"></div><span id="selectedColour" aria-live="polite">Selected: Red</span></div>
-<div class="art-stage"><svg id="colourArt" viewBox="0 0 600 600" role="img" aria-label="Picture to colour" style="width:min(100%,650px);height:auto;touch-action:manipulation"></svg><canvas id="customCanvas" width="900" height="900" aria-label="Your colouring picture"></canvas></div>
+<div class="art-stage"><svg id="colourArt" viewBox="0 0 600 600" role="img" aria-label="Picture to colour" style="display:none;width:min(100%,650px);height:auto;touch-action:manipulation"></svg><canvas id="customCanvas" width="900" height="1273" style="display:none;width:min(100%,650px);height:auto;touch-action:manipulation" aria-label="Colouring page. Tap an enclosed area to fill it with the selected colour."></canvas></div>
 <div class="panel-top" style="margin-top:18px"><button class="game-btn secondary-btn" id="resetArt">Reset picture</button><button class="game-btn secondary-btn" id="undoPaint" disabled>Undo</button><button class="game-btn" id="downloadArt">Save my colouring</button><button class="game-btn secondary-btn" id="printArt">Print picture</button></div>
 <p id="paintStatus" class="status" aria-live="polite">Let's make something colourful!</p>
 </section>
@@ -76,7 +76,7 @@ let customMode=false,customOriginal=null,customPixels=null,customLabels=null,cus
 const colours=[
 {name:'Red',hex:'#F05D5E'},{name:'Orange',hex:'#FF9F43'},{name:'Yellow',hex:'#F6E76B'},{name:'Green',hex:'#45B96B'},{name:'Sky blue',hex:'#54B8D9'},{name:'Blue',hex:'#4267D5'},{name:'Purple',hex:'#9270D8'},{name:'Pink',hex:'#F29BC1'},{name:'Brown',hex:'#8C5B3E'},{name:'Black',hex:'#30364A'},{name:'White',hex:'#FFFFFF'}
 ];
-let selected=colours[0].hex,painted=0,current='animals',svgUndo=[];
+let selected=colours[0].hex,painted=0,current='animals';
 const pictures={
 fish:`<ellipse data-paint cx="285" cy="180" rx="125" ry="82"/><path data-paint d="M400 180 L520 92 L520 268 Z"/><path data-paint d="M270 105 Q320 25 365 105 Z"/><path data-paint d="M270 255 Q320 335 365 255 Z"/><path data-paint d="M165 178 Q220 135 260 180 Q220 225 165 178 Z"/><circle cx="350" cy="158" r="12" fill="#30364A" stroke="none"/><path d="M345 207 Q370 222 392 205" fill="none" stroke="#30364A" stroke-width="6" stroke-linecap="round"/>`,
 butterfly:`<path data-paint d="M300 160 C205 30 70 65 105 190 C120 260 230 245 292 195 Z"/><path data-paint d="M308 160 C395 30 530 65 495 190 C480 260 370 245 316 195 Z"/><path data-paint d="M295 192 C210 205 190 300 265 295 C300 285 305 230 300 205 Z"/><path data-paint d="M315 192 C390 205 410 300 335 295 C300 285 295 230 310 205 Z"/><ellipse cx="304" cy="194" rx="14" ry="76" fill="#6D4B36" stroke="none"/><path d="M300 120 Q260 65 245 82 M310 120 Q350 65 365 82" fill="none" stroke="#6D4B36" stroke-width="7" stroke-linecap="round"/>`,
@@ -101,18 +101,40 @@ birds:"<ellipse data-paint cx=\"285\" cy=\"190\" rx=\"105\" ry=\"85\"/><circle d
 train:"<rect data-paint x=\"90\" y=\"145\" width=\"230\" height=\"160\" rx=\"28\"/><path data-paint d=\"M320 190 L440 190 L500 250 L500 305 L320 305 Z\"/><rect data-paint x=\"125\" y=\"175\" width=\"55\" height=\"55\"/><rect data-paint x=\"205\" y=\"175\" width=\"55\" height=\"55\"/><rect data-paint x=\"355\" y=\"215\" width=\"55\" height=\"50\"/><circle data-paint cx=\"160\" cy=\"315\" r=\"38\"/><circle data-paint cx=\"265\" cy=\"315\" r=\"38\"/><circle data-paint cx=\"390\" cy=\"315\" r=\"38\"/><path data-paint d=\"M135 145 L170 85 L205 145 Z\"/>",
 birthday:"<path data-paint d=\"M145 210 Q145 175 180 175 L420 175 Q455 175 455 210 L455 325 L145 325 Z\"/><path data-paint d=\"M145 225 Q185 255 220 225 Q255 255 290 225 Q325 255 360 225 Q395 255 455 225\"/><rect data-paint x=\"180\" y=\"105\" width=\"35\" height=\"70\"/><rect data-paint x=\"280\" y=\"105\" width=\"35\" height=\"70\"/><rect data-paint x=\"380\" y=\"105\" width=\"35\" height=\"70\"/><path d=\"M180 100 Q165 75 197 45 Q230 75 215 100 M280 100 Q265 75 297 45 Q330 75 315 100 M380 100 Q365 75 397 45 Q430 75 415 100\" fill=\"none\" stroke=\"#343047\" stroke-width=\"7\"/>",
 };
-function updateUndoButton(){document.getElementById('undoPaint').disabled=!svgUndo.length;}
+const pictureFiles={
+animals:'01-cute-animals.png',dinosaurs:'02-dinosaurs.png',car:'03-cars-and-trucks.png',princess:'04-princesses-and-castles.png',butterfly:'05-butterflies-and-flowers.png',unicorn:'06-unicorns-and-rainbows.png',robot:'07-robots.png',rocket:'08-space-and-rockets.png',farm:'09-farm-animals.png',fish:'10-ocean-creatures.png',jungle:'11-jungle-animals.png',aeroplane:'12-aeroplanes-and-helicopters.png',toys:'13-toys-and-teddy-bears.png',sweets:'14-sweet-treats.png',house:'15-houses-and-homes.png',mermaid:'16-mermaids.png',superhero:'17-superheroes.png',birds:'18-birds.png',train:'19-trains.png',birthday:'20-celebration.png'
+};
+function updateUndoButton(){document.getElementById('undoPaint').disabled=!customUndo.length;}
 function renderArt(){
- customMode=false;customCanvas.style.display='none';art.style.display='block';customUndo=[];svgUndo=[];if(document.getElementById('undoPaint'))updateUndoButton();
- art.replaceChildren();
- art.innerHTML=pictures[current];
- art.querySelectorAll('[data-paint]').forEach((el,index)=>{
-  el.setAttribute('fill','#FFFFFF');el.setAttribute('stroke','#343047');el.setAttribute('stroke-width','7');el.setAttribute('stroke-linejoin','round');el.setAttribute('stroke-linecap','round');el.style.cursor='pointer';el.setAttribute('tabindex','0');el.setAttribute('role','button');el.setAttribute('aria-label','Colour section '+(index+1));
-  const paint=()=>{svgUndo.push({element:el,fill:el.getAttribute('fill')||'#FFFFFF'});el.setAttribute('fill',selected);el.setAttribute('fill-opacity','1');painted++;count.textContent=painted+' areas coloured';updateUndoButton();status.textContent='Lovely choice! Keep colouring your picture.';};
-  el.addEventListener('click',paint);el.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();paint();}});
- });
- art.setAttribute('aria-label',current+' picture to colour');
+ customMode=true;art.style.display='none';customCanvas.style.display='block';svgUndo=[];customUndo=[];customOriginal=null;painted=0;count.textContent='0 areas coloured';updateUndoButton();
+ customCtx.clearRect(0,0,customCanvas.width,customCanvas.height);
+ const img=new Image();
+ img.onload=()=>{customCtx.fillStyle='#fff';customCtx.fillRect(0,0,customCanvas.width,customCanvas.height);const scale=Math.min(customCanvas.width/img.width,customCanvas.height/img.height);const w=img.width*scale,hh=img.height*scale;customCtx.drawImage(img,(customCanvas.width-w)/2,(customCanvas.height-hh)/2,w,hh);customOriginal=customCtx.getImageData(0,0,customCanvas.width,customCanvas.height);status.textContent='Picture ready! Choose a colour and tap an enclosed area to colour it.';};
+ img.onerror=()=>{status.textContent='This picture could not be loaded. Please refresh and try again.';};
+ img.src='pictures/'+pictureFiles[current];
 }
+function fillPictureAt(event){
+ if(!customOriginal)return;
+ const rect=customCanvas.getBoundingClientRect();
+ const x=Math.max(0,Math.min(customCanvas.width-1,Math.floor((event.clientX-rect.left)*customCanvas.width/rect.width)));
+ const y=Math.max(0,Math.min(customCanvas.height-1,Math.floor((event.clientY-rect.top)*customCanvas.height/rect.height)));
+ const w=customCanvas.width,hh=customCanvas.height,idx=(y*w+x)*4;
+ const image=customCtx.getImageData(0,0,w,hh),d=image.data;
+ const lum=(i)=>(d[i]+d[i+1]+d[i+2])/3;
+ if(lum(idx)<145){status.textContent='Tap inside a white outlined section to colour it.';return;}
+ const visited=new Uint8Array(w*hh),stack=new Uint32Array(w*hh);let top=0;const start=y*w+x;stack[top++]=start;visited[start]=1;let touchesEdge=false;
+ const add=(p)=>{if(!visited[p]&&lum(p*4)>=145){visited[p]=1;stack[top++]=p;}};
+ while(top){
+  const p=stack[--top],pi=p*4,px=p%w,py=(p/w)|0;
+  if(px===0||py===0||px===w-1||py===hh-1){touchesEdge=true;break;}
+  d[pi]=parseInt(selected.slice(1,3),16);d[pi+1]=parseInt(selected.slice(3,5),16);d[pi+2]=parseInt(selected.slice(5,7),16);d[pi+3]=255;
+  if(px>0)add(p-1);if(px<w-1)add(p+1);if(py>0)add(p-w);if(py<hh-1)add(p+w);
+ }
+ if(touchesEdge){status.textContent='Choose an enclosed part of the drawing, not the outside background.';return;}
+ customUndo.push(customCtx.getImageData(0,0,w,hh));if(customUndo.length>8)customUndo.shift();
+ customCtx.putImageData(image,0,0);painted++;count.textContent=painted+' areas coloured';updateUndoButton();status.textContent='Lovely choice! Keep colouring your picture.';
+}
+customCanvas.addEventListener('click',fillPictureAt);
 
 function chooseColour(hex,name,button){
  selected=hex;selectedLabel.textContent='Selected: '+name;
@@ -127,10 +149,15 @@ colours.forEach((colour,i)=>{
 });
 const pictureItems=[["animals","🐶","Cute Animals"],["dinosaurs","🦕","Dinosaurs"],["car","🚗","Cars and Trucks"],["princess","👑","Princesses and Castles"],["butterfly","🦋","Butterflies and Flowers"],["unicorn","🦄","Unicorns and Rainbows"],["robot","🤖","Robots"],["rocket","🚀","Space and Rockets"],["farm","🐮","Farm Animals"],["fish","🐬","Ocean Creatures"],["jungle","🦁","Jungle Animals"],["aeroplane","✈️","Aeroplanes and Helicopters"],["toys","🧸","Toys and Teddy Bears"],["sweets","🧁","Sweet Treats"],["house","🏡","Houses and Homes"],["mermaid","🧜‍♀️","Mermaids"],["superhero","🦸","Superheroes"],["birds","🐦","Birds"],["train","🚂","Trains"],["birthday","🎉","Celebration"]];const choiceBox=document.getElementById('pictureChoices');pictureItems.forEach((item,i)=>{const b=document.createElement('button');b.type='button';b.className='picture-choice';b.dataset.picture=item[0];b.setAttribute('aria-pressed',i===0?'true':'false');b.textContent=item[1]+' '+item[2];choiceBox.append(b);});
 document.getElementById('pictureChoices').addEventListener('click',e=>{const b=e.target.closest('[data-picture]');if(!b)return;current=b.dataset.picture;painted=0;count.textContent='0 areas coloured';renderArt();document.querySelectorAll('.picture-choice').forEach(x=>x.setAttribute('aria-pressed',String(x===b)));status.textContent='New picture ready! Choose a colour and start painting.';});
-document.getElementById('undoPaint').addEventListener('click',()=>{const last=svgUndo.pop();if(!last)return;last.element.setAttribute('fill',last.fill);painted=Math.max(0,painted-1);count.textContent=painted+' areas coloured';updateUndoButton();});
-document.getElementById('resetArt').addEventListener('click',()=>{painted=0;count.textContent='0 areas coloured';if(customMode&&customOriginal){customPixels=new ImageData(new Uint8ClampedArray(customOriginal.data),customCanvas.width,customCanvas.height);customCtx.putImageData(customPixels,0,0);customUndo=[];updateUndoButton();}else renderArt();status.textContent='Fresh page! Choose your colours.';});
-function brandedSvgUrl(){const clone=art.cloneNode(true);clone.setAttribute('xmlns','http://www.w3.org/2000/svg');clone.setAttribute('viewBox','0 0 600 420');const label=document.createElementNS('http://www.w3.org/2000/svg','text');label.setAttribute('x','300');label.setAttribute('y','405');label.setAttribute('text-anchor','middle');label.setAttribute('font-family','Arial, sans-serif');label.setAttribute('font-size','22');label.setAttribute('font-weight','bold');label.setAttribute('fill','#5d4299');label.textContent='Visit ameliaharperkids.com';clone.appendChild(label);return URL.createObjectURL(new Blob([new XMLSerializer().serializeToString(clone)],{type:'image/svg+xml'}));}
-document.getElementById('downloadArt').addEventListener('click',()=>{const url=brandedSvgUrl();const a=document.createElement('a');a.href=url;a.download='amelia-harper-colouring-'+current+'.svg';a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);status.textContent='Your branded colouring picture has been saved.';});
-document.getElementById('printArt').addEventListener('click',()=>{const url=brandedSvgUrl();const win=window.open('','_blank');if(!win){status.textContent='Please allow pop-ups to print your picture.';URL.revokeObjectURL(url);return;}win.document.write('<!doctype html><html><head><title>My Colouring - Amelia Harper Kids</title><style>body{margin:0;display:grid;place-items:center;min-height:100vh}img{width:min(95vw,650px);height:auto}@media print{img{width:100%;max-height:95vh}}</style></head><body><img src="'+url+'" onload="setTimeout(()=>window.print(),300)"></body></html>');win.document.close();setTimeout(()=>URL.revokeObjectURL(url),60000);});
+document.getElementById('undoPaint').addEventListener('click',()=>{if(!customUndo.length)return;customCtx.putImageData(customUndo.pop(),0,0);painted=Math.max(0,painted-1);count.textContent=painted+' areas coloured';updateUndoButton();});
+document.getElementById('resetArt').addEventListener('click',()=>{renderArt();status.textContent='Fresh page! Choose your colours.';});
+function brandedPngDataUrl(){
+ const branded=document.createElement('canvas');branded.width=customCanvas.width;branded.height=customCanvas.height+90;
+ const ctx=branded.getContext('2d');ctx.fillStyle='#fff';ctx.fillRect(0,0,branded.width,branded.height);ctx.drawImage(customCanvas,0,0);
+ ctx.fillStyle='#5d4299';ctx.font='bold 28px Arial,sans-serif';ctx.textAlign='center';ctx.fillText('Visit ameliaharperkids.com',branded.width/2,customCanvas.height+55);
+ return branded.toDataURL('image/png');
+}
+document.getElementById('downloadArt').addEventListener('click',()=>{if(!customOriginal){status.textContent='Please wait for the picture to finish loading.';return;}const a=document.createElement('a');a.href=brandedPngDataUrl();a.download='amelia-harper-colouring-'+current+'.png';a.click();status.textContent='Your colouring picture has been saved.';});
+document.getElementById('printArt').addEventListener('click',()=>{if(!customOriginal){status.textContent='Please wait for the picture to finish loading.';return;}const win=window.open('','_blank');if(!win){status.textContent='Please allow pop-ups to print your picture.';return;}const url=brandedPngDataUrl();win.document.write('<!doctype html><html><head><title>My Colouring - Amelia Harper Kids</title><style>body{margin:0;padding:12mm;display:grid;place-items:center}img{width:100%;height:auto;max-height:270mm;object-fit:contain}@media print{body{padding:5mm}}</style></head><body><img src="'+url+'" onload="setTimeout(()=>window.print(),300)"></body></html>');win.document.close();});
 renderArt();</script><script>document.getElementById('year').textContent=new Date().getFullYear();(()=>{const b=document.querySelector('.menu-toggle'),n=document.getElementById('nav');if(!b||!n)return;b.addEventListener('click',()=>{const o=n.classList.toggle('open');b.setAttribute('aria-expanded',String(o));b.setAttribute('aria-label',o?'Close menu':'Open menu')});n.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>{n.classList.remove('open');b.setAttribute('aria-expanded','false')}));})();</script><script src="/site.js"></script>
 </body></html>
