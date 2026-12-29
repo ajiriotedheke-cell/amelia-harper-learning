@@ -33,6 +33,25 @@
 .bedtime-music-links h2{font-size:27px}.bedtime-music-links p{margin-bottom:0}
 @media(max-width:700px){.music-release{grid-template-columns:1fr;padding:24px}.music-release-art{display:none}.official-music{padding:20px;margin:25px 15px}.official-music-grid{grid-template-columns:1fr}.bedtime-music-links{display:block;margin:22px 15px;padding:22px}.music-platform{width:100%}}
 
+/* Improve visibility of the small feature labels on dark backgrounds. */
+html[data-theme="dark"] .feature-game .feature-pill,
+html[data-theme="dark"] .feature-game .feature-pill:visited {
+  background:#fff4d6!important;
+  color:#35265f!important;
+  -webkit-text-fill-color:#35265f!important;
+  border:1px solid #f0d99c!important;
+  font-size:13px!important;
+  font-weight:900!important;
+  line-height:1.35!important;
+  opacity:1!important;
+  text-shadow:none!important;
+  box-shadow:0 2px 8px rgba(0,0,0,.22)!important;
+}
+html[data-theme="dark"] .feature-game .feature-pill * {
+  color:#35265f!important;
+  -webkit-text-fill-color:#35265f!important;
+}
+
 /* Homepage music promotion: dark mode must pair readable text with a dark card. */
 html[data-theme="dark"] .music-release {
   background:#242137!important;
