@@ -16,6 +16,12 @@
 .panel-top{display:flex;justify-content:space-between;gap:12px;align-items:center;flex-wrap:wrap;margin-bottom:18px}
 .panel-top h2{font:600 23px Fredoka;margin:0;color:var(--ink)}
 .game-btn,.choice-btn{border:0;border-radius:14px;padding:12px 18px;background:#7158bd;color:white;font:700 14px 'DM Sans',sans-serif;cursor:pointer;box-shadow:0 5px 0 #4d388f;transition:transform .15s}
+#newWordGrid{display:inline-flex;align-items:center;justify-content:center;min-height:52px;padding:14px 22px;border:2px solid #3f2b79;border-radius:15px;background:linear-gradient(180deg,#fff3a8 0%,#ffd75c 100%);color:#30204f;font:800 16px/1.2 'DM Sans',sans-serif;letter-spacing:.01em;box-shadow:0 5px 0 #a66a16,0 8px 18px #39265f24;text-shadow:none}
+#newWordGrid:hover{background:linear-gradient(180deg,#fff8c9 0%,#ffe27b 100%);transform:translateY(-2px);box-shadow:0 7px 0 #a66a16,0 11px 20px #39265f2b}
+#newWordGrid:active{transform:translateY(2px);box-shadow:0 2px 0 #a66a16}
+#newWordGrid:focus-visible{outline:4px solid #38bdf8;outline-offset:4px}
+html[data-theme="dark"] #newWordGrid{background:linear-gradient(180deg,#fff0a0 0%,#ffd34f 100%);color:#281b43;border-color:#fff0a0;box-shadow:0 5px 0 #a66a16,0 8px 18px #0006}
+html[data-theme="dark"] #newWordGrid:hover{background:linear-gradient(180deg,#fff7c2 0%,#ffe078 100%)}
 .game-btn:hover,.choice-btn:hover{transform:translateY(-2px)}
 .game-btn:focus-visible,.choice-btn:focus-visible,.paint-swatch:focus-visible,.fish:focus-visible,.puzzle-tile:focus-visible,.letter-cell:focus-visible{outline:3px solid #f2b84b;outline-offset:3px}
 .secondary-btn{background:#f1edfb;color:#493777;box-shadow:0 4px 0 #d9cef1}
