@@ -1107,3 +1107,30 @@ html[data-theme="dark"] .home-guide-visual { background:#302a43; }
   object-fit: contain;
   object-position: center;
 }
+
+
+/* Keep the four featured audio stories in a two-by-two layout. */
+.home-stories .home-card-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 20px;
+}
+@media (max-width: 650px) {
+  .home-stories .home-card-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+  }
+  .home-stories .home-card-content {
+    padding: 12px;
+  }
+  .home-stories .home-card-content h3 {
+    font-size: 16px;
+  }
+  .home-stories .home-card-content p {
+    font-size: 12px;
+    line-height: 1.55;
+  }
+  .home-stories .home-card-link {
+    font-size: 12px;
+  }
+}
