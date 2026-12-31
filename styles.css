@@ -1247,3 +1247,54 @@ body {
     width: 100%;
   }
 }
+
+
+/* Featured short bedtime stories: four compact, balanced homepage cards. */
+.home-bedtime-featured .bedtime-feature-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 18px;
+}
+.home-bedtime-featured .bedtime-feature-card .home-card-visual {
+  display: block;
+  aspect-ratio: 16 / 10;
+  height: auto !important;
+  min-height: 0 !important;
+  overflow: hidden;
+}
+.home-bedtime-featured .bedtime-feature-card .home-card-visual img {
+  width: 100%;
+  height: 100%;
+  padding: 0;
+  object-fit: cover;
+}
+.home-bedtime-featured .bedtime-feature-meta {
+  margin: -5px 0 10px !important;
+  color: #756b86;
+  font-size: 11px !important;
+  font-weight: 750;
+}
+@media (max-width: 900px) {
+  .home-bedtime-featured .bedtime-feature-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 14px;
+  }
+}
+@media (max-width: 420px) {
+  .home-bedtime-featured .bedtime-feature-grid {
+    gap: 10px;
+  }
+  .home-bedtime-featured .bedtime-feature-card .home-card-content {
+    padding: 11px;
+  }
+  .home-bedtime-featured .bedtime-feature-card h3 {
+    font-size: 15px;
+  }
+  .home-bedtime-featured .bedtime-feature-card p {
+    font-size: 11px;
+    line-height: 1.5;
+  }
+}
+html[data-theme="dark"] .home-bedtime-featured .bedtime-feature-meta {
+  color: #d7cbed !important;
+}
