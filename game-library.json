@@ -35,19 +35,15 @@
     },
     {
       "id": "ocean-of-wonders",
-      "title": "Ocean of Wonders",
-      "description": "Explore a colourful 3D ocean with animated fish, discover sea creatures, complete rescue missions, collect pearls, play ocean quizzes and build a dream aquarium.",
-      "ageBands": [
-        "2-4",
-        "5-7",
-        "8-10"
-      ],
+      "title": "Under the Sea – Sea Animals Game",
+      "description": "Hear sea-animal names in English, find creatures in an underwater scene and answer short spoken questions about marine life.",
+      "ageBands": ["2-4", "5-7", "8-10"],
       "path": "/games/ocean-of-wonders/",
-      "category": "Ocean Exploration & Learning",
+      "category": "Animals & English Vocabulary",
       "status": "published",
       "featured": true,
-      "icon": "🌊",
-      "coverageNote": "Designed for young ocean explorers, with simple touch and mouse controls, narrated discoveries and optional learning challenges.",
+      "icon": "🐠",
+      "coverageNote": "Official Nativik browser game embed. Adult guidance is recommended for younger children.",
       "image": "/assets/images/ocean-of-wonders-icon.svg"
     },
     {
