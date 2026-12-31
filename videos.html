@@ -117,6 +117,25 @@
   const savedIds=new Set(savedVideos.map(video=>video&&video.videoId).filter(Boolean));
   const videos=[...savedVideos,...starterVideos.filter(video=>!savedIds.has(video.videoId))];
   grid.replaceChildren();
+  const groupDefinitions=[
+   {id:'music',title:'Music, Phonics & Movement',intro:'Sing along, practise letter sounds and get moving with playful songs and dance clips.'},
+   {id:'drawing',title:'Drawing & Creative Shorts',intro:'Follow simple drawing prompts and turn a short video into a hands-on art activity.'},
+   {id:'stories',title:'Stories & Family Moments',intro:'Enjoy gentle storytelling and family-friendly ideas for celebrations and shared moments.'}
+  ];
+  const groupNodes={};
+  groupDefinitions.forEach(def=>{
+   const section=document.createElement('section');section.className='video-group';section.setAttribute('aria-labelledby','video-group-'+def.id);
+   const heading=document.createElement('h2');heading.className='video-group-heading';heading.id='video-group-'+def.id;heading.textContent=def.title;
+   const intro=document.createElement('p');intro.className='video-group-intro';intro.textContent=def.intro;
+   const cards=document.createElement('div');cards.className='video-grid';
+   section.append(heading,intro,cards);grid.append(section);groupNodes[def.id]={section,cards};
+  });
+  const groupFor=video=>{
+   const id=video.videoId||'',title=(video.title||'').toLowerCase();
+   if(['YU9J9C3AZ8o','IEl1NCe0jS0'].includes(id)||/draw|drawing|colouring|coloring|craft/.test(title))return 'drawing';
+   if(['7TeRfHEeEjM','2W_MRwT7pdQ','qx2D86Ezjzs'].includes(id)||/bedtime story|story|baby shower|picnic|garden party|family moment/.test(title))return 'stories';
+   return 'music';
+  };
   if(!videos.length){const empty=document.createElement('p');empty.className='video-empty';empty.textContent='Our video collection is being updated.';grid.append(empty);}
   videos.forEach(video=>{
    if(!video||typeof video.title!=='string'||!/^[A-Za-z0-9_-]{11}$/.test(video.videoId||''))return;
@@ -137,8 +156,9 @@
    const title=document.createElement('h2');title.textContent=video.title;
    const note=document.createElement('p');note.textContent='YouTube video · Press play to watch';
    const link=document.createElement('a');link.className='youtube-link';link.href='https://www.youtube.com/watch?v='+encodeURIComponent(video.videoId);link.target='_blank';link.rel='noopener noreferrer';link.textContent='Watch on YouTube ↗';
-   card.append(frame,title,note,link);grid.append(card);
+   card.append(frame,title,note,link);groupNodes[groupFor(video)].cards.append(card);
   });
+  groupDefinitions.forEach(def=>{if(!groupNodes[def.id].cards.children.length)groupNodes[def.id].section.remove();});
   if(!grid.children.length){const empty=document.createElement('p');empty.className='video-empty';empty.textContent='No videos have been published yet.';grid.append(empty);}
  }catch(error){grid.textContent=error.message;}
  document.getElementById('year').textContent=new Date().getFullYear();
