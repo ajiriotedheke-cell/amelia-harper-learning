@@ -1088,3 +1088,22 @@ html[data-theme="dark"] .home-guide-visual { background:#302a43; }
     min-height: 100px;
   }
 }
+
+
+/* Audio-story artwork: match the supplied 260 × 143 cover proportions. */
+.home-stories .home-card-visual {
+  width: 100%;
+  height: auto !important;
+  min-height: 0 !important;
+  aspect-ratio: 260 / 143;
+  overflow: hidden;
+  border-radius: 16px 16px 0 0;
+}
+.home-stories .home-card-visual img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  padding: 0;
+  object-fit: contain;
+  object-position: center;
+}
