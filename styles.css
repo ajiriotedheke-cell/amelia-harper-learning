@@ -1058,3 +1058,33 @@ html[data-theme="dark"] .home-community-links a{background:#302a43;border-color:
 }
 html[data-theme="dark"] .home-card-visual,
 html[data-theme="dark"] .home-guide-visual { background:#302a43; }
+
+
+/* Compact homepage artwork sizing: keep the cards balanced and the text prominent. */
+.home-card-visual {
+  height: 132px !important;
+  min-height: 132px;
+  border-radius: 16px 16px 0 0;
+}
+.home-guide-visual {
+  height: 108px !important;
+  min-height: 108px;
+  border-radius: 14px;
+  margin-bottom: 12px;
+}
+.home-card-visual img,
+.home-guide-visual img {
+  object-fit: contain;
+  padding: 6px;
+}
+.home-card-visual img[src$=".svg"] { padding: 12px; }
+@media (max-width: 700px) {
+  .home-card-visual {
+    height: 118px !important;
+    min-height: 118px;
+  }
+  .home-guide-visual {
+    height: 100px !important;
+    min-height: 100px;
+  }
+}
