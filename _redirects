@@ -1,4 +1,20 @@
+# Permanent redirects from legacy .html URLs to the preferred clean URLs
 /stories /audiostories 301
 /stories.html /audiostories 301
+/about.html /about 301
 /amazon-picks.html /amazon-picks 301
+/audiostories.html /audiostories 301
+/audiostories/maxies-big-mouth-adventures.html /audiostories/maxies-big-mouth-adventures 301
+/audiostories/maxies-headmaster-adventure.html /audiostories/maxies-headmaster-adventure 301
+/audiostories/maxies-secret-grandma-celebration.html /audiostories/maxies-secret-grandma-celebration 301
+/audiostories/northern-lights-viking-fjord.html /audiostories/northern-lights-viking-fjord 301
+/audiostories/the-talking-drum-of-ile-ife.html /audiostories/the-talking-drum-of-ile-ife 301
+/audiostories/tumi-and-the-little-star.html /audiostories/tumi-and-the-little-star 301
+/bedtime-stories-for-kids.html /bedtime-stories-for-kids 301
+/contact.html /contact 301
+/english-learning-for-kids.html /english-learning-for-kids 301
 /parent-learning-centre.html /parent-learning-centre/ 301
+/privacy.html /privacy 301
+/resources.html /resources 301
+/songs.html /songs 301
+/videos.html /videos 301
