@@ -183,3 +183,21 @@ document.querySelectorAll('footer .footer-brand').forEach(brand=>{if(brand.query
   if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',addToggle,{once:true});
   else addToggle();
 })();
+
+
+// Keep the legal links available in every shared site footer.
+// Repair legacy malformed Privacy Policy hrefs while adding Terms of Use beside it.
+(function addLegalFooterLinks(){
+  document.querySelectorAll('footer').forEach(footer=>{
+    const privacyLink=Array.from(footer.querySelectorAll('a')).find(a=>/privacy\s*policy/i.test(a.textContent||''));
+    if(!privacyLink)return;
+    privacyLink.href='/privacy';
+    privacyLink.textContent='Privacy Policy';
+    if(privacyLink.nextElementSibling && privacyLink.nextElementSibling.matches('a[data-ahk-terms-link]'))return;
+    const terms=document.createElement('a');
+    terms.href='/terms';
+    terms.textContent='Terms of Use';
+    terms.setAttribute('data-ahk-terms-link','true');
+    privacyLink.insertAdjacentElement('afterend',terms);
+  });
+})();
