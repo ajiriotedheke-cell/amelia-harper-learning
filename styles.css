@@ -1309,3 +1309,9 @@ html[data-theme="dark"] .home-bedtime-featured .bedtime-feature-meta {
 /* Parent Learning Centre editorial card and article artwork */
 .guide-card-image{display:block;width:100%;aspect-ratio:16/9;object-fit:cover;border-radius:14px;margin:0 0 15px;background:#302a43}.article-featured-image{margin:0 0 26px;border-radius:20px;overflow:hidden;background:#f2edff}.article-featured-image img{display:block;width:100%;height:auto;max-height:520px;object-fit:cover;border-radius:20px}
 @media(max-width:650px){.guide-card-image{aspect-ratio:16/10}.article-featured-image{border-radius:15px}.article-featured-image img{border-radius:15px}}
+
+
+/* Keep featured article artwork compact and aligned with the reading column. */
+.article-wrap .article-featured-image{width:100%!important;max-width:760px!important;margin:0 auto 26px!important;padding:0!important;box-sizing:border-box!important;border-radius:18px!important;overflow:hidden!important;}
+.article-wrap .article-featured-image img{display:block!important;width:100%!important;max-width:100%!important;height:auto!important;max-height:430px!important;aspect-ratio:16/9!important;object-fit:contain!important;object-position:center!important;margin:0 auto!important;border-radius:18px!important;}
+@media(max-width:700px){.article-wrap .article-featured-image{max-width:100%!important;border-radius:14px!important;margin-bottom:20px!important}.article-wrap .article-featured-image img{max-height:260px!important;border-radius:14px!important;}}
