@@ -185,19 +185,35 @@ document.querySelectorAll('footer .footer-brand').forEach(brand=>{if(brand.query
 })();
 
 
-// Keep the legal links available in every shared site footer.
-// Repair legacy malformed Privacy Policy hrefs while adding Terms of Use beside it.
+// Ensure every public page footer contains a working Terms of Use link.
+// Repair legacy malformed Privacy Policy hrefs when that link is present.
 (function addLegalFooterLinks(){
   document.querySelectorAll('footer').forEach(footer=>{
-    const privacyLink=Array.from(footer.querySelectorAll('a')).find(a=>/privacy\s*policy/i.test(a.textContent||''));
-    if(!privacyLink)return;
-    privacyLink.href='/privacy';
-    privacyLink.textContent='Privacy Policy';
-    if(privacyLink.nextElementSibling && privacyLink.nextElementSibling.matches('a[data-ahk-terms-link]'))return;
+    const links=Array.from(footer.querySelectorAll('a'));
+    const termsLink=links.find(a=>/terms\s+of\s+use/i.test(a.textContent||''));
+    if(termsLink){
+      termsLink.href='/terms';
+      termsLink.textContent='Terms of Use';
+      termsLink.setAttribute('data-ahk-terms-link','true');
+      return;
+    }
+    const privacyLink=links.find(a=>/privacy\s*policy/i.test(a.textContent||''));
+    if(privacyLink){
+      privacyLink.href='/privacy';
+      privacyLink.textContent='Privacy Policy';
+      const terms=document.createElement('a');
+      terms.href='/terms';
+      terms.textContent='Terms of Use';
+      terms.setAttribute('data-ahk-terms-link','true');
+      privacyLink.insertAdjacentElement('afterend',terms);
+      return;
+    }
+    // Fallback for older footers that do not yet contain a Privacy Policy link.
+    const parentColumn=footer.querySelector('.footer-parent, .footer-links, .footer-column:last-of-type') || footer.querySelector('div:nth-of-type(3)') || footer;
     const terms=document.createElement('a');
     terms.href='/terms';
     terms.textContent='Terms of Use';
     terms.setAttribute('data-ahk-terms-link','true');
-    privacyLink.insertAdjacentElement('afterend',terms);
+    parentColumn.appendChild(terms);
   });
 })();
