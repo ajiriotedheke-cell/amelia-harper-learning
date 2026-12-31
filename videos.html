@@ -94,7 +94,7 @@
   featuredButton?.addEventListener('click',()=>{
    const frame=document.getElementById('featured-bedtime-player');
    const iframe=document.createElement('iframe');
-   iframe.src='https://www.youtube.com/embed/y-E_utwkq3E?playsinline=1&rel=0&loop=1&playlist=y-E_utwkq3E';
+   iframe.src='https://www.youtube-nocookie.com/embed/y-E_utwkq3E?playsinline=1&rel=0&loop=1&playlist=y-E_utwkq3E';
    iframe.title='Featured video – Amelia Harper Kids';
    iframe.loading='lazy';iframe.referrerPolicy='strict-origin-when-cross-origin';
    iframe.allow='encrypted-media; picture-in-picture; fullscreen';iframe.allowFullscreen=true;
@@ -148,7 +148,7 @@
    load.append(thumbnail,play,prompt);frame.append(load);
    load.addEventListener('click',()=>{
     const iframe=document.createElement('iframe');
-    iframe.src='https://www.youtube.com/embed/'+encodeURIComponent(video.videoId)+'?playsinline=1&rel=0&loop=1&playlist='+encodeURIComponent(video.videoId);
+    iframe.src='https://www.youtube-nocookie.com/embed/'+encodeURIComponent(video.videoId)+'?playsinline=1&rel=0&loop=1&playlist='+encodeURIComponent(video.videoId);
     iframe.title=video.title;iframe.loading='lazy';iframe.referrerPolicy='strict-origin-when-cross-origin';
     iframe.allow='encrypted-media; picture-in-picture; fullscreen';iframe.allowFullscreen=true;
     frame.replaceChildren(iframe);
