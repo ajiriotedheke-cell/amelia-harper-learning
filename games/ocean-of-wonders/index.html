@@ -1,358 +1,74 @@
 <!doctype html>
 <html lang="en">
 <head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>Ocean of Wonders 2.0 – The Living Ocean | Amelia Harper Kids</title>
-<meta name="description" content="Explore a colourful 3D ocean, rescue sea creatures, discover marine life, collect treasures and build your own aquarium in Ocean of Wonders.">
-<meta name="theme-color" content="#073c68">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Under the Sea – Free Sea Animals Game for Kids | Amelia Harper Kids</title>
+<meta name="description" content="Play the free Under the Sea sea animals game by Nativik. Children hear animal names in English, find sea creatures and answer spoken questions.">
+<meta name="theme-color" content="#087b9b">
 <link rel="canonical" href="https://ameliaharperkids.com/games/ocean-of-wonders/">
-<link rel="icon" href="../../assets/images/amelia-harper-logo.png"><link rel="stylesheet" href="../../styles.css">
+<link rel="icon" href="../../assets/images/amelia-harper-logo.png">
+<link rel="stylesheet" href="../../styles.css">
 <style>
-:root{--navy:#07365d;--deep:#041c3b;--aqua:#5ce5dc;--gold:#ffd36b;--ink:#17304d;--cream:#fffaf0}
-*{box-sizing:border-box}body{margin:0;background:#062b50;color:white;font-family:system-ui,-apple-system,Segoe UI,sans-serif}.shell{min-height:100vh;background:radial-gradient(ellipse at 50% 0,#128da3 0,#075477 40%,#041e43 100%);overflow:hidden}.topbar{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:10px clamp(14px,4vw,44px);background:#03294de8;border-bottom:1px solid #b9fff333;position:relative;z-index:5}.brand{display:flex;align-items:center;gap:9px;color:white;text-decoration:none;font-weight:900}.brand img{width:38px;height:38px;object-fit:contain}.brand small{display:block;font-size:10px;color:#a9f3e9;font-weight:700}.top-actions{display:flex;gap:8px;align-items:center}.top-actions a,.top-actions button{border:1px solid #ffffff40;background:#ffffff15;color:white;text-decoration:none;border-radius:24px;padding:9px 13px;font-size:12px;font-weight:800;cursor:pointer}.hero{text-align:center;padding:17px 14px 8px}.eyebrow{font-size:10px;letter-spacing:2px;text-transform:uppercase;color:#a9fff0;font-weight:900}.hero h1{font-size:clamp(30px,5vw,52px);line-height:1.04;margin:7px 0;font-weight:1000;letter-spacing:-1.5px;text-shadow:0 4px 0 #075078}.hero h1 span{color:#ffe18b}.hero p{margin:6px auto;color:#d5f7f4;font-size:13px;max-width:680px;line-height:1.6}.game-layout{max-width:1440px;margin:auto;padding:10px clamp(10px,2vw,24px) 26px;display:grid;grid-template-columns:minmax(0,1fr) 290px;gap:14px}.play-area{min-width:0}.scene-wrap{position:relative;border:1px solid #a8fff077;border-radius:24px;overflow:hidden;box-shadow:0 24px 70px #00172d88;background:#075b79;isolation:isolate}#ocean{display:block;width:100%;height:min(65vh,650px);min-height:390px;touch-action:none;cursor:grab}
-.swim-pad{position:absolute;z-index:5;left:18px;bottom:76px;width:112px;height:112px;display:none;touch-action:none;user-select:none}
-.swim-pad-ring{position:absolute;inset:0;border:2px solid #d7ffff99;border-radius:50%;background:radial-gradient(circle,#b9ffff22,#063d6a66);box-shadow:0 5px 20px #00172d66,inset 0 0 18px #a8ffff33;display:grid;place-items:center}
-.swim-pad-knob{width:43px;height:43px;border-radius:50%;background:linear-gradient(145deg,#fff3bd,#ffb83d);border:2px solid #fff9d9;box-shadow:0 4px 12px #00172d99;transform:translate(0,0)}
-@media(max-width:760px){.swim-pad{display:block}.mission-banner{bottom:14px;left:auto;right:12px;transform:none;width:auto;max-width:calc(100% - 154px);font-size:10px;padding:8px 10px}}#ocean:active{cursor:grabbing}.scene-wrap:fullscreen{width:100vw;height:100dvh;border:0;border-radius:0}.scene-wrap:fullscreen #ocean{height:100dvh;min-height:0}.scene-wrap:fullscreen .mission-banner{bottom:18px}#oceanFullscreen{position:absolute;right:12px;top:72px;z-index:7;padding:9px 13px;border-radius:16px;border:1px solid #b5fff9aa;background:#043f67dc;color:white;font-size:12px;font-weight:800;cursor:pointer;touch-action:manipulation}.scene-shade{position:absolute;inset:0;pointer-events:none;background:linear-gradient(180deg,#012c4928,transparent 24%,transparent 70%,#01213a44)}.scene-top{position:absolute;left:12px;right:12px;top:12px;display:flex;justify-content:space-between;gap:8px;pointer-events:none}.stat{background:#032c52d9;border:1px solid #b8fff044;border-radius:14px;padding:7px 11px;min-width:74px;backdrop-filter:blur(8px);font-size:9px;color:#bdf8ee;font-weight:900;letter-spacing:.6px}.stat b{display:block;color:white;font-size:17px;letter-spacing:0}.mission-banner{position:absolute;left:50%;bottom:14px;transform:translateX(-50%);width:max-content;max-width:calc(100% - 24px);padding:9px 15px;border-radius:24px;background:#032b50d9;border:1px solid #b8fff055;color:white;font-size:11px;font-weight:800;text-align:center;backdrop-filter:blur(8px);pointer-events:none}.welcome{position:absolute;inset:0;display:grid;place-items:center;padding:18px;background:#022d4b88;backdrop-filter:blur(5px);z-index:3}.welcome-card{width:min(520px,100%);border:1px solid #d1fff477;border-radius:26px;padding:22px;background:linear-gradient(145deg,#087f9bf5,#06345ff5);box-shadow:0 20px 60px #00182c99;text-align:center}.welcome-card .mascot{font-size:54px}.welcome-card h2{font-size:29px;margin:5px 0}.welcome-card p{font-size:13px;line-height:1.6;color:#d6f8f2}.primary{border:0;border-radius:28px;padding:13px 21px;background:linear-gradient(#fff0ad,#ffc95e);color:#34234e;font-weight:1000;cursor:pointer;box-shadow:0 4px 0 #bd853b}.sidebar{display:flex;flex-direction:column;gap:11px}.side-card{border:1px solid #b6fff033;border-radius:19px;padding:14px;background:linear-gradient(145deg,#0b5273e8,#062e53ed);box-shadow:0 10px 30px #00172b44}.side-title{font-size:12px;font-weight:1000;letter-spacing:.5px;margin:0 0 10px}.profile{display:flex;align-items:center;gap:10px}.avatar{width:44px;height:44px;border-radius:15px;background:#fff2c9;display:grid;place-items:center;font-size:27px}.profile small{display:block;color:#bcebe6;font-size:10px;margin-top:3px}.wallet{margin-left:auto;text-align:right;color:#ffe28d;font-weight:1000}.wallet small{display:block;color:#bcebe6;font-size:9px}.area-list{display:grid;gap:7px}.area{width:100%;display:flex;align-items:center;gap:10px;text-align:left;border:1px solid #b9fff02b;background:#ffffff0d;color:white;border-radius:13px;padding:9px;cursor:pointer;transition:.18s}.area:hover,.area.active{background:#a4fff023;border-color:#8fffee99;transform:translateY(-1px)}.area .ico{width:35px;height:35px;border-radius:11px;background:#ffffff19;display:grid;place-items:center;font-size:21px;flex:none}.area b{display:block;font-size:11px}.area small{display:block;color:#b8e9e5;font-size:9px;margin-top:2px}.area .arrow{margin-left:auto;color:#ffe18b;font-size:16px}.side-note{font-size:10px;color:#c0eae8;line-height:1.6;margin:0}.toolbar{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin:10px 0}.toolbtn{border:1px solid #ffffff4d;border-radius:13px;background:#ffffff16;color:white;padding:10px 13px;font-size:11px;font-weight:900;cursor:pointer}.toolbtn:hover{background:#ffffff2b}.mobile-areas{display:none}.modal{position:fixed;inset:0;background:#001a35c9;backdrop-filter:blur(7px);z-index:20;display:grid;place-items:center;padding:16px}.modal.hidden,.hidden{display:none!important}.modal-card{width:min(560px,100%);max-height:90vh;overflow:auto;background:linear-gradient(145deg,#faffff,#e4fbf7);color:var(--ink);border-radius:24px;padding:22px;box-shadow:0 25px 90px #00172d99}.modal-head{display:flex;justify-content:space-between;gap:12px;align-items:center}.modal-head h2{font-size:23px;margin:0}.close{border:0;border-radius:50%;width:36px;height:36px;background:#d8f2ef;color:#17445b;font-size:20px;cursor:pointer}.modal-card p{line-height:1.65;font-size:13px}.choice-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px;margin:13px 0}.choice{border:2px solid #d5eeeb;border-radius:15px;padding:12px;background:white;text-align:left;color:#17304d;cursor:pointer}.choice strong{display:block;font-size:12px}.choice small{color:#567;font-size:10px}.choice.correct{border-color:#31b68e;background:#e6fff4}.choice.wrong{border-color:#f19a86;background:#fff0eb}.animal-card{display:flex;align-items:center;gap:14px;background:white;border-radius:17px;padding:13px;margin:12px 0}.animal-art{font-size:49px}.animal-card h3{margin:0 0 3px}.animal-card p{margin:0;color:#52677c}.progress{height:9px;background:#d6eeeb;border-radius:20px;overflow:hidden}.progress span{display:block;height:100%;background:linear-gradient(90deg,#24bca9,#78d7a2);width:0;transition:width .3s}.footer{padding:22px;text-align:center;color:#c4e9e7;font-size:11px}.footer a{color:white;margin:0 8px}.sr{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
-@media(max-width:900px){.game-layout{grid-template-columns:1fr}.sidebar{display:grid;grid-template-columns:1fr 1fr}.sidebar .profile-card{grid-column:1/-1}.area-list{grid-template-columns:repeat(3,minmax(0,1fr))}.area{display:block;text-align:center}.area .ico{margin:0 auto 5px}.area .arrow{display:none}.area small{display:none}}
-@media(max-width:560px){.topbar{padding:9px 12px}.top-actions a{display:none}.hero{padding-top:13px}.hero p{font-size:11px}.game-layout{padding:7px 8px 20px;gap:9px}#ocean{height:54vh;min-height:340px}.scene-top{left:7px;right:7px;top:7px}.stat{padding:6px 8px;min-width:62px;font-size:8px}.stat b{font-size:15px}.sidebar{display:flex}.sidebar .profile-card{order:-1}.area-list{grid-template-columns:repeat(3,minmax(0,1fr));gap:5px}.area{padding:7px 3px}.area .ico{width:31px;height:31px;font-size:18px}.area b{font-size:9px}.side-card{padding:11px}.welcome-card{padding:17px}.welcome-card h2{font-size:24px}.choice-grid{grid-template-columns:1fr 1fr}}
-</style><style>.ocean-global-nav{display:flex;justify-content:center;flex-wrap:wrap;gap:clamp(10px,2vw,24px);padding:12px 16px;background:#03294d;border-bottom:1px solid #b9fff333;position:relative;z-index:5}.ocean-global-nav a{color:#e7ffff;text-decoration:none;font-size:13px;font-weight:800}.ocean-global-nav a:hover{text-decoration:underline;color:#ffd36b}@media(max-width:<nav class="ocean-global-nav"><a href="https://ameliaharperkids.com/games/">Games</a><a href="https://ameliaharperkids.com/videos.html">Videos</a><a href="https://ameliaharperkids.com/stories.html">Stories</a><a href="https://ameliaharperkids.com/songs.html">Songs</a><a href="https://ameliaharperkids.com/resources.html">Printables</a><a href="https://ameliaharperkids.com/parent-learning-centre/">Parent Hub</a><a href="https://ameliaharperkids.com/about.html">About</a><a href="https://ameliaharperkids.com/contact.html">Contact</a></nav>640px){.ocean-global-nav{gap:9px 14px}.ocean-global-nav a{font-size:11px}}</style>    <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3866139033268742"
-     crossorigin="anonymous"></script>
+.sea-game-page{max-width:1120px;margin:0 auto;padding:34px 20px 72px}
+.sea-game-hero{padding:clamp(24px,5vw,42px);border-radius:26px;background:linear-gradient(125deg,#e4f8ff,#e8fff6 58%,#fff4df);color:#183c54;margin:12px 0 24px}
+.sea-game-hero .eyebrow{color:#087b9b;font-weight:900;letter-spacing:.12em;font-size:11px}
+.sea-game-hero h1{font:600 clamp(30px,5vw,48px)/1.1 Fredoka,sans-serif;margin:10px 0;color:#173b58}
+.sea-game-hero p{max-width:760px;line-height:1.75;color:#425e70;margin:0}
+.sea-game-frame{background:#fff;border:1px solid #d8e9ed;border-radius:22px;padding:clamp(8px,2vw,18px);box-shadow:0 16px 42px rgba(15,65,85,.10)}
+.sea-game-frame iframe{display:block;width:100%;height:min(82vh,780px);min-height:620px;border:0;border-radius:14px;background:#eaf8fb}
+.sea-game-credit{text-align:center;font-size:13px;line-height:1.7;color:#647987;margin:14px 8px 4px}
+.sea-game-credit a,.sea-game-notes a{color:#5a43a6;font-weight:800}
+.sea-game-notes{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin:22px 0}
+.sea-game-note{padding:20px;border:1px solid #e8e3f2;border-radius:18px;background:#fff}
+.sea-game-note h2{font:600 20px Fredoka;color:#35265f;margin:0 0 8px}
+.sea-game-note p{font-size:14px;line-height:1.7;color:#625d72;margin:0}
+.sea-game-actions{display:flex;gap:12px;flex-wrap:wrap;margin:22px 0}
+.sea-game-actions a{display:inline-flex;align-items:center;justify-content:center;padding:12px 18px;border-radius:999px;font-weight:800;text-decoration:none}
+.sea-game-actions .primary-link{background:#5b43a4;color:white}
+.sea-game-actions .secondary-link{border:1px solid #d9d1eb;color:#514080;background:#fff}
+@media(max-width:650px){.sea-game-page{padding:24px 14px 52px}.sea-game-frame{padding:6px;border-radius:16px}.sea-game-frame iframe{height: min(78vh,720px);min-height:560px;border-radius:11px}.sea-game-notes{grid-template-columns:1fr}.sea-game-actions a{width:100%}}
+html[data-theme="dark"] .sea-game-hero{background:linear-gradient(125deg,#1b3448,#203c3c 58%,#463a2a);color:#f4f1fb}
+html[data-theme="dark"] .sea-game-hero h1,html[data-theme="dark"] .sea-game-hero p{color:#f4f1fb}
+html[data-theme="dark"] .sea-game-frame,html[data-theme="dark"] .sea-game-note{background:#242137;border-color:#514765}
+html[data-theme="dark"] .sea-game-note h2,html[data-theme="dark"] .sea-game-note p,html[data-theme="dark"] .sea-game-credit{color:#eee8f7}
+html[data-theme="dark"] .sea-game-credit a,html[data-theme="dark"] .sea-game-notes a{color:#d7c5ff}
+html[data-theme="dark"] .sea-game-actions .secondary-link{background:#302a43;color:#f4f1fb;border-color:#66577f}
+</style>
 </head>
-<body><div class="shell">
-<header class="topbar"><a class="brand" href="../../"><img src="../../assets/images/amelia-harper-logo.png" alt=""><span>Amelia Harper<small>LEARN · PLAY · SING · GROW</small></span></a><div class="top-actions"><button id="soundToggle" type="button" aria-pressed="false">🔊 Sound on</button><a href="../">← All games</a></div></header>
-<section class="hero"><div class="eyebrow">A magical underwater adventure</div><h1>🌊 Ocean of <span>Wonders</span></h1><p>Explore the living ocean, make friends with sea creatures, rescue marine life and build a beautiful underwater home. Every discovery makes a difference!</p></section>
-<main class="game-layout"><section class="play-area"><div class="scene-wrap" id="oceanStage"><button id="oceanFullscreen" type="button" aria-label="Expand ocean adventure to full screen" title="Full-screen adventure">⛶ Full screen</button><canvas id="ocean" aria-label="Interactive 3D underwater world. Drag to swim, tap sea creatures and collect treasures."></canvas><div class="scene-shade"></div><div class="scene-top"><div class="stat">PEARLS<b id="pearls">0</b></div><div class="stat">DISCOVERIES<b id="discoveries">0 / 10</b></div><div class="stat">RESCUES<b id="rescues">0 / 5</b></div></div><div class="mission-banner" id="missionBanner">Choose an ocean adventure to begin!</div><div class="swim-pad" id="swimPad" aria-label="Swim direction control"><div class="swim-pad-ring"><div class="swim-pad-knob" id="swimKnob"></div></div></div><div class="welcome" id="welcome"><div class="welcome-card"><div class="mascot">🐬 🐢 🪸</div><div class="eyebrow">Welcome, Ocean Explorer!</div><h2>Let's explore the living ocean</h2><p>Swim through colourful reefs, meet friendly sea creatures, help protect their home and discover amazing underwater secrets.</p><button class="primary" id="begin">Start exploring!</button></div></div></div>
-<div class="toolbar"><button class="toolbtn" id="homeBtn">🏠 Ocean home</button><button class="toolbtn" id="howBtn">❔ How to play</button><button class="toolbtn" id="journalBtn">📖 Discovery book</button><button class="toolbtn" id="soundBtn">🎵 Sound on</button></div>
+<body>
+<a class="skip-link" href="#main-content">Skip to content</a>
+<div class="announcement">EXPLORE, LISTEN AND DISCOVER · SEA ANIMALS AWAIT</div>
+<header class="site-header">
+<a class="brand" href="/"><img src="../../assets/images/amelia-harper-logo.png" alt="Amelia Harper Kids logo"><span>Amelia Harper<small>Learn. Play. Sing. Dance. Grow.</small></span></a>
+<button class="menu-toggle" type="button" aria-label="Open menu" aria-expanded="false">☰</button>
+<button type="button" id="ahk-theme-toggle" class="theme-toggle" aria-label="Switch to dark mode" aria-pressed="false">🌙 <span class="theme-toggle-label">Dark</span></button>
+<nav id="nav"><a href="/games/">Games</a><a href="/videos">Videos</a><a href="/audiostories/">Audio Stories</a><a href="/bedtime-stories-for-kids">Bedtime Stories</a><a href="/songs/">Songs</a><a href="/resources">Printables</a><a href="/parent-learning-centre/">Parent Hub</a><a href="/about">About</a><a href="/contact">Contact</a><a href="/support-us/">Support us</a></nav>
+</header>
+<main id="main-content" class="sea-game-page">
+<a class="text-link" href="/games/">← Back to all games</a>
+<section class="sea-game-hero">
+<span class="eyebrow">A FREE INTERACTIVE ENGLISH VOCABULARY GAME</span>
+<h1>Under the Sea – Sea Animals Game</h1>
+<p>Meet the shark, whale, dolphin, octopus and other fascinating sea animals. Listen to each name in English, find creatures in the underwater scene and answer short spoken questions. Explore at your own pace and enjoy learning through play.</p>
 </section>
-<aside class="sidebar"><section class="side-card profile-card"><div class="profile"><div class="avatar">🤿</div><div><b>Ocean Explorer</b><small id="levelName">New diver · Level 1</small></div><div class="wallet"><span id="shells">0</span> 🐚<small>Shell collection</small></div></div></section>
-<section class="side-card"><h2 class="side-title">CHOOSE YOUR ADVENTURE</h2><div class="area-list">
-<button class="area active" data-mode="reef"><span class="ico">🪸</span><b>Coral Kingdom</b><small>Swim & explore</small><span class="arrow">›</span></button>
-<button class="area" data-mode="rescue"><span class="ico">🛟</span><b>Ocean Rescue</b><small>Help sea friends</small><span class="arrow">›</span></button>
-<button class="area" data-mode="submarine"><span class="ico">🚤</span><b>Submarine Quest</b><small>Find treasures</small><span class="arrow">›</span></button>
-<button class="area" data-mode="aquarium"><span class="ico">🏡</span><b>Dream Aquarium</b><small>Build your world</small><span class="arrow">›</span></button>
-<button class="area" data-mode="learning"><span class="ico">🧠</span><b>Ocean Learning</b><small>Play & discover</small><span class="arrow">›</span></button>
-<button class="area" data-mode="deep"><span class="ico">✨</span><b>Deep Ocean</b><small>Explore the deep</small><span class="arrow">›</span></button>
-</div></section><section class="side-card"><h2 class="side-title">YOUR OCEAN MISSION</h2><p class="side-note" id="missionText">Discover 10 sea creatures and collect pearls as you explore. Tap a friendly creature to learn about it!</p><div class="progress" style="margin:10px 0 6px"><span id="missionProgress"></span></div><p class="side-note" id="missionCount">Your adventure is just beginning.</p></section></aside><section class="game-guide"><h2>Explore the ocean and learn through discovery</h2><p>Ocean of Wonders introduces children to an imaginative underwater world. Use the experience as a starting point for curiosity about sea creatures, ocean habitats, observation and caring for the natural environment.</p><h3>Learning conversations to try</h3><ul><li>Ask your child to describe the sea creature or habitat they discover.</li><li>Compare how different animals move, feed or protect themselves.</li><li>Talk about why clean water matters to people and wildlife.</li><li>Invite your child to draw an imaginary ocean animal and describe its habitat.</li></ul><h3>Extend the adventure offline</h3><p>Read a picture book about marine life, sort animal pictures by habitat or create an ocean scene from paper and crayons. Keep facts age-appropriate and check a trusted children's reference when a question needs a factual answer.</p><h3>Parent guidance</h3><p>Play alongside younger children and use the game as a conversation prompt rather than a replacement for outdoor play, reading or hands-on exploration.</p><p>Explore more playful ideas in our <a href="/parent-learning-centre/">Parent Learning Centre</a>.</p></section></main>
-<footer class="footer">A safe place to explore, learn and care for our blue planet.<br><a href="../../about.html">About</a><a href="../../privacy.html">Privacy</a><a href="../../parent-learning-centre/">For parents</a><a href="../">All games</a></footer></div>
-<div class="modal hidden" id="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle"><div class="modal-card"><div class="modal-head"><h2 id="modalTitle">Ocean discovery</h2><button class="close" id="closeModal" aria-label="Close">×</button></div><div id="modalBody"></div></div></div>
-<!-- Native import maps are supported by current Android Chrome; avoid the async shim race on mobile. -->
-<script>
-window.__oceanLoadError='';
-window.addEventListener('error',function(e){const msg=e.message||(e.target&&(e.target.src||e.target.href))||'A script or resource failed to load';window.__oceanLoadError=String(msg).slice(0,240);});
-window.addEventListener('unhandledrejection',function(e){const r=e.reason;window.__oceanLoadError=String(r&&(r.message||r)||'An unhandled promise was rejected').slice(0,240);});
-</script>
-<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"}}</script>
-<script type="module">
-import { GLTFLoader } from "three/addons/loaders/GLTFLoader.js";
-import { clone as cloneSkeleton } from "three/addons/utils/SkeletonUtils.js";
-import * as THREE from "three";
-const $=id=>document.getElementById(id),canvas=$('ocean');
-const creatures=[
-{name:'Dolphin',emoji:'🐬',fact:'Dolphins are mammals. They breathe air through a blowhole on top of their heads.',sound:'Click-click! Dolphins use sounds to find their way.'},
-{name:'Sea turtle',emoji:'🐢',fact:'Sea turtles are reptiles. Their strong flippers help them glide through the ocean.',sound:'Some sea turtles travel thousands of kilometres.'},
-{name:'Clownfish',emoji:'🐠',fact:'Clownfish can live safely among the stinging tentacles of a sea anemone.',sound:'A tiny fish with a very special home!'},
-{name:'Octopus',emoji:'🐙',fact:'An octopus has eight arms and is excellent at hiding and solving problems.',sound:'Octopuses can squeeze through surprisingly small spaces.'},
-{name:'Whale',emoji:'🐋',fact:'Whales are mammals. They come to the surface to breathe air.',sound:'Some whales sing beautiful underwater songs.'},
-{name:'Jellyfish',emoji:'🪼',fact:'Jellyfish have soft bodies and drift through the water using gentle pulses.',sound:'Jellyfish have lived in the oceans for a very long time.'},
-{name:'Seahorse',emoji:'🐴',fact:'Seahorses swim upright, and the father carries the developing babies.',sound:'A seahorse is a fish, even though it looks like a tiny horse.'},
-{name:'Shark',emoji:'🦈',fact:'Sharks are important ocean animals. Many species help keep ocean food webs balanced.',sound:'Sharks have been swimming in oceans for millions of years.'},
-{name:'Crab',emoji:'🦀',fact:'Crabs have a hard shell and usually walk sideways.',sound:'A crab can use its claws to pick up food.'},
-{name:'Stingray',emoji:'🐟',fact:'Stingrays have flat bodies and wing-like fins that help them glide over the sea floor.',sound:'Some rays look as if they are flying underwater.'}
-];
-const modes={
-reef:{title:'Coral Kingdom',banner:'Explore the reef and tap sea creatures to discover them.',mission:'Discover all 10 friendly sea creatures in the Coral Kingdom.',count:'Discoveries'},
-rescue:{title:'Ocean Rescue Centre',banner:'Help clean the ocean! Tap the floating rubbish to rescue the reef.',mission:'Find and remove 5 pieces of floating rubbish to help your ocean friends.',count:'Rescues'},
-submarine:{title:'Submarine Treasure Quest',banner:'Take a submarine ride and collect glowing pearls hidden around the reef.',mission:'Collect 8 glowing pearls on your submarine adventure.',count:'Pearls'},
-aquarium:{title:'My Dream Aquarium',banner:'Make your aquarium your own! Choose decorations and welcome new fish.',mission:'Collect fish and choose your favourite aquarium decorations.',count:'Aquarium friends'},
-learning:{title:'Ocean Learning Games',banner:'Answer the ocean quiz. Every correct answer earns a pearl!',mission:'Answer 5 fun ocean questions and become an Ocean Expert.',count:'Quiz stars'},
-deep:{title:'Deep Ocean Discovery',banner:'Explore the glowing deep sea and find its hidden wonders.',mission:'Discover 3 glowing deep-sea creatures to complete your expedition.',count:'Deep discoveries'}
-};
-const gltfLoader=new GLTFLoader(),animatedMixers=[];const MODEL_BASE='../../assets/games/ocean/models/';function attach3DModel(holder,file,targetSize=2.1){gltfLoader.load(MODEL_BASE+file,gltf=>{const model=cloneSkeleton(gltf.scene);const bounds=new THREE.Box3().setFromObject(model),size=bounds.getSize(new THREE.Vector3()),center=bounds.getCenter(new THREE.Vector3()),largest=Math.max(size.x,size.y,size.z)||1;model.position.sub(center);model.scale.setScalar(targetSize/largest);model.rotation.y=Math.PI/2;holder.children.forEach(child=>{child.visible=false;});holder.add(model);if(gltf.animations&&gltf.animations.length){const mixer=new THREE.AnimationMixer(model);mixer.clipAction(gltf.animations[0]).play();animatedMixers.push(mixer);}holder.userData.modelLoaded=true;},undefined,error=>console.warn('Ocean model fallback:',file,error));}
-const mobileMode=matchMedia('(max-width: 760px)').matches || /Android|iPhone|iPad/i.test(navigator.userAgent);
-const qualityCount=(desktop,mobile)=>mobileMode?mobile:desktop;
-let renderer,scene,camera,clock,player,mode='reef',running=true,started=false,pearls=0,shells=0,rescueCount=0,quizCount=0,deepCount=0,subCount=0,deepSeen=new Set(),found=new Set(),aquariumFish=0,selectedDecor=0,trash=[],fishMeshes=[],creatureMeshes=[],coins=[],corals=[],bubbles=[],keys={},target=new THREE.Vector2(0,0),audioOn=true,audioCtx=null,muted=false;
-function load(){try{const s=JSON.parse(localStorage.getItem('ahOceanV2')||'{}');pearls=s.pearls||0;shells=s.shells||0;rescueCount=s.rescues||0;quizCount=s.quiz||0;deepCount=s.deep||0;subCount=s.subCount||0;deepSeen=new Set(s.deepSeen||[]);found=new Set(s.found||[]);aquariumFish=s.aquariumFish||0;selectedDecor=s.decor||0;}catch(e){}}
-function save(){try{localStorage.setItem('ahOceanV2',JSON.stringify({pearls,shells,rescues:rescueCount,quiz:quizCount,deep:deepCount,subCount,deepSeen:[...deepSeen],found:[...found],aquariumFish,decor:selectedDecor}));}catch(e){}updateHUD();}
-function updateHUD(){$('pearls').textContent=pearls;$('shells').textContent=shells;$('discoveries').textContent=found.size+' / 10';$('rescues').textContent=rescueCount+' / 5';$('levelName').textContent=pearls>=30?'Ocean Guardian · Level 3':pearls>=10?'Reef Friend · Level 2':'New diver · Level 1';const p=mode==='reef'?found.size/10:mode==='rescue'?Math.min(rescueCount,5)/5:mode==='submarine'?Math.min(subCount,8)/8:mode==='learning'?Math.min(quizCount,5)/5:mode==='deep'?Math.min(deepCount,3)/3:Math.min(aquariumFish,5)/5;$('missionProgress').style.width=(p*100)+'%';$('missionCount').textContent=Math.round(p*100)+'% of this adventure complete.';}
-function award(n){pearls+=n;shells+=Math.max(1,Math.floor(n/2));save();tone(660,.09);}
-function tone(freq,dur){if(!audioOn||muted)return;try{audioCtx=audioCtx||new (window.AudioContext||window.webkitAudioContext)();const o=audioCtx.createOscillator(),g=audioCtx.createGain();o.frequency.value=freq;o.type='sine';g.gain.setValueAtTime(.08,audioCtx.currentTime);g.gain.exponentialRampToValueAtTime(.001,audioCtx.currentTime+dur);o.connect(g);g.connect(audioCtx.destination);o.start();o.stop(audioCtx.currentTime+dur);}catch(e){}}
-function speak(text){if(!audioOn||muted||!('speechSynthesis'in window))return;try{speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(text);u.rate=.9;u.pitch=1.15;u.volume=.8;speechSynthesis.speak(u);}catch(e){}}
-function mat(c,rough=.7,metal=0,em=0){return new THREE.MeshStandardMaterial({color:c,roughness:rough,metalness:metal,emissive:c,emissiveIntensity:em});}
-function ball(r,m){return new THREE.Mesh(new THREE.SphereGeometry(r,20,16),m);}
-try{
-  const gl=canvas.getContext('webgl2',{alpha:false,antialias:false,powerPreference:'low-power'})||canvas.getContext('webgl',{alpha:false,antialias:false,powerPreference:'low-power'});
-  if(!gl)throw new Error('WebGL is unavailable or disabled in this browser.');
-  renderer=new THREE.WebGLRenderer({canvas,context:gl,antialias:false,alpha:false,powerPreference:'low-power',precision:'mediump',stencil:false,depth:true});
-}catch(e){
-  console.error('Ocean 3D startup failed:',e);
-  const notice=document.createElement('p');notice.style.cssText='padding:18px;text-align:center;background:#fff1c9;color:#573d16;border-radius:14px;font-weight:800';
-  notice.textContent='3D graphics could not start on this device. Please open this page in the latest Google Chrome and make sure hardware acceleration is enabled.';
-  canvas.insertAdjacentElement('afterend',notice);throw e;
-}
-renderer.setPixelRatio(Math.min(window.devicePixelRatio||1,mobileMode?1.15:1.5));renderer.setSize(canvas.clientWidth,canvas.clientHeight,false);renderer.outputColorSpace=THREE.SRGBColorSpace;renderer.shadowMap.enabled=!mobileMode;
-scene=new THREE.Scene();scene.background=new THREE.Color(0x079ac2);scene.fog=new THREE.FogExp2(0x087d99,.0055);camera=new THREE.PerspectiveCamera(54,canvas.clientWidth/canvas.clientHeight,.1,260);camera.position.set(0,3.2,10);
-scene.add(new THREE.HemisphereLight(0xd8ffff,0x073453,2.55));
-renderer.toneMapping=THREE.ACESFilmicToneMapping;renderer.toneMappingExposure=1.28;if(!mobileMode)renderer.shadowMap.type=THREE.PCFSoftShadowMap;
-const keyLight=new THREE.DirectionalLight(0xe5ffff,2.7);keyLight.position.set(-9,18,10);keyLight.castShadow=true;scene.add(keyLight);const glow=new THREE.PointLight(0x42dfff,2.1,75);glow.position.set(0,8,-14);scene.add(glow);
-/* Soft sunbeams and drifting caustic shimmer complete the underwater atmosphere. */
-const beamMat=new THREE.MeshBasicMaterial({color:0x9cfff0,transparent:true,opacity:.075,depthWrite:false,side:THREE.DoubleSide});
-for(let i=0;i<7;i++){const shaft=new THREE.Mesh(new THREE.ConeGeometry(2.2+Math.random()*2,30,16,1,true),beamMat);shaft.position.set(-20+i*7,8,-34-i*17);shaft.rotation.z=Math.PI;scene.add(shaft);}
-const causticGroup=new THREE.Group();for(let i=0;i<14;i++){const ring=new THREE.Mesh(new THREE.RingGeometry(.45+i*.08,.52+i*.08,32),new THREE.MeshBasicMaterial({color:0x8dfff0,transparent:true,opacity:.11,side:THREE.DoubleSide}));ring.rotation.x=-Math.PI/2;ring.position.set((Math.random()-.5)*50,-7.88,-Math.random()*130);causticGroup.add(ring);}scene.add(causticGroup);
-
-const floor=new THREE.Mesh(new THREE.PlaneGeometry(180,180),mat(0x0b5672));floor.rotation.x=-Math.PI/2;floor.position.y=-8;floor.receiveShadow=true;scene.add(floor);
-const sand=new THREE.Mesh(new THREE.PlaneGeometry(180,180),mat(0x1b7d83));sand.rotation.x=-Math.PI/2;sand.position.set(0,-8.05,-70);scene.add(sand);
-for(let i=0;i<qualityCount(45,22);i++){const rock=ball(.5+Math.random()*.9,mat([0x0e7280,0x246c79,0x315e7d][i%3]));rock.scale.y=.45;rock.position.set((Math.random()-.5)*72,-7.6,-Math.random()*130);scene.add(rock);}
-const coralMats=[0xff8298,0xffb85e,0x9d8cff,0x55d7b6,0xf17cc2,0x63b8ff].map(c=>mat(c));
-/* Premium reef environment: branching coral, sculpted rock stacks and cave arches. */
-const reefStoneMats=[0x285e70,0x397b83,0x477b82,0x1c5369].map(c=>mat(c,.92));
-function addBranchingCoral(x,z,hue=0,height=2.8){const group=new THREE.Group(),material=coralMats[(hue+corals.length)%coralMats.length];const grow=(start,end,r,depth)=>{const dir=end.clone().sub(start),mesh=new THREE.Mesh(new THREE.CylinderGeometry(r*.62,r,dir.length(),8),material);mesh.position.copy(start).add(end).multiplyScalar(.5);mesh.quaternion.setFromUnitVectors(new THREE.Vector3(0,1,0),dir.clone().normalize());mesh.castShadow=true;group.add(mesh);if(depth>0){for(let n=0;n<2;n++){const side=new THREE.Vector3((Math.random()-.5)*1.4,.65,(Math.random()-.5)*1.2).normalize(),tip=end.clone().add(side.multiplyScalar(.75+Math.random()*.55));grow(end,tip,r*.68,depth-1);}}else{const bulb=ball(r*.9,material);bulb.position.copy(end);group.add(bulb);}};for(let k=0;k<3;k++){const base=new THREE.Vector3((Math.random()-.5)*.8,0,(Math.random()-.5)*.5);grow(base,new THREE.Vector3(base.x+(Math.random()-.5)*.7,height*(.55+Math.random()*.45),base.z),.22,2);}group.position.set(x,-8,z);scene.add(group);corals.push(group);return group;}
-for(let i=0;i<qualityCount(24,12);i++)addBranchingCoral((Math.random()-.5)*70,-Math.random()*145-8,i);
-function addRockFormation(x,z,scale=1){const group=new THREE.Group();for(let n=0;n<7;n++){const rock=new THREE.Mesh(new THREE.DodecahedronGeometry((.65+Math.random()*.8)*scale,1),reefStoneMats[n%reefStoneMats.length]);rock.position.set((Math.random()-.5)*2.8*scale,(Math.random()-.5)*1.5*scale,(Math.random()-.5)*1.8*scale);rock.rotation.set(Math.random(),Math.random(),Math.random());rock.scale.y=.65+Math.random()*.65;rock.castShadow=true;rock.receiveShadow=true;group.add(rock);}group.position.set(x,-7.5,z);scene.add(group);return group;}
-for(let i=0;i<qualityCount(26,13);i++)addRockFormation((Math.random()-.5)*76,-Math.random()*150-4,.7+Math.random()*.9);
-const caveMat=new THREE.MeshStandardMaterial({color:0x102f50,roughness:1,side:THREE.DoubleSide});
-for(let i=0;i<4;i++){const cave=new THREE.Mesh(new THREE.TorusGeometry(5.2+i*.35,1.65,12,36,Math.PI),caveMat);cave.rotation.z=Math.PI;cave.rotation.y=Math.PI/2;cave.scale.set(1.6,1.1,1);cave.position.set((i%2?1:-1)*(19+i*3),-3.5,-42-i*29);scene.add(cave);const dark=new THREE.Mesh(new THREE.CircleGeometry(5,32),mat(0x061b37));dark.position.set(cave.position.x,cave.position.y,cave.position.z-.4);dark.scale.set(1.35,1.05,1);scene.add(dark);}
-
-const animatedCreatures=[];
-/* Rich reef dressing inspired by the uploaded colourful coral-garden references. */
-const reefAccentMats=[0xff6f91,0xffb347,0x9d7bff,0x48dfc1,0xff83cf,0x65c8ff,0xffdf70].map(c=>mat(c,.55));
-function addAnemoneCluster(x,z,scale=1){
- const g=new THREE.Group(),base=new THREE.Mesh(new THREE.SphereGeometry(.62,16,12),reefAccentMats[Math.floor(Math.random()*reefAccentMats.length)]);
- base.scale.set(1,.42,1);base.position.y=.2;g.add(base);
- const arms=[];
- for(let n=0;n<13;n++){const a=n/13*Math.PI*2,r=.18+Math.random()*.34,h=(.8+Math.random()*1.25)*scale;
-  const stem=new THREE.Mesh(new THREE.CylinderGeometry(.045,.085,h,8),reefAccentMats[n%reefAccentMats.length]);
-  stem.position.set(Math.cos(a)*r,.35+h*.48,Math.sin(a)*r);stem.rotation.z=Math.cos(a)*-.18;stem.rotation.x=Math.sin(a)*.18;g.add(stem);
-  const tip=ball(.09,reefAccentMats[(n+2)%reefAccentMats.length]);tip.position.set(Math.cos(a)*(r+.08),.35+h,Math.sin(a)*(r+.08));g.add(tip);arms.push({stem,tip,a});
- }
- g.position.set(x,-8,z);scene.add(g);animatedCreatures.push({type:'anemone',group:g,arms});return g;
-}
-function addTubeSponge(x,z,scale=1){
- const g=new THREE.Group(),palette=[mat(0xff925f,.62),mat(0xffc66b,.62),mat(0xe879a7,.62),mat(0x9c8ce8,.62)];
- for(let n=0;n<4;n++){const h=(1.2+Math.random()*1.8)*scale,a=n/4*Math.PI*2,r=.38*scale;
-  const tube=new THREE.Mesh(new THREE.CylinderGeometry(.17*scale,.25*scale,h,14,1,true),palette[n]);tube.position.set(Math.cos(a)*r,h/2,Math.sin(a)*r);g.add(tube);
-  const lip=new THREE.Mesh(new THREE.TorusGeometry(.17*scale,.045*scale,8,18),palette[n]);lip.position.set(Math.cos(a)*r,h,Math.sin(a)*r);lip.rotation.x=Math.PI/2;g.add(lip);
- }
- g.position.set(x,-8,z);scene.add(g);return g;
-}
-function addBrainCoral(x,z,scale=1){
- const g=new THREE.Group(),m=reefAccentMats[Math.floor(Math.random()*reefAccentMats.length)];
- const dome=new THREE.Mesh(new THREE.IcosahedronGeometry(.85*scale,2),m);dome.scale.set(1,.62,.9);dome.position.y=.45*scale;g.add(dome);
- for(let n=0;n<5;n++){const bead=ball(.16*scale,m);bead.position.set((Math.random()-.5)*1.2*scale,.7*scale,(Math.random()-.5)*1.2*scale);g.add(bead);}
- g.position.set(x,-8,z);scene.add(g);return g;
-}
-for(let i=0;i<qualityCount(18,10);i++){const side=i%2?1:-1,z=-8-Math.random()*125,x=side*(13+Math.random()*17);addAnemoneCluster(x,z,.8+Math.random()*.7);}
-for(let i=0;i<qualityCount(14,8);i++){const side=i%2?1:-1,z=-12-Math.random()*125,x=side*(15+Math.random()*16);addTubeSponge(x,z,.75+Math.random()*.65);}
-for(let i=0;i<qualityCount(12,6);i++){const side=i%2?1:-1,z=-10-Math.random()*125,x=side*(12+Math.random()*18);addBrainCoral(x,z,.8+Math.random()*.8);}
-
-for(let i=0;i<qualityCount(42,20);i++){const g=new THREE.Group(),x=(Math.random()-.5)*68,z=-Math.random()*130+12;for(let j=0;j<5;j++){const h=1.2+Math.random()*2.8,b=new THREE.Mesh(new THREE.CylinderGeometry(.1,.24,h,9),coralMats[i%coralMats.length]);b.position.set((Math.random()-.5)*2,h/2,0);b.rotation.z=(Math.random()-.5)*.65;g.add(b);const tip=ball(.24,coralMats[i%coralMats.length]);tip.position.copy(b.position).add(new THREE.Vector3(0,h/2,0));g.add(tip);}g.position.set(x,-8,z);scene.add(g);corals.push(g);}
-const fishPalette=[0xffb74f,0x69e1d5,0xff86b3,0xffe17b,0x9c91ff,0x8de17b];
-const fishActors=[];
-function fishFinShape(points){const sh=new THREE.Shape();sh.moveTo(points[0][0],points[0][1]);for(let i=1;i<points.length;i++)sh.lineTo(points[i][0],points[i][1]);sh.closePath();return new THREE.ShapeGeometry(sh);}
-function makeFish(color,scale=1,style='reef'){
- const g=new THREE.Group(),bodyMat=mat(color,.34,.04),finMat=mat(color,.38),white=mat(0xfff5e8,.32),dark=mat(0x132c43,.28);
- const body=ball(.66,bodyMat);body.scale.set(1.28,.76,.66);g.add(body);
- const snout=ball(.25,bodyMat);snout.scale.set(1,.72,.72);snout.position.set(.68,-.02,0);g.add(snout);
- const tailPivot=new THREE.Group();tailPivot.position.x=-.76;
- const tailShape=new THREE.Shape();tailShape.moveTo(0,0);tailShape.quadraticCurveTo(-.22,.18,-.57,.43);tailShape.lineTo(-.43,0);tailShape.quadraticCurveTo(-.48,-.05,-.57,-.43);tailShape.quadraticCurveTo(-.2,-.18,0,0);
- const tail=new THREE.Mesh(new THREE.ShapeGeometry(tailShape),finMat);tail.material.side=THREE.DoubleSide;tailPivot.add(tail);g.add(tailPivot);
- const dorsalShape=new THREE.Shape();dorsalShape.moveTo(-.42,.42);dorsalShape.quadraticCurveTo(-.12,.92,.22,.48);dorsalShape.lineTo(-.42,.42);
- const dorsal=new THREE.Mesh(new THREE.ShapeGeometry(dorsalShape),finMat);dorsal.material.side=THREE.DoubleSide;dorsal.position.z=-.02;g.add(dorsal);
- const lower=new THREE.Mesh(fishFinShape([[-.35,-.42],[.04,-.78],[.25,-.42]]),finMat);lower.material.side=THREE.DoubleSide;g.add(lower);
- const pectorals=[];
- for(const side of [-1,1]){
-  const fin=new THREE.Mesh(fishFinShape([[-.15,.05],[.2,-.18],[.05,-.58]]),finMat);fin.material.side=THREE.DoubleSide;fin.position.set(-.08,-.04,side*.43);fin.rotation.y=side*.25;g.add(fin);pectorals.push(fin);
-  const eyeWhite=ball(.115,white);eyeWhite.position.set(.42,.18,side*.53);g.add(eyeWhite);
-  const iris=ball(.078,mat(0x36a9c8,.25));iris.position.set(.455,.18,side*.59);g.add(iris);
-  const pupil=ball(.048,dark);pupil.position.set(.47,.18,side*.625);g.add(pupil);
-  const shine=ball(.018,white);shine.position.set(.49,.22,side*.65);g.add(shine);
- }
- if(style==='clown'){
-  for(const x of [-.28,.2]){const stripe=new THREE.Mesh(new THREE.TorusGeometry(.34,.055,8,28),white);stripe.rotation.y=Math.PI/2;stripe.position.x=x;g.add(stripe);
-   const edge=new THREE.Mesh(new THREE.TorusGeometry(.4,.018,6,28),dark);edge.rotation.y=Math.PI/2;edge.position.x=x;g.add(edge);}
- }
- const gill=new THREE.Mesh(new THREE.TorusGeometry(.18,.018,6,20),mat(0x173e5b,.5));gill.rotation.y=Math.PI/2;gill.position.set(.34,.02,.48);g.add(gill);
- g.scale.setScalar(scale);g.userData.tailPivot=tailPivot;g.userData.pectorals=pectorals;fishActors.push(g);return g;
-}
-for(let i=0;i<qualityCount(24,12);i++){const f=makeFish(fishPalette[i%fishPalette.length],.78+Math.random()*.6,i%7===0?'clown':'reef');f.position.set((Math.random()-.5)*52,Math.random()*12-4,-Math.random()*110);scene.add(f);fishMeshes.push(f);}const schoolModels=['clownfish.glb','blue-tang.glb','pufferfish.glb','anglerfish.glb','shark.glb','whale.glb','dolphin.glb'];fishMeshes.forEach((f,i)=>attach3DModel(f,schoolModels[i%schoolModels.length],2.35));
-const creatureDefs=[
-{...creatures[0],color:0x73d9e6,x:-8,y:2,z:-15},{...creatures[1],color:0x69b879,x:8,y:-2,z:-28},{...creatures[2],color:0xff9a43,x:-12,y:-3,z:-42},{...creatures[3],color:0xd77be8,x:11,y:3,z:-55},{...creatures[4],color:0x517eae,x:-5,y:1,z:-70},{...creatures[5],color:0xe6a6e8,x:13,y:-1,z:-83},{...creatures[6],color:0xf2b56b,x:-14,y:2,z:-96},{...creatures[7],color:0x8da7b9,x:4,y:-4,z:-108},{...creatures[8],color:0xf0a45f,x:-9,y:-5,z:-119},{...creatures[9],color:0x8fc8db,x:14,y:1,z:-130}
-];
-creatureDefs.forEach((d,i)=>{const g=makeFish(d.color,1.38,d.name==='Clownfish'?'clown':'reef');g.position.set(d.x,d.y,d.z);g.userData={index:i,kind:'creature'};const stamp=document.createElement('canvas');stamp.width=256;stamp.height=256;const ctx=stamp.getContext('2d');ctx.font='190px serif';ctx.textAlign='center';ctx.textBaseline='middle';ctx.fillText(d.emoji,128,135);const tex=new THREE.CanvasTexture(stamp);tex.colorSpace=THREE.SRGBColorSpace;const sprite=new THREE.Sprite(new THREE.SpriteMaterial({map:tex,transparent:true,depthWrite:false}));sprite.scale.set(2.2,2.2,1);sprite.position.y=1.55;g.add(sprite);scene.add(g);creatureMeshes.push(g);});const creatureModels=['dolphin.glb',null,'clownfish.glb',null,'whale.glb',null,null,'shark.glb',null,null];creatureMeshes.forEach((g,i)=>{if(creatureModels[i])attach3DModel(g,creatureModels[i],3.65);});
-/* Fully modelled turtle and octopus companions with independently animated limbs. */
-function addTurtleModel(holder){const turtle=new THREE.Group(),shellMat=mat(0x2f8c67,.48),bellyMat=mat(0xd7b77a),skin=mat(0x61bd83);const shell=new THREE.Mesh(new THREE.SphereGeometry(.78,24,18),shellMat);shell.scale.set(1.18,.62,.9);shell.position.y=.22;shell.castShadow=true;turtle.add(shell);const belly=new THREE.Mesh(new THREE.SphereGeometry(.68,20,14),bellyMat);belly.scale.set(1.1,.22,.82);belly.position.y=-.18;turtle.add(belly);const head=ball(.34,skin);head.position.set(.93,.12,0);turtle.add(head);const eye=ball(.055,mat(0x173a38));eye.position.set(1.08,.23,.25);turtle.add(eye);const flippers=[];for(const [x,z,rot] of [[.45,.65,-.55],[.45,-.65,.55],[-.48,.62,.5],[-.48,-.62,-.5]]){const f=new THREE.Group(),fin=new THREE.Mesh(new THREE.SphereGeometry(.3,14,10),skin);fin.scale.set(.8,.18,1.65);f.add(fin);f.position.set(x,0,z);f.rotation.y=rot;turtle.add(f);flippers.push(f);}turtle.scale.setScalar(1.35);holder.add(turtle);holder.children.filter(c=>c!==turtle).forEach(c=>c.visible=false);animatedCreatures.push({type:'turtle',group:turtle,flippers});}
-function addOctopusModel(holder){const octo=new THREE.Group(),purple=mat(0xa66ad5,.42),sucker=mat(0xffd4e8,.6);const head=ball(.62,purple);head.scale.set(1,.9,.92);head.position.y=.5;octo.add(head);const eyes=[];for(const z of [-.25,.25]){const e=ball(.105,mat(0xffffff));e.position.set(.38,.57,z);octo.add(e);const pupil=ball(.05,mat(0x18324d));pupil.position.set(.46,.58,z+.02);octo.add(pupil);eyes.push(e);}const arms=[];for(let i=0;i<8;i++){const angle=i*Math.PI/4,curve=new THREE.CatmullRomCurve3([new THREE.Vector3(0,.05,0),new THREE.Vector3(Math.cos(angle)*.55,-.2,Math.sin(angle)*.55),new THREE.Vector3(Math.cos(angle)*1,-.65,Math.sin(angle)*1),new THREE.Vector3(Math.cos(angle)*1.25,-.28,Math.sin(angle)*1.25)]),tube=new THREE.Mesh(new THREE.TubeGeometry(curve,18,.105,8,false),purple);octo.add(tube);const suck=ball(.09,sucker);suck.position.set(Math.cos(angle)*1.04,-.49,Math.sin(angle)*1.04);octo.add(suck);arms.push({mesh:tube,angle});}octo.scale.setScalar(1.15);holder.add(octo);holder.children.filter(c=>c!==octo).forEach(c=>c.visible=false);animatedCreatures.push({type:'octopus',group:octo,arms});}
-function addJellyfishModel(holder){
- const jelly=new THREE.Group(),bellMat=new THREE.MeshPhysicalMaterial({color:0xf29bff,roughness:.18,metalness:.05,transparent:true,opacity:.78,transmission:.12,emissive:0x6e2da8,emissiveIntensity:.35});
- const bell=new THREE.Mesh(new THREE.SphereGeometry(.68,28,18,0,Math.PI*2,0,Math.PI/2),bellMat);bell.scale.set(1.05,.85,1);bell.position.y=.25;jelly.add(bell);
- const rim=new THREE.Mesh(new THREE.TorusGeometry(.64,.055,10,36),mat(0xffc7ff,.25,.08,.18));rim.position.y=.23;jelly.add(rim);
- const core=ball(.2,mat(0xffd5fb,.3,0,.25));core.position.y=.12;jelly.add(core);
- const tentacles=[];
- for(let n=0;n<9;n++){const a=n/9*Math.PI*2,len=.9+Math.random()*.8,curve=new THREE.CatmullRomCurve3([new THREE.Vector3(Math.cos(a)*.35,.18,Math.sin(a)*.35),new THREE.Vector3(Math.cos(a)*.5,-len*.35,Math.sin(a)*.5),new THREE.Vector3(Math.cos(a+.22)*.42,-len,Math.sin(a+.22)*.42)]);
-  const tube=new THREE.Mesh(new THREE.TubeGeometry(curve,16,.045,7,false),mat(n%2?0xdca4ff:0x8deaff,.35,0,.12));jelly.add(tube);tentacles.push(tube);}
- jelly.scale.setScalar(1.35);holder.add(jelly);holder.children.filter(c=>c!==jelly).forEach(c=>c.visible=false);animatedCreatures.push({type:'jellyfish',group:jelly,bell,tentacles});
-}
-function addSeahorseModel(holder){
- const h=new THREE.Group(),gold=mat(0xffc84f,.42),belly=mat(0xffe6a0,.55),eyeWhite=mat(0xffffff),pupil=mat(0x17324a);
- const body=ball(.36,gold);body.scale.set(.72,1.35,.68);body.position.y=.05;h.add(body);
- const neck=new THREE.Mesh(new THREE.CylinderGeometry(.2,.28,.62,16),gold);neck.position.set(.08,.55,0);neck.rotation.z=-.2;h.add(neck);
- const head=ball(.27,gold);head.position.set(.2,.91,0);h.add(head);
- const snout=new THREE.Mesh(new THREE.CylinderGeometry(.075,.13,.4,12),gold);snout.rotation.z=-Math.PI/2;snout.position.set(.48,.86,0);h.add(snout);
- for(const z of [-.22,.22]){const e=ball(.105,eyeWhite);e.position.set(.28,1.02,z);h.add(e);const p=ball(.055,pupil);p.position.set(.32,1.02,z*1.25);h.add(p);}
- const dorsal=new THREE.Mesh(fishFinShape([[-.12,.15],[-.5,.42],[-.35,-.15]]),mat(0xff8d53));dorsal.material.side=THREE.DoubleSide;dorsal.position.z=-.08;h.add(dorsal);
- const tailCurve=new THREE.CatmullRomCurve3([new THREE.Vector3(-.08,-.25,0),new THREE.Vector3(-.35,-.55,0),new THREE.Vector3(-.12,-.83,0),new THREE.Vector3(-.42,-1.02,0)]);const tail=new THREE.Mesh(new THREE.TubeGeometry(tailCurve,20,.09,10,false),gold);h.add(tail);
- h.scale.setScalar(1.35);holder.add(h);holder.children.filter(c=>c!==h).forEach(c=>c.visible=false);animatedCreatures.push({type:'seahorse',group:h,tail});
-}
-addTurtleModel(creatureMeshes[1]);addOctopusModel(creatureMeshes[3]);addJellyfishModel(creatureMeshes[5]);addSeahorseModel(creatureMeshes[6]);
-
-/* Bright, fully modelled cartoon scuba diver with animated limbs and visible diving gear. */
-const diver=new THREE.Group(),diverArms=[],diverLegs=[];
-const suitMat=mat(0xffb52e,.48),suitBlue=mat(0x087fbd,.38),trimMat=mat(0xff684f,.42),skinMat=mat(0xffd0a4,.65),glassMat=new THREE.MeshStandardMaterial({color:0x68efff,roughness:.12,metalness:.25,transparent:true,opacity:.78}),darkMat=mat(0x17324a,.35);
-const torso=ball(.66,suitMat);torso.scale.set(.78,1.12,.62);torso.position.y=.12;diver.add(torso);
-const chest= new THREE.Mesh(new THREE.BoxGeometry(.66,.43,.12),suitBlue);chest.position.set(0,.35,.47);diver.add(chest);
-const badge=new THREE.Mesh(new THREE.CircleGeometry(.12,20),mat(0xfff1a8,.35));badge.position.set(0,.35,.545);diver.add(badge);
-const neck=new THREE.Mesh(new THREE.CylinderGeometry(.19,.2,.22,16),skinMat);neck.position.y=.78;diver.add(neck);
-const head=ball(.47,skinMat);head.position.y=1.12;diver.add(head);
-const hair= new THREE.Mesh(new THREE.SphereGeometry(.475,20,12,0,Math.PI*2,0,Math.PI*.48),mat(0x493026));hair.position.y=1.23;diver.add(hair);
-/* Oversized expressive dive mask with rounded frame and glass lens. */
-const maskFrame=new THREE.Mesh(new THREE.TorusGeometry(.43,.075,12,40),trimMat);maskFrame.scale.set(1.12,.72,1);maskFrame.position.set(0,1.15,.43);diver.add(maskFrame);
-const maskGlass=ball(.39,glassMat);maskGlass.scale.set(1.03,.61,.19);maskGlass.position.set(0,1.16,.43);diver.add(maskGlass);
-const maskBridge=new THREE.Mesh(new THREE.SphereGeometry(.12,16,12),trimMat);maskBridge.position.set(0,1.02,.57);diver.add(maskBridge);
-for(const x of [-.2,.2]){const eye=ball(.115,mat(0xf4ffff,.2));eye.position.set(x,1.17,.59);diver.add(eye);const iris=ball(.078,mat(0x269bbd,.22));iris.position.set(x,1.17,.665);diver.add(iris);const pupil=ball(.047,darkMat);pupil.position.set(x,1.17,.71);diver.add(pupil);const shine=ball(.018,mat(0xffffff,.12));shine.position.set(x-.02,1.205,.75);diver.add(shine);}
-for(const x of [-.28,.28]){const brow=new THREE.Mesh(new THREE.CapsuleGeometry(.035,.16,4,8),mat(0x493026));brow.position.set(x,1.43,.48);brow.rotation.z=x<0?-.18:.18;diver.add(brow);}
-const strap=new THREE.Mesh(new THREE.TorusGeometry(.48,.045,8,40),suitBlue);strap.position.set(0,1.14,-.03);strap.rotation.x=Math.PI/2;diver.add(strap);
-/* Curved yellow snorkel and breathing mouthpiece. */
-const snorkelCurve=new THREE.CatmullRomCurve3([new THREE.Vector3(.38,1.08,.38),new THREE.Vector3(.58,1.16,.35),new THREE.Vector3(.67,1.48,.28),new THREE.Vector3(.66,1.82,.2),new THREE.Vector3(.58,1.9,.18)]);
-const snorkel=new THREE.Mesh(new THREE.TubeGeometry(snorkelCurve,28,.075,10,false),mat(0xffc52f,.3));diver.add(snorkel);
-const snorkelTip=new THREE.Mesh(new THREE.CylinderGeometry(.085,.085,.18,12),mat(0x263f54,.3));snorkelTip.position.set(.58,1.91,.18);snorkelTip.rotation.z=-.12;diver.add(snorkelTip);
-const mouth=new THREE.Mesh(new THREE.TorusGeometry(.12,.025,8,20,Math.PI),mat(0x7c3440));mouth.position.set(0,.88,.46);mouth.rotation.x=Math.PI;diver.add(mouth);
-const regulator=new THREE.Mesh(new THREE.CylinderGeometry(.07,.07,.16,12),mat(0x263f54,.3,.4));regulator.rotation.x=Math.PI/2;regulator.position.set(0,.91,.52);diver.add(regulator);
-const tank=new THREE.Mesh(new THREE.CylinderGeometry(.23,.25,.98,16),trimMat);tank.position.set(0,.08,-.58);diver.add(tank);
-const tankTop=new THREE.Mesh(new THREE.CylinderGeometry(.12,.12,.15,12),mat(0xc8e7f4,.25,.4));tankTop.position.set(0,.62,-.58);diver.add(tankTop);
-for(const x of [-.48,.48]){
- const arm=new THREE.Group();arm.position.set(x,.48,0);
- const upper=new THREE.Mesh(new THREE.CylinderGeometry(.16,.19,.48,12),suitMat);upper.position.y=-.2;arm.add(upper);
- const cuff=new THREE.Mesh(new THREE.TorusGeometry(.145,.045,8,16),suitBlue);cuff.position.y=-.43;arm.add(cuff);
- const hand=ball(.18,mat(0xffd0a4));hand.position.set(0,-.55,.03);arm.add(hand);
- const glove=new THREE.Mesh(new THREE.SphereGeometry(.19,12,10),suitBlue);glove.scale.set(1,.75,.8);glove.position.set(0,-.58,.05);arm.add(glove);
- diver.add(arm);diverArms.push(arm);
-}
-for(const x of [-.23,.23]){
- const leg=new THREE.Group();leg.position.set(x,-.55,0);
- const thigh=new THREE.Mesh(new THREE.CylinderGeometry(.19,.16,.48,12),suitBlue);thigh.position.y=-.23;leg.add(thigh);
- const boot=new THREE.Mesh(new THREE.BoxGeometry(.23,.22,.42),trimMat);boot.position.set(0,-.52,.13);leg.add(boot);
- const fin=new THREE.Mesh(new THREE.BoxGeometry(.3,.09,.58),mat(0x36c8d5,.4));fin.position.set(0,-.59,.42);fin.rotation.x=-.12;leg.add(fin);
- diver.add(leg);diverLegs.push(leg);
-}
-const shoulderPatch=new THREE.Mesh(new THREE.SphereGeometry(.19,12,10),suitBlue);shoulderPatch.position.set(0,.58,-.02);shoulderPatch.scale.set(1,.7,.65);diver.add(shoulderPatch);
-diver.scale.setScalar(1.62);diver.position.set(0,0,0);scene.add(diver);player=diver;
-const submarine=new THREE.Group();const subBody=ball(1,mat(0x42c8d2,.32,.25));subBody.scale.set(1.65,.72,1.05);submarine.add(subBody);const subWindow=new THREE.Mesh(new THREE.SphereGeometry(.42,20,16),mat(0x9ff8ff,.16,.35));subWindow.position.set(.65,.12,.55);submarine.add(subWindow);const subTail=new THREE.Mesh(new THREE.ConeGeometry(.48,.9,4),mat(0xffc45c));subTail.position.x=-1.65;subTail.rotation.z=-Math.PI/2;submarine.add(subTail);for(const x of [-.65,.65]){const fin=new THREE.Mesh(new THREE.BoxGeometry(.65,.12,.8),mat(0x2694ae));fin.position.set(x,-.55,0);submarine.add(fin);}const periscope=new THREE.Mesh(new THREE.CylinderGeometry(.09,.09,.65,12),mat(0xffc45c));periscope.position.set(-.15,.68,-.05);submarine.add(periscope);submarine.visible=false;scene.add(submarine);
-/* Submarine detail pass: glowing headlamps, portholes, propeller and bubbles. */
-const subLampMat=new THREE.MeshBasicMaterial({color:0xbafff5}),subGlowMat=new THREE.MeshBasicMaterial({color:0x8efaff,transparent:true,opacity:.13});
-const subLamps=[],subPropellers=[];
-for(const side of [-1,1]){const lamp=new THREE.SpotLight(0x9cffff,3,32,Math.PI/7,.55,1.2);lamp.position.set(1.25,.02,side*.42);lamp.target.position.set(9,-1,side*.5);submarine.add(lamp,lamp.target);subLamps.push(lamp);const lens=ball(.13,subLampMat);lens.position.set(1.25,.02,side*.42);submarine.add(lens);const beam=new THREE.Mesh(new THREE.ConeGeometry(2.6,12,20,1,true),subGlowMat);beam.rotation.z=-Math.PI/2;beam.position.set(7,-.1,side*.42);submarine.add(beam);}
-for(let i=0;i<3;i++){const ring=new THREE.Mesh(new THREE.TorusGeometry(.27,.045,8,18),mat(0x214d6a,.35,.35));ring.position.set(-1.82,.12,(i-1)*.24);ring.rotation.y=Math.PI/2;submarine.add(ring);const blade=new THREE.Mesh(new THREE.BoxGeometry(.07,.8,.16),mat(0xffd36b,.35,.3));blade.position.copy(ring.position);submarine.add(blade);subPropellers.push(blade);}
-for(let i=0;i<4;i++){const port=new THREE.Mesh(new THREE.CircleGeometry(.13,20),mat(0xb8fbff,.15,.2));port.position.set(.15,.32,(i-1.5)*.38);port.rotation.x=-.3;submarine.add(port);}
-
-const pearlMat=mat(0xffe18a,.18,.7,.28);for(let i=0;i<qualityCount(24,14);i++){const p=new THREE.Mesh(new THREE.SphereGeometry(.25,18,14),pearlMat);p.position.set((Math.random()-.5)*38,Math.random()*13-5,-Math.random()*125-10);p.userData={kind:'pearl',used:false};scene.add(p);coins.push(p);}
-const bubbleMat=new THREE.MeshBasicMaterial({color:0xd6ffff,transparent:true,opacity:.48});for(let i=0;i<qualityCount(70,36);i++){const b=new THREE.Mesh(new THREE.SphereGeometry(.06+Math.random()*.09,8,8),bubbleMat);b.position.set((Math.random()-.5)*70,Math.random()*17-8,-Math.random()*140);scene.add(b);bubbles.push(b);}
-function makeTrash(x,y,z){const g=new THREE.Group(),bag=new THREE.Mesh(new THREE.BoxGeometry(.5,.7,.12),mat(0x9cb7c4));g.add(bag);const ring=new THREE.Mesh(new THREE.TorusGeometry(.28,.06,8,14),mat(0xeff4e9));ring.position.y=.42;g.add(ring);g.position.set(x,y,z);g.userData={kind:'trash',used:false};scene.add(g);trash.push(g);}
-for(let i=0;i<qualityCount(10,8);i++)makeTrash((Math.random()-.5)*26,Math.random()*9-4,-Math.random()*90-8);
-function resize(){renderer.setSize(canvas.clientWidth,canvas.clientHeight,false);camera.aspect=canvas.clientWidth/canvas.clientHeight;camera.updateProjectionMatrix();}if('ResizeObserver' in window)new ResizeObserver(resize).observe(canvas);else window.addEventListener('resize',resize);
-function setTarget(e){const r=canvas.getBoundingClientRect();target.x=((e.clientX-r.left)/r.width-.5)*30;target.y=(.5-(e.clientY-r.top)/r.height)*13;}
-let touchSteering=false;canvas.addEventListener('pointermove',e=>{if(e.pointerType==='mouse'||e.buttons||touchSteering)setTarget(e);});canvas.addEventListener('pointerdown',e=>{if(e.pointerType==='touch'){touchSteering=true;try{canvas.setPointerCapture(e.pointerId);}catch(_){}}setTarget(e);if(mode==='reef'||mode==='deep')tryTap(e);else if(mode==='rescue')tryRescue(e);else if(mode==='submarine')tryPearl(e);});const stopTouchSteering=()=>{touchSteering=false;};canvas.addEventListener('pointerup',stopTouchSteering);canvas.addEventListener('pointercancel',stopTouchSteering);canvas.addEventListener('lostpointercapture',stopTouchSteering);
-/* Dedicated mobile swim joystick. */
-const swimPad=$('swimPad'),swimKnob=$('swimKnob');let padPointer=null;
-function movePad(e){const r=swimPad.getBoundingClientRect(),cx=r.left+r.width/2,cy=r.top+r.height/2,dx=e.clientX-cx,dy=e.clientY-cy,limit=34,len=Math.hypot(dx,dy)||1,k=Math.min(1,limit/len),nx=dx*k,ny=dy*k;swimKnob.style.transform='translate('+nx+'px,'+ny+'px)';target.x=THREE.MathUtils.clamp(target.x+nx/34*.55,-18,18);target.y=THREE.MathUtils.clamp(target.y-ny/34*.38,-7,8);}
-swimPad.addEventListener('pointerdown',e=>{padPointer=e.pointerId;swimPad.setPointerCapture(e.pointerId);movePad(e);});
-swimPad.addEventListener('pointermove',e=>{if(e.pointerId===padPointer)movePad(e);});
-function releasePad(e){if(e.pointerId!==padPointer)return;padPointer=null;swimKnob.style.transform='translate(0,0)';}
-swimPad.addEventListener('pointerup',releasePad);swimPad.addEventListener('pointercancel',releasePad);
-window.addEventListener('keydown',e=>{keys[e.key.toLowerCase()]=true;if(e.key.startsWith('Arrow'))e.preventDefault();});window.addEventListener('keyup',e=>keys[e.key.toLowerCase()]=false);
-function project(obj){const v=obj.position.clone().project(camera),r=canvas.getBoundingClientRect();return{x:(v.x*.5+.5)*r.width,y:(-v.y*.5+.5)*r.height,z:v.z};}
-function closest(objects,e,max){let best=null,dist=max;for(const o of objects){if(!o.visible||o.userData.used)continue;const p=project(o),d=Math.hypot(p.x-(e.clientX-canvas.getBoundingClientRect().left),p.y-(e.clientY-canvas.getBoundingClientRect().top));if(p.z<1&&d<dist){best=o;dist=d;}}return best;}
-function openModal(title,html){$('modalTitle').textContent=title;$('modalBody').innerHTML=html;$('modal').classList.remove('hidden');}
-function closeModal(){$('modal').classList.add('hidden');}
-$('closeModal').onclick=closeModal;$('modal').addEventListener('click',e=>{if(e.target===$('modal'))closeModal();});
-function discover(i){const c=creatures[i];if(!found.has(c.name)){found.add(c.name);award(2);save();}openModal(c.emoji+' Meet the '+c.name,'<div class="animal-card"><div class="animal-art">'+c.emoji+'</div><div><h3>'+c.name+'</h3><p>'+c.fact+'</p></div></div><p>🌊 <b>Ocean fact:</b> '+c.sound+'</p><button class="primary" id="sayFact">🔊 Hear this discovery</button> <button class="primary" id="gotIt">Wonderful!</button>');$('sayFact').onclick=()=>speak(c.name+'. '+c.fact);$('gotIt').onclick=closeModal;tone(780,.12);}
-function tryTap(e){const obj=closest(creatureMeshes,e,75);if(obj){const i=obj.userData.index;if(mode==='deep'&&i<5){openModal('Keep exploring!','Look for the glowing creatures further down in the deep ocean.');return;}discover(i);if(mode==='deep'&&i>=5&&!deepSeen.has(i)){deepSeen.add(i);deepCount++;save();if(deepCount>=3)complete('Deep Ocean Discovery','You discovered three deep-sea friends!');}}}
-function tryRescue(e){const obj=closest(trash,e,85);if(obj){obj.userData.used=true;obj.visible=false;rescueCount++;award(2);save();$('missionBanner').textContent='Great helping! You cleaned up '+rescueCount+' pieces of ocean rubbish.';speak('Thank you for helping keep the ocean clean!');if(rescueCount>=5)complete('Ocean Hero!','You helped clean the reef. Sea creatures can enjoy a safer home.');}}
-function tryPearl(e){const obj=closest(coins,e,80);if(obj){obj.userData.used=true;obj.visible=false;subCount++;award(1);save();$('missionBanner').textContent='Pearl collected! '+subCount+' of 8 found.';if(subCount>=8)complete('Treasure explorer!','You collected eight pearls on your submarine adventure.');}}
-function complete(title,copy){openModal('🏆 '+title,'<p>'+copy+'</p><p>⭐ You earned a special ocean reward. Keep exploring to discover even more!</p><button class="primary" id="continue">Continue exploring</button>');$('continue').onclick=closeModal;tone(880,.25);}
-function setMode(next){mode=next;document.querySelectorAll('.area').forEach(b=>b.classList.toggle('active',b.dataset.mode===next));$('missionBanner').textContent=modes[next].banner;$('missionText').textContent=modes[next].mission;closeModal();player.position.set(0,0,0);target.set(0,0);if(next==='rescue'){rescueCount=0;trash.forEach(o=>{o.userData.used=false;o.visible=true;});}if(next==='submarine'){subCount=0;coins.forEach(o=>{o.userData.used=false;o.visible=true;});}if(next==='deep'){deepCount=0;deepSeen=new Set();}save();if(next==='submarine')speak('Submarine adventure! Collect the glowing pearls.');if(next==='rescue')speak('Ocean rescue! Tap the rubbish to clean the sea.');if(next==='learning')quiz();if(next==='aquarium')aquarium();if(next==='deep'){creatureMeshes.forEach((o,i)=>o.visible=i>=5);scene.background.set(0x061a42);scene.fog.color.set(0x061a42);glow.intensity=3.2;}else{creatureMeshes.forEach(o=>o.visible=true);scene.background.set(0x087d99);scene.fog.color.set(0x087d99);glow.intensity=1.5;}submarine.visible=next==='submarine';player.visible=next!=='submarine';if(next==='submarine'){player.children[0].material.color.set(0x4dc6e7);}else{player.children[0].material.color.set(0xffc45c);}if(next==='aquarium')$('missionBanner').textContent='Your aquarium has '+aquariumFish+' fish. Add more friends and decorations!';updateHUD();}
-document.querySelectorAll('.area').forEach(b=>b.addEventListener('click',()=>setMode(b.dataset.mode)));
-function quiz(){const q=[
-{q:'Which sea animal has eight arms?',a:['Octopus','Dolphin','Sea turtle'],correct:0,why:'An octopus has eight arms.'},
-{q:'Which animal is a marine mammal?',a:['Clownfish','Dolphin','Crab'],correct:1,why:'Dolphins are mammals and breathe air.'},
-{q:'What should we do with plastic rubbish?',a:['Leave it in the sea','Throw more in','Put it in a bin'],correct:2,why:'Keeping rubbish out of the ocean protects marine life.'},
-{q:'Which animal has a hard shell and flippers?',a:['Sea turtle','Jellyfish','Whale'],correct:0,why:'Sea turtles have shells and strong flippers.'},
-{q:'What do whales need to do at the surface?',a:['Breathe air','Find a bicycle','Grow leaves'],correct:0,why:'Whales are mammals and breathe air.'}
-];let index=0,stars=0;function show(){const item=q[index];openModal('🧠 Ocean quiz · '+(index+1)+' of 5','<p><b>'+item.q+'</b></p><div class="choice-grid">'+item.a.map((a,i)=>'<button class="choice" data-answer="'+i+'">'+a+'</button>').join('')+'</div><p id="feedback" aria-live="polite">Choose your answer!</p>');document.querySelectorAll('[data-answer]').forEach(b=>b.onclick=()=>{const ok=Number(b.dataset.answer)===item.correct;document.querySelectorAll('[data-answer]').forEach(x=>x.disabled=true);b.classList.add(ok?'correct':'wrong');$('feedback').textContent=(ok?'🌟 Correct! ':'Not quite. ')+item.why;if(ok){stars++;award(1);tone(700,.12);}setTimeout(()=>{index++;if(index<q.length)show();else{quizCount+=stars;save();complete('Ocean quiz complete!','You got '+stars+' out of 5 answers right. Every question helps you learn about our blue planet!');}},1100);});}show();}
-function aquarium(){const decors=['🪸 Coral garden','🏰 Pearl castle','🌿 Sea plants','💎 Crystal cave'];const decorArt=['🪸 🪸 🌺 🐠','🏰 💎 🐟 🫧','🌿 🌱 🐠 🌿','💎 ✨ 🪼 💎'];function paint(){const art=decorArt[selectedDecor]+' '+('🐠 '.repeat(Math.min(aquariumFish,8)));$('aquariumView').textContent=art;$('aquariumStatus').textContent='Your aquarium has '+aquariumFish+' fish friends.';}openModal('🏡 My Dream Aquarium','<p>Choose a decoration and welcome new fish to your own underwater home.</p><div id="aquariumView" style="min-height:105px;border-radius:18px;background:linear-gradient(#8de9e8,#1684a0 65%,#07506e);display:grid;place-items:center;text-align:center;font-size:29px;line-height:1.7;padding:12px;box-shadow:inset 0 -12px 0 #c5a86c">🪸 🐠 🫧</div><div class="choice-grid">'+decors.map((d,i)=>'<button class="choice" data-decor="'+i+'">'+d+'</button>').join('')+'</div><p id="aquariumStatus">Your aquarium has '+aquariumFish+' fish friends.</p><button class="primary" id="addFish">🐠 Welcome a new fish · 3 pearls</button>');paint();document.querySelectorAll('[data-decor]').forEach(b=>b.onclick=()=>{selectedDecor=Number(b.dataset.decor);save();paint();award(1);});$('addFish').onclick=()=>{if(pearls<3){$('aquariumStatus').textContent='Collect 3 pearls first, then welcome a new fish!';return;}pearls-=3;aquariumFish++;save();paint();tone(900,.15);};}
-function journal(){const entries=creatures.map(c=>'<div class="animal-card"><div class="animal-art">'+(found.has(c.name)?c.emoji:'❔')+'</div><div><h3>'+(found.has(c.name)?c.name:'Undiscovered friend')+'</h3><p>'+(found.has(c.name)?c.fact:'Explore the ocean and tap this creature to discover it.')+'</p></div></div>').join('');openModal('📖 Ocean Discovery Book','<p>You have discovered '+found.size+' of 10 sea creatures. Keep exploring to complete your book!</p>'+entries);}
-$('journalBtn').onclick=journal;
-$('howBtn').onclick=()=>openModal('How to play','<p><b>On a phone or tablet:</b> drag your finger over the water to swim. Tap sea creatures to learn about them and tap floating rubbish or pearls in the matching adventures.</p><p><b>On a computer:</b> move your mouse to guide your explorer. You can also use the arrow keys or WASD.</p><p><b>Choose an adventure:</b> use the six buttons beside the ocean. Your discoveries and rewards are saved on this device.</p><p>Ask a grown-up to explore with you and talk about the animals you meet.</p>');$('homeBtn').onclick=()=>setMode('reef');$('begin').onclick=()=>{$('welcome').classList.add('hidden');started=true;setMode('reef');speak('Welcome to the Ocean of Wonders! Let us explore.');};
-function soundToggle(){audioOn=!audioOn;$('soundToggle').textContent=audioOn?'🔊 Sound on':'🔇 Sound off';$('soundBtn').textContent=audioOn?'🎵 Sound on':'🔇 Sound off';$('soundToggle').setAttribute('aria-pressed',String(audioOn));if(!audioOn&&'speechSynthesis'in window)speechSynthesis.cancel();} $('oceanFullscreen').onclick=async()=>{const stage=$('oceanStage');try{if(document.fullscreenElement){await document.exitFullscreen();}else if(stage.requestFullscreen){await stage.requestFullscreen();}else{stage.scrollIntoView({behavior:'smooth',block:'center'});}}catch(e){stage.scrollIntoView({behavior:'smooth',block:'center'});}resize();};document.addEventListener('fullscreenchange',()=>{$('oceanFullscreen').textContent=document.fullscreenElement?'⛶ Exit full screen':'⛶ Full screen';resize();});$('soundToggle').onclick=soundToggle;$('soundBtn').onclick=soundToggle;
-let last=0;function animate(now){requestAnimationFrame(animate);const dt=Math.min((now-last)/1000||.016,.04);last=now;const t=now*.001;animatedMixers.forEach(m=>m.update(dt));if(started){let dx=(keys.arrowleft||keys.a?-1:0)+(keys.arrowright||keys.d?1:0),dy=(keys.arrowup||keys.w?1:0)+(keys.arrowdown||keys.s?-1:0);target.x+=dx*dt*15;target.y+=dy*dt*10;target.x=THREE.MathUtils.clamp(target.x,-18,18);target.y=THREE.MathUtils.clamp(target.y,-7,8);player.position.x=THREE.MathUtils.damp(player.position.x,target.x,3,dt);player.position.y=THREE.MathUtils.damp(player.position.y,target.y,3,dt);player.position.z-=dt*(mode==='submarine'?7:mode==='deep'?3.2:4);if(player.position.z<-125)player.position.z=0;player.rotation.z=THREE.MathUtils.damp(player.rotation.z,-dx*.16,.1,dt);player.rotation.x=THREE.MathUtils.damp(player.rotation.x,dy*.12,.1,dt);diverArms.forEach((a,i)=>{a.rotation.x=Math.sin(t*4+i*Math.PI)*.28-dy*.12;a.rotation.z=(i===0?1:-1)*(.12+Math.sin(t*3+i)*.08);});diverLegs.forEach((l,i)=>{l.rotation.x=Math.sin(t*4+i*Math.PI)*.32;});if(submarine.visible){submarine.position.copy(player.position);submarine.rotation.copy(player.rotation);}camera.position.lerp(new THREE.Vector3(player.position.x*.22,player.position.y+3.1,player.position.z+8.2),.075);camera.lookAt(player.position.x*.18,player.position.y+.15,player.position.z-6.5);}fishMeshes.forEach((f,i)=>{f.position.x+=Math.sin(t*.7+i)*.006;f.position.y+=Math.sin(t*1.2+i)*.003;f.rotation.y=Math.sin(t+i)*.13;});fishActors.forEach((f,i)=>{if(f.userData.tailPivot)f.userData.tailPivot.rotation.y=Math.sin(t*4.2+i*1.7)*.52;if(f.userData.pectorals)f.userData.pectorals.forEach((p,n)=>{p.rotation.x=Math.sin(t*4+n+i)*.18;});});creatureMeshes.forEach((f,i)=>{f.position.y=creatureDefs[i].y+Math.sin(t*.8+i)*.22;f.rotation.y=Math.sin(t*.7+i)*.16;});
-animatedCreatures.forEach((animal,i)=>{if(animal.type==='turtle'){animal.flippers.forEach((f,n)=>{f.rotation.x=Math.sin(t*3.4+n*Math.PI/2)*.42;f.rotation.z=Math.cos(t*2.7+n)*.16;});animal.group.rotation.z=Math.sin(t*.9+i)*.06;}else if(animal.type==='jellyfish'){animal.bell.scale.y=.85+Math.sin(t*2.5+i)*.12;animal.group.position.y=creatureDefs[5].y+Math.sin(t*1.1+i)*.38;animal.tentacles.forEach((a,n)=>{a.rotation.z=Math.sin(t*2+n)*.12;a.rotation.x=Math.cos(t*1.8+n)*.1;});}else if(animal.type==='seahorse'){animal.group.rotation.z=Math.sin(t*1.8+i)*.08;animal.tail.rotation.z=Math.sin(t*2.3+i)*.22;animal.group.position.y=creatureDefs[6].y+Math.sin(t*1.4+i)*.2;}else if(animal.type==='anemone'){animal.arms.forEach((a,n)=>{a.stem.rotation.z=Math.sin(t*1.5+n*.7)*.12;a.stem.rotation.x=Math.cos(t*1.3+n)*.1;a.tip.position.y=.35+a.stem.geometry.parameters.height;});}else{animal.group.rotation.y=Math.sin(t*.8+i)*.18;animal.group.position.y=Math.sin(t*1.5+i)*.16;animal.arms.forEach((a,n)=>{a.mesh.rotation.x=Math.sin(t*2.4+n*.8)*.13;a.mesh.rotation.z=Math.cos(t*2+n*.7)*.12;});}});
-subPropellers.forEach((p,i)=>{p.rotation.x=t*15+i;});subLamps.forEach((l,i)=>{l.intensity=2.5+Math.sin(t*4+i)*.5;});causticGroup.children.forEach((r,i)=>{r.rotation.z=Math.sin(t*.4+i)*.2;r.material.opacity=.07+Math.abs(Math.sin(t*.8+i))*.07;});
-coins.forEach((c,i)=>{c.rotation.y+=dt*1.2;c.position.y+=Math.sin(t+i)*.0008;});bubbles.forEach((b,i)=>{b.position.y+=dt*(.3+(i%5)*.12);if(b.position.y>11)b.position.y=-8;});corals.forEach((c,i)=>c.rotation.z=Math.sin(t*.3+i)*.018);trash.forEach((o,i)=>{o.rotation.y=Math.sin(t+i)*.2;o.position.y+=Math.sin(t*.8+i)*.0008;});renderer.render(scene,camera);}
-load();updateHUD();clock=new THREE.Clock();animate(0);
-window.__oceanModuleReady=true;
-</script>
-<!-- Independent control layer: keeps buttons usable even if WebGL or an ES module fails on a mobile browser. -->
-<script>
-(function(){
-  const $=id=>document.getElementById(id);
-  const modes={
-    reef:['Coral Kingdom','Explore the reef and tap sea creatures to discover them.'],
-    rescue:['Ocean Rescue','Help clean the ocean! Tap floating rubbish to rescue the reef.'],
-    submarine:['Submarine Treasure Quest','Take a submarine ride and collect glowing pearls.'],
-    aquarium:['My Dream Aquarium','Make your aquarium your own and welcome new fish.'],
-    learning:['Ocean Learning Games','Answer fun ocean questions and learn about sea life.'],
-    deep:['Deep Ocean Discovery','Explore the glowing deep sea and find hidden wonders.']
-  };
-  function modal(title,body){
-    const m=$('modal'),t=$('modalTitle'),b=$('modalBody');
-    if(!m||!t||!b)return;
-    t.textContent=title;b.innerHTML=body;m.classList.remove('hidden');
-  }
-  function close(){if($('modal'))$('modal').classList.add('hidden');}
-  function choose(mode){
-    document.querySelectorAll('.area').forEach(x=>x.classList.toggle('active',x.dataset.mode===mode));
-    if($('missionBanner'))$('missionBanner').textContent=modes[mode][1];
-    if($('missionText'))$('missionText').textContent=modes[mode][1];
-    if($('welcome'))$('welcome').classList.add('hidden');
-    if($('modal'))close();
-    if(mode==='learning')modal('Ocean Learning','<p>The ocean quiz is temporarily unavailable because the 3D game engine did not finish loading. You can still explore the other game sections.</p><button class="primary" id="fallbackClose">Continue</button>');
-    if(mode==='aquarium')modal('Dream Aquarium','<p>Your aquarium adventure is ready to explore when the game engine finishes loading.</p><button class="primary" id="fallbackClose">Continue</button>');
-  }
-  function bind(){
-    if(window.__oceanFallbackBound)return;
-    window.__oceanFallbackBound=true;
-    document.addEventListener('click',function(e){
-      const b=e.target.closest('button');if(!b)return;
-      if(b.id==='begin'){if($('welcome'))$('welcome').classList.add('hidden');choose('reef');}
-      else if(b.matches('.area[data-mode]'))choose(b.dataset.mode);
-      else if(b.id==='homeBtn')choose('reef');
-      else if(b.id==='howBtn')modal('How to play','<p>Choose one of the six adventures. On a phone, drag across the ocean scene to swim and tap creatures or objects to interact.</p><p>If the 3D scene does not load, refresh the page after the game update has deployed.</p><button class="primary" id="fallbackClose">Got it</button>');
-      else if(b.id==='journalBtn')modal('Discovery Book','<p>Your discovery book will be available once the game engine is ready.</p><button class="primary" id="fallbackClose">Close</button>');
-      else if(b.id==='soundBtn'||b.id==='soundToggle'){const off=b.dataset.muted!=='true';document.querySelectorAll('#soundBtn,#soundToggle').forEach(x=>{x.dataset.muted=String(off);x.textContent=off?'🔇 Sound off':(x.id==='soundBtn'?'🎵 Sound on':'🔊 Sound on');});}
-      else if(b.id==='closeModal'||b.id==='fallbackClose'||b.id==='gotIt'||b.id==='continue')close();
-    });
-    const m=$('modal');if(m)m.addEventListener('click',e=>{if(e.target===m)close();});
-  }
-  setTimeout(function(){
-    if(!window.__oceanModuleReady){
-      bind();
-      const banner=$('missionBanner');
-      if(banner)banner.textContent='Interactive controls enabled · 3D scene is still loading on this device.';
-      const note=document.createElement('p');
-      note.id='oceanLoadNotice';note.style.cssText='margin:8px auto;padding:9px 12px;max-width:720px;text-align:center;border-radius:12px;background:#fff1c9;color:#573d16;font-size:12px;font-weight:700';
-      note.textContent=window.__oceanLoadError?'3D startup error: '+window.__oceanLoadError:'The 3D module did not finish loading. Check your connection to the game graphics files, then refresh.';
-      const wrap=document.querySelector('.play-area');if(wrap&&!$('oceanLoadNotice'))wrap.insertBefore(note,wrap.querySelector('.toolbar'));
-    }
-  },3500);
-})();
-</script><script src="/site.js"></script>
-</body></html>
+<section class="sea-game-frame" aria-label="Nativik Under the Sea game">
+<iframe src="https://nativik.com/learn/games/sea-animals/embed/" title="Under the Sea – Nativik sea animals game" width="800" height="720" loading="lazy" allow="autoplay" referrerpolicy="strict-origin-when-cross-origin"></iframe>
+<p class="sea-game-credit">Game provided by <a href="https://nativik.com/learn/games/sea-animals/" target="_blank" rel="noopener noreferrer">Nativik – Sea Animals Game</a>. The game opens here in an embedded player.</p>
+</section>
+<section class="sea-game-notes" aria-label="Game information">
+<article class="sea-game-note"><h2>What children can practise</h2><p>Listening, recognising sea animals, learning English vocabulary and responding to simple spoken questions about the underwater world.</p></article>
+<article class="sea-game-note"><h2>Play together</h2><p>Parents and caregivers can help younger children name the animals, repeat new words and talk about the sea creatures they discover. Take breaks whenever needed.</p></article>
+</section>
+<div class="sea-game-actions"><a class="primary-link" href="https://nativik.com/learn/games/sea-animals/" target="_blank" rel="noopener noreferrer">Open game on Nativik ↗</a><a class="secondary-link" href="/games/">Explore more Amelia Harper games</a></div>
+</main>
+<footer class="home-footer">
+<div class="footer-brand"><img src="../../assets/images/amelia-harper-logo.png" alt="Amelia Harper Kids"><b>Amelia Harper Kids</b><p>Learn. Play. Sing. Dance. Grow.</p><p>A welcoming world of children's learning games, stories, songs and family resources.</p></div>
+<div class="home-footer-column"><b>Explore</b><a href="/games/">Learning Games</a><a href="/audiostories/">Audio Stories</a><a href="/songs/">Children's Songs</a><a href="/videos">Videos</a><a href="/resources">Printable Resources</a></div>
+<div class="home-footer-column"><b>For Families</b><a href="/parent-learning-centre/">Parent Learning Centre</a><a href="/about">About</a><a href="/contact">Contact</a><a href="/support-us/">Support Us</a></div>
+<div class="home-footer-column home-footer-legal"><b>Website Information</b><a href="/privacy">Privacy Policy</a><a href="/terms">Terms of Use</a></div>
+<small class="home-footer-copyright">© <span id="year"></span> Amelia Harper Kids.</small>
+</footer>
+<script src="/site.js"></script>
+</body>
+</html>
